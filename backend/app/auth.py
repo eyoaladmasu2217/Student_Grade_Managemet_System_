@@ -311,7 +311,7 @@ def change_password(
             detail="New password must be different from the current password",
         )
     try:
-        validate_password(payload.new_password, user["email"])
+        validate_password(payload.new_password, user["email"], user["full_name"])
     except ValueError as error:
         log_security_event("password_change", "failure", user_id=user["id"], reason="weak")
         raise HTTPException(

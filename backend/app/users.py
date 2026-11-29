@@ -30,7 +30,7 @@ class UserCreate(BaseModel):
 
     @model_validator(mode="after")
     def check_password_strength(self) -> "UserCreate":
-        validate_password(self.password, str(self.email))
+        validate_password(self.password, str(self.email), self.full_name)
         return self
 
 
