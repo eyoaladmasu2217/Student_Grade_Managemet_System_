@@ -75,6 +75,22 @@ def test_admin_user_creation_is_logged(client: TestClient, caplog: pytest.LogCap
     assert all("another-secure-password" not in message for message in messages)
 
 
+def test_invalid_session_is_logged(
+    client: TestClient, caplog: pytest.LogCaptureFixture
+) -> None:
+    client.cookies.set("sgms_session", "valid-looking-but-unknown-token")
+
+    with caplog.at_level(logging.WARNING, logger="sgms.security"):
+        response = client.get("/api/auth/me")
+
+    assert response.status_code == 401
+    assert any(
+        "event=session outcome=failure" in message
+        and "invalid_session" in message
+        for message in security_messages(caplog)
+    )
+
+
 def test_blocked_cross_origin_write_is_logged(
     client: TestClient, caplog: pytest.LogCaptureFixture
 ) -> None:

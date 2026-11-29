@@ -96,6 +96,7 @@ def get_current_user(
 ) -> sqlite3.Row:
     token = session_token_from_request(request)
     if not token:
+        log_security_event("session", "failure", reason="missing_token")
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Sign in required")
 
     row = connection.execute(
@@ -108,7 +109,13 @@ def get_current_user(
         """,
         (hash_session_token(token),),
     ).fetchone()
-    if row is None or not row["is_active"]:
+    if row is None:
+        log_security_event("session", "failure", reason="invalid_session")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session is invalid")
+    if not row["is_active"]:
+        log_security_event(
+            "session", "failure", reason="inactive_account", user_id=row["id"]
+        )
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session is invalid")
 
     now = datetime.now(timezone.utc)
@@ -116,6 +123,9 @@ def get_current_user(
     last_seen = parse_timestamp(row["last_seen_at"]) if row["last_seen_at"] else now
     expired = expiry <= now or now - last_seen > SESSION_IDLE_TIMEOUT
     if expired:
+        log_security_event(
+            "session", "failure", reason="expired_session", user_id=row["id"]
+        )
         connection.execute("DELETE FROM sessions WHERE id = ?", (row["session_id"],))
         connection.commit()
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session has expired")
