@@ -141,3 +141,15 @@ def test_log_details_are_single_line(caplog: pytest.LogCaptureFixture) -> None:
     message = security_messages(caplog)[0]
     assert "first\\\\nsecond" in message
     assert "\n" not in message
+
+
+def test_log_details_escape_all_control_characters(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    with caplog.at_level(logging.INFO, logger="sgms.security"):
+        log_security_event("test_event", "success", detail="first\rsecond\tthird\x00")
+
+    message = security_messages(caplog)[0]
+    assert "first\\\\rsecond" in message
+    assert "second\\\\tthird" in message
+    assert all(character not in message for character in "\r\t\x00")
