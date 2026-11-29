@@ -1,3 +1,4 @@
+import re
 import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
@@ -24,6 +25,7 @@ SESSION_DURATION = timedelta(hours=12)
 SESSION_IDLE_TIMEOUT = timedelta(hours=2)
 ACTIVITY_WRITE_INTERVAL = timedelta(minutes=1)
 MAX_SESSION_TOKEN_LENGTH = 256
+SESSION_TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,256}")
 
 
 def parse_timestamp(value: str) -> datetime:
@@ -73,6 +75,9 @@ def session_token_from_request(request: Request) -> str | None:
         return None
     if len(token) > MAX_SESSION_TOKEN_LENGTH:
         log_security_event("session", "failure", reason="oversized_token")
+        return None
+    if not SESSION_TOKEN_PATTERN.fullmatch(token):
+        log_security_event("session", "failure", reason="malformed_token")
         return None
     return token
 
