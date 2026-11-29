@@ -19,6 +19,9 @@ PASSWORD = "a-secure-password"
         ("abcd-secure-code", None),
         ("student-secure-pass", "student@example.edu"),
         ("aaaaaaaaaaaa", None),
+        ("password1234", None),
+        ("admin12345678", None),
+        ("111111111111", None),
     ],
 )
 def test_weak_passwords_are_rejected(password: str, email: str | None) -> None:

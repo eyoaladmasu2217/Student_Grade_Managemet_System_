@@ -10,6 +10,17 @@ COMMON_PASSWORDS = frozenset(
         "welcome123456",
         "123456789012",
         "aaaaaaaaaaaa",
+        "password1234",
+        "password1234567",
+        "password12345678",
+        "qwerty12345",
+        "letmein123456",
+        "admin12345678",
+        "welcome12345",
+        "iloveyou12345",
+        "abc123456789",
+        "111111111111",
+        "000000000000",
     }
 )
 SIMPLE_SEQUENCES = re.compile(r"(0123|1234|2345|3456|4567|5678|6789|abcd|qwer)")
