@@ -119,6 +119,21 @@ def test_authorization_denial_is_logged(
     )
 
 
+def test_sensitive_details_are_redacted(caplog: pytest.LogCaptureFixture) -> None:
+    with caplog.at_level(logging.INFO, logger="sgms.security"):
+        log_security_event(
+            "test_event",
+            "failure",
+            password="never-log-this-password",
+            session_token="never-log-this-token",
+        )
+
+    message = security_messages(caplog)[0]
+    assert "never-log-this-password" not in message
+    assert "never-log-this-token" not in message
+    assert message.count("redacted") == 2
+
+
 def test_log_details_are_single_line(caplog: pytest.LogCaptureFixture) -> None:
     with caplog.at_level(logging.INFO, logger="sgms.security"):
         log_security_event("test_event", "success", detail="first\nsecond")
