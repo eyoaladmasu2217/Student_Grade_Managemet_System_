@@ -126,6 +126,13 @@ def set_user_active(
     if target is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
     if not payload.is_active and target["id"] == administrator["id"]:
+        log_security_event(
+            "account_status_changed",
+            "failure",
+            reason="self_deactivation",
+            administrator_id=administrator["id"],
+            user_id=user_id,
+        )
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Administrators cannot deactivate their own account",
