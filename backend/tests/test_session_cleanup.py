@@ -50,6 +50,19 @@ def test_purge_removes_only_expired_sessions(db_path) -> None:
     assert len(session_hashes(db_path)) == 1
 
 
+def test_purge_removes_idle_sessions_with_valid_expiry(db_path) -> None:
+    add_session(db_path, 1, datetime.now(timezone.utc) + timedelta(hours=1))
+    idle_since = datetime.now(timezone.utc) - timedelta(hours=3)
+    with closing(sqlite3.connect(db_path)) as connection:
+        connection.execute(
+            "UPDATE sessions SET last_seen_at = ?", (idle_since.isoformat(),)
+        )
+        connection.commit()
+
+    assert database.purge_expired_sessions() == 1
+    assert session_hashes(db_path) == []
+
+
 def test_purge_uses_the_expiry_index(db_path) -> None:
     with closing(sqlite3.connect(db_path)) as connection:
         plan = " ".join(

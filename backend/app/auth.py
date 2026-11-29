@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app.audit import log_security_event
-from app.config import use_secure_cookies
+from app.config import SESSION_IDLE_TIMEOUT, use_secure_cookies
 from app.database import get_db
 from app.login_guard import login_throttle
 from app.password_policy import validate_password
@@ -22,7 +22,6 @@ from app.security import (
 router = APIRouter(prefix="/api/auth", tags=["authentication"])
 SESSION_COOKIE = "sgms_session"
 SESSION_DURATION = timedelta(hours=12)
-SESSION_IDLE_TIMEOUT = timedelta(hours=2)
 ACTIVITY_WRITE_INTERVAL = timedelta(minutes=1)
 MAX_SESSION_TOKEN_LENGTH = 256
 SESSION_TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,256}")

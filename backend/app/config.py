@@ -1,7 +1,9 @@
 import logging
 import os
+from datetime import timedelta
 
 logger = logging.getLogger("sgms.security")
+SESSION_IDLE_TIMEOUT = timedelta(hours=2)
 DEFAULT_FRONTEND_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
 
 
