@@ -4,11 +4,20 @@ import hashlib
 import hmac
 import secrets
 
+MAX_PASSWORD_BYTES = 1024
+
+
+def _password_bytes(password: str) -> bytes:
+    encoded = password.encode("utf-8")
+    if len(encoded) > MAX_PASSWORD_BYTES:
+        raise ValueError("Password exceeds the maximum length")
+    return encoded
+
 
 def hash_password(password: str) -> str:
     salt = secrets.token_bytes(16)
     derived_key = hashlib.scrypt(
-        password.encode("utf-8"),
+        _password_bytes(password),
         salt=salt,
         n=2**14,
         r=8,
@@ -22,6 +31,7 @@ def hash_password(password: str) -> str:
 
 def verify_password(password: str, password_hash: str) -> bool:
     try:
+        password_bytes = _password_bytes(password)
         algorithm, cost_text, salt_text, expected_key_text = password_hash.split("$", 3)
         if algorithm != "scrypt" or cost_text != "16384":
             return False
@@ -36,7 +46,7 @@ def verify_password(password: str, password_hash: str) -> bool:
         return False
 
     actual_key = hashlib.scrypt(
-        password.encode("utf-8"),
+        password_bytes,
         salt=salt,
         n=2**14,
         r=8,
