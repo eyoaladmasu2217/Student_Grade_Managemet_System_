@@ -55,3 +55,17 @@ def test_oversized_cookie_does_not_revoke_the_real_session(client) -> None:
 
     test_client.cookies.set("sgms_session", real_token)
     assert test_client.get("/api/auth/me").status_code == 200
+
+
+def test_malformed_cookie_is_rejected_and_logged(
+    client, caplog: pytest.LogCaptureFixture
+) -> None:
+    test_client, _ = client
+    test_client.cookies.set("sgms_session", "not a token!")
+
+    with caplog.at_level(logging.WARNING, logger="sgms.security"):
+        response = test_client.get("/api/auth/me")
+
+    assert response.status_code == 401
+    messages = [record.getMessage() for record in caplog.records if record.name == "sgms.security"]
+    assert any("malformed_token" in message for message in messages)

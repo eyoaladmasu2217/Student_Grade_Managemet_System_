@@ -1,3 +1,4 @@
+import re
 import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
@@ -6,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app.audit import log_security_event
-from app.config import use_secure_cookies
+from app.config import SESSION_IDLE_TIMEOUT, use_secure_cookies
 from app.database import get_db
 from app.login_guard import login_throttle
 from app.password_policy import validate_password
@@ -21,9 +22,9 @@ from app.security import (
 router = APIRouter(prefix="/api/auth", tags=["authentication"])
 SESSION_COOKIE = "sgms_session"
 SESSION_DURATION = timedelta(hours=12)
-SESSION_IDLE_TIMEOUT = timedelta(hours=2)
 ACTIVITY_WRITE_INTERVAL = timedelta(minutes=1)
 MAX_SESSION_TOKEN_LENGTH = 256
+SESSION_TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,256}")
 
 
 def parse_timestamp(value: str) -> datetime:
@@ -74,6 +75,9 @@ def session_token_from_request(request: Request) -> str | None:
     if len(token) > MAX_SESSION_TOKEN_LENGTH:
         log_security_event("session", "failure", reason="oversized_token")
         return None
+    if not SESSION_TOKEN_PATTERN.fullmatch(token):
+        log_security_event("session", "failure", reason="malformed_token")
+        return None
     return token
 
 
@@ -91,6 +95,7 @@ def get_current_user(
 ) -> sqlite3.Row:
     token = session_token_from_request(request)
     if not token:
+        log_security_event("session", "failure", reason="missing_token")
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Sign in required")
 
     row = connection.execute(
@@ -103,7 +108,13 @@ def get_current_user(
         """,
         (hash_session_token(token),),
     ).fetchone()
-    if row is None or not row["is_active"]:
+    if row is None:
+        log_security_event("session", "failure", reason="invalid_session")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session is invalid")
+    if not row["is_active"]:
+        log_security_event(
+            "session", "failure", reason="inactive_account", user_id=row["id"]
+        )
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session is invalid")
 
     now = datetime.now(timezone.utc)
@@ -111,6 +122,9 @@ def get_current_user(
     last_seen = parse_timestamp(row["last_seen_at"]) if row["last_seen_at"] else now
     expired = expiry <= now or now - last_seen > SESSION_IDLE_TIMEOUT
     if expired:
+        log_security_event(
+            "session", "failure", reason="expired_session", user_id=row["id"]
+        )
         connection.execute("DELETE FROM sessions WHERE id = ?", (row["session_id"],))
         connection.commit()
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session has expired")
@@ -296,7 +310,7 @@ def change_password(
             detail="New password must be different from the current password",
         )
     try:
-        validate_password(payload.new_password, user["email"])
+        validate_password(payload.new_password, user["email"], user["full_name"])
     except ValueError as error:
         log_security_event("password_change", "failure", user_id=user["id"], reason="weak")
         raise HTTPException(

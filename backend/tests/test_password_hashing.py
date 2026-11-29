@@ -27,6 +27,14 @@ def test_malformed_hashes_fail_closed(stored: str) -> None:
     assert verify_password("a-secure-password", stored) is False
 
 
+def test_oversized_password_is_rejected_before_hashing() -> None:
+    stored = hash_password("a-secure-password")
+
+    with pytest.raises(ValueError):
+        hash_password("x" * 1025)
+    assert verify_password("x" * 1025, stored) is False
+
+
 def test_oversized_derived_key_is_rejected_before_allocation() -> None:
     salt = base64.urlsafe_b64encode(b"x" * 16).decode("ascii")
     huge_key = base64.urlsafe_b64encode(b"x" * 100_000).decode("ascii")

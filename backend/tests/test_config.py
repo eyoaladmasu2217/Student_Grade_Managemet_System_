@@ -39,6 +39,25 @@ def test_unsafe_or_empty_origins_are_rejected(
         frontend_origins()
 
 
+def test_production_rejects_plaintext_remote_origins(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("SGMS_ENV", "production")
+    monkeypatch.setenv("SGMS_FRONTEND_ORIGINS", "http://grades.example.edu")
+
+    with pytest.raises(ConfigurationError, match="must use https"):
+        frontend_origins()
+
+
+def test_production_allows_plaintext_loopback_origins(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("SGMS_ENV", "production")
+    monkeypatch.setenv("SGMS_FRONTEND_ORIGINS", "http://localhost:5173")
+
+    assert frontend_origins() == ["http://localhost:5173"]
+
+
 def test_cookies_are_secure_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("SGMS_COOKIE_SECURE", raising=False)
     monkeypatch.delenv("SGMS_ALLOW_INSECURE_COOKIES", raising=False)

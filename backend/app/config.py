@@ -1,7 +1,10 @@
 import logging
 import os
+from datetime import timedelta
+from urllib.parse import urlsplit
 
 logger = logging.getLogger("sgms.security")
+SESSION_IDLE_TIMEOUT = timedelta(hours=2)
 DEFAULT_FRONTEND_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
 
 
@@ -28,6 +31,10 @@ def use_secure_cookies() -> bool:
     return not allow_insecure
 
 
+def _is_loopback_origin(origin: str) -> bool:
+    return urlsplit(origin).hostname in {"localhost", "127.0.0.1", "::1"}
+
+
 def frontend_origins() -> list[str]:
     raw = os.getenv("SGMS_FRONTEND_ORIGINS", ",".join(DEFAULT_FRONTEND_ORIGINS))
     origins: list[str] = []
@@ -42,6 +49,14 @@ def frontend_origins() -> list[str]:
         if not origin.startswith(("http://", "https://")):
             raise ConfigurationError(
                 f"SGMS_FRONTEND_ORIGINS entries must be absolute HTTP(S) URLs: {origin}"
+            )
+        if (
+            is_production()
+            and origin.startswith("http://")
+            and not _is_loopback_origin(origin)
+        ):
+            raise ConfigurationError(
+                f"SGMS_FRONTEND_ORIGINS must use https in production: {origin}"
             )
         origins.append(origin)
     if not origins:

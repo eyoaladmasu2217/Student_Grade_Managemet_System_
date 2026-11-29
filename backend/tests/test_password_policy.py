@@ -19,6 +19,9 @@ PASSWORD = "a-secure-password"
         ("abcd-secure-code", None),
         ("student-secure-pass", "student@example.edu"),
         ("aaaaaaaaaaaa", None),
+        ("password1234", None),
+        ("admin12345678", None),
+        ("111111111111", None),
     ],
 )
 def test_weak_passwords_are_rejected(password: str, email: str | None) -> None:
@@ -28,6 +31,13 @@ def test_weak_passwords_are_rejected(password: str, email: str | None) -> None:
 
 def test_strong_password_is_accepted() -> None:
     assert validate_password("a-secure-password", "teacher@example.edu") == "a-secure-password"
+
+
+def test_name_derived_password_is_rejected() -> None:
+    with pytest.raises(ValueError, match="your name"):
+        validate_password(
+            "jordan-secure-pass", "learner@example.edu", "Jordan Lee"
+        )
 
 
 @pytest.fixture
@@ -55,6 +65,22 @@ def test_admin_cannot_create_user_with_weak_password(client: TestClient) -> None
             "email": "new.student@example.edu",
             "full_name": "New Student",
             "password": "password123456",
+            "role": "student",
+        },
+    )
+
+    assert response.status_code == 422
+
+
+def test_admin_cannot_create_user_with_name_derived_password(
+    client: TestClient,
+) -> None:
+    response = client.post(
+        "/api/users",
+        json={
+            "email": "jordan.lee@example.edu",
+            "full_name": "Jordan Lee",
+            "password": "jordan-passphrase",
             "role": "student",
         },
     )

@@ -6,6 +6,8 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app.config import SESSION_IDLE_TIMEOUT
+
 logger = logging.getLogger("sgms.security")
 
 DATABASE_PATH = Path(
@@ -58,6 +60,21 @@ def purge_expired_sessions() -> int:
         cursor = connection.execute(
             "DELETE FROM sessions WHERE expires_at <= ?",
             (now.strftime("%Y-%m-%dT%H:%M:%fZ"),),
+        )
+        removed += cursor.rowcount
+        idle_cutoff = now - SESSION_IDLE_TIMEOUT
+        cursor = connection.execute(
+            """
+            DELETE FROM sessions
+            WHERE last_seen_at < ? OR last_seen_at < ?
+               OR (last_seen_at IS NULL AND (created_at < ? OR created_at < ?))
+            """,
+            (
+                idle_cutoff.isoformat(),
+                idle_cutoff.strftime("%Y-%m-%dT%H:%M:%fZ"),
+                idle_cutoff.isoformat(),
+                idle_cutoff.strftime("%Y-%m-%dT%H:%M:%fZ"),
+            ),
         )
         removed += cursor.rowcount
         connection.commit()

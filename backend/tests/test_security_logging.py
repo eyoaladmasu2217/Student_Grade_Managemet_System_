@@ -75,6 +75,38 @@ def test_admin_user_creation_is_logged(client: TestClient, caplog: pytest.LogCap
     assert all("another-secure-password" not in message for message in messages)
 
 
+def test_self_deactivation_attempt_is_logged(
+    client: TestClient, caplog: pytest.LogCaptureFixture
+) -> None:
+    client.post("/api/auth/login", json={"email": "admin@example.edu", "password": PASSWORD})
+
+    with caplog.at_level(logging.WARNING, logger="sgms.security"):
+        response = client.patch("/api/users/1/active", json={"is_active": False})
+
+    assert response.status_code == 400
+    assert any(
+        "event=account_status_changed outcome=failure" in message
+        and "self_deactivation" in message
+        for message in security_messages(caplog)
+    )
+
+
+def test_invalid_session_is_logged(
+    client: TestClient, caplog: pytest.LogCaptureFixture
+) -> None:
+    client.cookies.set("sgms_session", "valid-looking-but-unknown-token")
+
+    with caplog.at_level(logging.WARNING, logger="sgms.security"):
+        response = client.get("/api/auth/me")
+
+    assert response.status_code == 401
+    assert any(
+        "event=session outcome=failure" in message
+        and "invalid_session" in message
+        for message in security_messages(caplog)
+    )
+
+
 def test_blocked_cross_origin_write_is_logged(
     client: TestClient, caplog: pytest.LogCaptureFixture
 ) -> None:
@@ -103,6 +135,21 @@ def test_authorization_denial_is_logged(
     )
 
 
+def test_sensitive_details_are_redacted(caplog: pytest.LogCaptureFixture) -> None:
+    with caplog.at_level(logging.INFO, logger="sgms.security"):
+        log_security_event(
+            "test_event",
+            "failure",
+            password="never-log-this-password",
+            session_token="never-log-this-token",
+        )
+
+    message = security_messages(caplog)[0]
+    assert "never-log-this-password" not in message
+    assert "never-log-this-token" not in message
+    assert message.count("redacted") == 2
+
+
 def test_log_details_are_single_line(caplog: pytest.LogCaptureFixture) -> None:
     with caplog.at_level(logging.INFO, logger="sgms.security"):
         log_security_event("test_event", "success", detail="first\nsecond")
@@ -110,3 +157,15 @@ def test_log_details_are_single_line(caplog: pytest.LogCaptureFixture) -> None:
     message = security_messages(caplog)[0]
     assert "first\\\\nsecond" in message
     assert "\n" not in message
+
+
+def test_log_details_escape_all_control_characters(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    with caplog.at_level(logging.INFO, logger="sgms.security"):
+        log_security_event("test_event", "success", detail="first\rsecond\tthird\x00")
+
+    message = security_messages(caplog)[0]
+    assert "first\\\\rsecond" in message
+    assert "second\\\\tthird" in message
+    assert all(character not in message for character in "\r\t\x00")
