@@ -23,10 +23,12 @@ export default function AdminDashboard() {
     scope: "all",
   });
   const [loading, setLoading] = useState(true);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [loadError, setLoadError] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [working, setWorking] = useState(false);
+  const [busyAction, setBusyAction] = useState("");
   const [approvalData, setApprovalData] = useState<ApprovalData>({
     requests: [],
     auditTrail: [],
@@ -35,6 +37,13 @@ export default function AdminDashboard() {
   const [approvalError, setApprovalError] = useState("");
   const [reviewNotes, setReviewNotes] = useState<Record<number, string>>({});
   const [reviewing, setReviewing] = useState(false);
+  const [userQuery, setUserQuery] = useState("");
+  const [showAllSections, setShowAllSections] = useState(false);
+  const [approvalSection, setApprovalSection] = useState("");
+  const [approvalReason, setApprovalReason] = useState("");
+  const [expandedRequests, setExpandedRequests] = useState<Record<number, boolean>>({});
+  const [auditEvent, setAuditEvent] = useState("");
+  const [auditLimit, setAuditLimit] = useState(8);
 
   useEffect(() => {
     let active = true;
@@ -45,6 +54,7 @@ export default function AdminDashboard() {
         const patch = await loadAdminData(refresh.scope);
         if (active) {
           setData((current) => ({ ...current, ...patch }));
+          setLastUpdated(new Date());
         }
       } catch (loadError) {
         if (active) {
@@ -82,18 +92,24 @@ export default function AdminDashboard() {
     };
   }, [data.sections, refresh]);
 
+  function refreshAll() {
+    setRefresh((current) => ({ key: current.key + 1, scope: "all" }));
+  }
+
   async function save(
     event: FormEvent<HTMLFormElement>,
     action: () => Promise<unknown>,
     successMessage: string,
     resetForm = true,
     scope: AdminRefreshScope = "all",
+    busyLabel = "Saving...",
   ) {
     const form = event.currentTarget;
     event.preventDefault();
     setError("");
     setMessage("");
     setWorking(true);
+    setBusyAction(busyLabel);
     try {
       await action();
       if (resetForm) form.reset();
@@ -103,6 +119,7 @@ export default function AdminDashboard() {
       setError(messageOf(saveError));
     } finally {
       setWorking(false);
+      setBusyAction("");
     }
   }
 
@@ -119,6 +136,7 @@ export default function AdminDashboard() {
       "Academic year created.",
       true,
       "calendar",
+      "Adding year...",
     );
   }
 
@@ -140,6 +158,7 @@ export default function AdminDashboard() {
       "Academic term created.",
       true,
       "calendar",
+      "Adding term...",
     );
   }
 
@@ -157,6 +176,7 @@ export default function AdminDashboard() {
       "Account created.",
       true,
       "users",
+      "Creating account...",
     );
   }
 
@@ -173,6 +193,7 @@ export default function AdminDashboard() {
       "Course created.",
       true,
       "catalog",
+      "Adding course...",
     );
   }
 
@@ -194,6 +215,7 @@ export default function AdminDashboard() {
       "Course section created.",
       true,
       "sections",
+      "Adding section...",
     );
   }
 
@@ -211,6 +233,7 @@ export default function AdminDashboard() {
       "Student enrolled.",
       true,
       "sections",
+      "Enrolling student...",
     );
   }
 
@@ -225,6 +248,7 @@ export default function AdminDashboard() {
       "Grade scale saved.",
       false,
       "scale",
+      "Saving grade scale...",
     );
   }
 
@@ -249,6 +273,7 @@ export default function AdminDashboard() {
     setError("");
     setMessage("");
     setReviewing(true);
+    setBusyAction("Reviewing request...");
     try {
       await reviewGradeChange(correctionId, decision, note);
       setApprovalData(await loadApprovalData(data.sections));
@@ -262,6 +287,7 @@ export default function AdminDashboard() {
       setError(messageOf(reviewError));
     } finally {
       setReviewing(false);
+      setBusyAction("");
     }
   }
 
@@ -275,6 +301,54 @@ export default function AdminDashboard() {
       ),
     [data.sections],
   );
+  const visibleSections = useMemo(
+    () => (showAllSections ? data.sections : data.sections.slice(0, 6)),
+    [data.sections, showAllSections],
+  );
+  const sortedGradeBands = useMemo(
+    () =>
+      [...data.gradeBands].sort(
+        (left, right) => left.minimum_percentage - right.minimum_percentage,
+      ),
+    [data.gradeBands],
+  );
+  const gradeScaleIssues = useMemo(() => {
+    const issues: string[] = [];
+    const codes = data.gradeBands
+      .map((band) => band.code.trim().toUpperCase())
+      .filter(Boolean);
+    if (data.gradeBands.length < 2) issues.push("Keep at least two grade bands.");
+    if (!data.gradeBands.some((band) => band.minimum_percentage === 0)) {
+      issues.push("Include one band starting at 0%.");
+    }
+    if (new Set(codes).size !== codes.length) {
+      issues.push("Grade codes must be unique.");
+    }
+    if (
+      data.gradeBands.some(
+        (band) => band.minimum_percentage < 0 || band.minimum_percentage > 100,
+      )
+    ) {
+      issues.push("Minimums must be between 0% and 100%.");
+    }
+    return issues;
+  }, [data.gradeBands]);
+  const filteredRequests = useMemo(
+    () =>
+      approvalData.requests.filter(
+        (request) =>
+          (!approvalSection || String(request.section_id) === approvalSection) &&
+          (!approvalReason || request.reason_code === approvalReason),
+      ),
+    [approvalData.requests, approvalSection, approvalReason],
+  );
+  const filteredAuditTrail = useMemo(
+    () =>
+      approvalData.auditTrail.filter(
+        (event) => !auditEvent || event.event === auditEvent,
+      ),
+    [approvalData.auditTrail, auditEvent],
+  );
   const students = useMemo(
     () => data.users.filter((user) => user.role === "student"),
     [data.users],
@@ -283,6 +357,19 @@ export default function AdminDashboard() {
     () => data.users.filter((user) => user.role === "instructor"),
     [data.users],
   );
+  const admins = useMemo(
+    () => data.users.filter((user) => user.role === "admin"),
+    [data.users],
+  );
+  const filteredUsers = useMemo(() => {
+    const query = userQuery.trim().toLowerCase();
+    if (!query) return data.users;
+    return data.users.filter((user) =>
+      [user.full_name, user.email, user.role].some((value) =>
+        value.toLowerCase().includes(query),
+      ),
+    );
+  }, [data.users, userQuery]);
   const yearById = useMemo(
     () => new Map(data.years.map((year) => [year.id, year.name])),
     [data.years],
@@ -294,15 +381,42 @@ export default function AdminDashboard() {
       { label: "Courses", value: data.courses.length, hint: "Catalog entries" },
       { label: "Sections", value: data.sections.length, hint: "Scheduled classes" },
       { label: "Students", value: students.length, hint: "Active accounts" },
+      { label: "Instructors", value: instructors.length, hint: "Teaching staff" },
+      { label: "Administrators", value: admins.length, hint: "Setup access" },
+      {
+        label: "Pending reviews",
+        value: approvalData.requests.length,
+        hint: "Grade corrections",
+      },
     ],
-    [data.years, data.terms, data.courses, data.sections, students.length],
+    [
+      data.years,
+      data.terms,
+      data.courses,
+      data.sections,
+      students.length,
+      instructors.length,
+      admins.length,
+      approvalData.requests.length,
+    ],
+  );
+  const setupChecks = useMemo(
+    () => [
+      { label: "Academic year", done: data.years.length > 0 },
+      { label: "Term", done: data.terms.length > 0 },
+      { label: "Course", done: data.courses.length > 0 },
+      { label: "Instructor", done: instructors.length > 0 },
+      { label: "Section", done: data.sections.length > 0 },
+      { label: "Student", done: students.length > 0 },
+    ],
+    [data.years.length, data.terms.length, data.courses.length, data.sections.length, instructors.length, students.length],
   );
 
   return (
     <section
       className="dashboard-layout"
       aria-labelledby="admin-title"
-      aria-busy={loading}
+      aria-busy={loading || working || reviewing}
     >
       <div className="dashboard-heading">
         <div>
@@ -312,33 +426,95 @@ export default function AdminDashboard() {
             Manage the calendar, accounts, course sections, enrollment, and grade scale.
           </p>
         </div>
-        <span className="term-pill">
-          {loading ? "Loading setup..." : `${data.sections.length} sections`}
-        </span>
+        <div className="heading-actions">
+          <span className="term-pill">
+            {loading ? "Loading setup..." : `${data.sections.length} sections`}
+          </span>
+          <button
+            className="secondary-button secondary-button--compact"
+            type="button"
+            onClick={refreshAll}
+            disabled={loading}
+          >
+            Refresh
+          </button>
+          <span className="updated-at" aria-live="polite">
+            {lastUpdated
+              ? `Updated ${lastUpdated.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+              : "Not updated yet"}
+          </span>
+        </div>
       </div>
+
+      <nav className="admin-quick-nav" aria-label="Admin setup sections">
+        <a href="#admin-years">Years</a>
+        <a href="#admin-terms">Terms</a>
+        <a href="#admin-accounts">Accounts</a>
+        <a href="#admin-courses">Courses</a>
+        <a href="#admin-enrollment">Enrollment</a>
+        <a href="#admin-scale">Grade scale</a>
+        <a href="#admin-approvals">Approvals</a>
+        <a href="#admin-audit">Audit trail</a>
+      </nav>
 
       {error && <p className="form-error dashboard-message" role="alert">{error}</p>}
       {message && <p className="success-message dashboard-message" role="status">{message}</p>}
 
       {!loading && !loadError && (
-        <div className="stat-grid">
-          {stats.map((stat, index) => (
-            <article
-              className={`stat-card ${index === 0 ? "stat-card--accent" : ""}`}
-              key={stat.label}
+        <>
+          <section className="panel setup-panel" aria-labelledby="setup-progress-title">
+            <div className="panel-title-row">
+              <div>
+                <p className="eyebrow">SETUP PROGRESS</p>
+                <h2 id="setup-progress-title">Getting started</h2>
+              </div>
+              <span className="term-pill">
+                {setupChecks.filter((check) => check.done).length}/{setupChecks.length} complete
+              </span>
+            </div>
+            <div
+              className="setup-progress-track"
+              role="progressbar"
+              aria-label="Academic setup progress"
+              aria-valuemin={0}
+              aria-valuemax={setupChecks.length}
+              aria-valuenow={setupChecks.filter((check) => check.done).length}
             >
-              <span className="stat-label">{stat.label}</span>
-              <strong className="stat-value">{stat.value}</strong>
-              <span className="stat-hint">{stat.hint}</span>
-            </article>
-          ))}
-        </div>
+              <span
+                style={{
+                  width: `${(setupChecks.filter((check) => check.done).length / setupChecks.length) * 100}%`,
+                }}
+              />
+            </div>
+            <ul className="setup-checks">
+              {setupChecks.map((check) => (
+                <li key={check.label} className={check.done ? "is-done" : ""}>
+                  <span aria-hidden="true">{check.done ? "✓" : "○"}</span>
+                  {check.label}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <div className="stat-grid">
+            {stats.map((stat, index) => (
+              <article
+                className={`stat-card ${index === 0 ? "stat-card--accent" : ""}`}
+                key={stat.label}
+              >
+                <span className="stat-label">{stat.label}</span>
+                <strong className="stat-value">{stat.value}</strong>
+                <span className="stat-hint">{stat.hint}</span>
+              </article>
+            ))}
+          </div>
+        </>
       )}
 
       {loading ? (
         <>
           <div className="stat-grid" aria-hidden="true">
-            {[0, 1, 2, 3, 4].map((index) => (
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((index) => (
               <span className="skeleton skeleton-stat" key={index} />
             ))}
           </div>
@@ -357,16 +533,14 @@ export default function AdminDashboard() {
           <button
             className="secondary-button"
             type="button"
-            onClick={() =>
-              setRefresh((current) => ({ key: current.key + 1, scope: "all" }))
-            }
+            onClick={refreshAll}
           >
             Retry loading setup
           </button>
         </div>
       ) : (
         <div className="dashboard-grid">
-        <article className="panel">
+        <article className="panel" id="admin-years">
           <h2>Academic years</h2>
           <form className="form-grid" onSubmit={createYear}>
             <label>
@@ -381,7 +555,9 @@ export default function AdminDashboard() {
               Ends
               <input name="end_date" type="date" required />
             </label>
-            <button className="primary-button" disabled={working}>Add academic year</button>
+            <button className="primary-button" disabled={working}>
+              {working ? busyAction : "Add academic year"}
+            </button>
           </form>
           <ul className="record-list">
             {data.years.map((year) => (
@@ -394,7 +570,7 @@ export default function AdminDashboard() {
           </ul>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-terms">
           <h2>Academic terms</h2>
           <form className="form-grid" onSubmit={createTerm}>
             <label>
@@ -419,7 +595,7 @@ export default function AdminDashboard() {
               <input name="end_date" type="date" required />
             </label>
             <button className="primary-button" disabled={working || data.years.length === 0}>
-              Add term
+              {working ? busyAction : "Add term"}
             </button>
           </form>
           <ul className="record-list">
@@ -433,7 +609,7 @@ export default function AdminDashboard() {
           </ul>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-accounts">
           <h2>Accounts</h2>
           <form className="form-grid" onSubmit={createUser}>
             <label>
@@ -456,24 +632,50 @@ export default function AdminDashboard() {
                 <option value="admin">Academic administrator</option>
               </select>
             </label>
-            <button className="primary-button" disabled={working}>Create account</button>
+            <button className="primary-button" disabled={working}>
+              {working ? busyAction : "Create account"}
+            </button>
           </form>
           <p className="panel-note">
             Accounts are not self-registered. Deliver account credentials to each user securely.
           </p>
+          <div className="account-search-row">
+            <label>
+              Find an account
+              <input
+                type="search"
+                value={userQuery}
+                placeholder="Name, email, or role"
+                onChange={(event) => setUserQuery(event.target.value)}
+              />
+            </label>
+            <span className="term-pill">{filteredUsers.length} shown</span>
+          </div>
           <ul className="record-list">
-            {data.users.slice(0, 5).map((user) => (
+            {filteredUsers.slice(0, 8).map((user) => (
               <li key={user.id}>
                 <strong>{user.full_name}</strong>
-                <span>{user.role} · {user.email}</span>
+                <span>
+                  <span className={`role-badge role-badge--${user.role}`}>{user.role}</span>{" "}
+                  {user.email}
+                </span>
               </li>
             ))}
-            {data.users.length === 0 && <li className="empty-state">No accounts yet.</li>}
+            {filteredUsers.length === 0 && (
+              <li className="empty-state">
+                {data.users.length === 0
+                  ? "No accounts yet."
+                  : "No accounts match that search."}
+              </li>
+            )}
           </ul>
         </article>
 
-        <article className="panel">
-          <h2>Courses and sections</h2>
+        <article className="panel" id="admin-courses">
+          <div className="panel-title-row">
+            <h2>Courses and sections</h2>
+            <span className="term-pill">{data.sections.length} sections</span>
+          </div>
           <form className="form-grid" onSubmit={createCourse}>
             <label>
               Course code
@@ -487,7 +689,9 @@ export default function AdminDashboard() {
               Description
               <textarea name="description" rows={2} maxLength={2000} />
             </label>
-            <button className="primary-button" disabled={working}>Add course</button>
+            <button className="primary-button" disabled={working}>
+              {working ? busyAction : "Add course"}
+            </button>
           </form>
           <form className="form-grid nested-form" onSubmit={createSection}>
             <label>
@@ -527,11 +731,11 @@ export default function AdminDashboard() {
               className="primary-button"
               disabled={working || data.courses.length === 0 || data.terms.length === 0 || instructors.length === 0}
             >
-              Add section
+              {working ? busyAction : "Add section"}
             </button>
           </form>
           <ul className="record-list">
-            {data.sections.slice(0, 6).map((section) => (
+            {visibleSections.map((section) => (
               <li key={section.id}>
                 <strong>{section.course_code} · Section {section.section_code}</strong>
                 <span>{section.academic_year_name} · {section.term_name} · {section.instructor_name}</span>
@@ -539,9 +743,22 @@ export default function AdminDashboard() {
             ))}
             {data.sections.length === 0 && <li className="empty-state">No sections yet.</li>}
           </ul>
+          {data.sections.length > 6 && (
+            <div className="button-row list-toggle-row">
+              <button
+                className="text-button"
+                type="button"
+                onClick={() => setShowAllSections((current) => !current)}
+              >
+                {showAllSections
+                  ? "Show fewer sections"
+                  : `Show all ${data.sections.length} sections`}
+              </button>
+            </div>
+          )}
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-enrollment">
           <h2>Student enrollment</h2>
           <form className="form-grid" onSubmit={enrollStudent}>
             <label>
@@ -570,16 +787,37 @@ export default function AdminDashboard() {
               className="primary-button"
               disabled={working || data.sections.length === 0 || students.length === 0}
             >
-              Enroll student
+              {working ? busyAction : "Enroll student"}
             </button>
           </form>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-scale">
           <h2>Letter-grade scale</h2>
           <p className="panel-note">
             Set each grade minimum. Keep at least two bands, including one starting at 0%.
           </p>
+          <div className="grade-scale-preview" role="img" aria-label="Grade scale preview">
+            {sortedGradeBands.map((band, index) => {
+              const upper = sortedGradeBands[index + 1]?.minimum_percentage ?? 100;
+              const width = Math.max(0, upper - band.minimum_percentage);
+              return (
+                <div className="grade-scale-segment" key={`${band.code}-${index}`} style={{ width: `${width}%` }}>
+                  <strong>{band.code || "?"}</strong>
+                  <small>{band.minimum_percentage}%</small>
+                </div>
+              );
+            })}
+          </div>
+          {gradeScaleIssues.length > 0 ? (
+            <ul className="scale-issues" role="status">
+              {gradeScaleIssues.map((issue) => (
+                <li key={issue}>{issue}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="scale-ok" role="status">Scale rules look good.</p>
+          )}
           <form className="form-grid" onSubmit={saveGradeScale}>
             <div className="grade-band-editor">
               {data.gradeBands.map((band, index) => (
@@ -611,12 +849,16 @@ export default function AdminDashboard() {
                     className="text-button text-button--danger"
                     type="button"
                     disabled={working || data.gradeBands.length <= 2}
-                    onClick={() =>
-                      setData((current) => ({
-                        ...current,
-                        gradeBands: current.gradeBands.filter((_, bandIndex) => bandIndex !== index),
-                      }))
-                    }
+                    onClick={() => {
+                      if (window.confirm(`Remove grade band ${band.code}?`)) {
+                        setData((current) => ({
+                          ...current,
+                          gradeBands: current.gradeBands.filter(
+                            (_, bandIndex) => bandIndex !== index,
+                          ),
+                        }));
+                      }
+                    }}
                     aria-label={`Remove grade band ${band.code}`}
                   >
                     Remove
@@ -637,12 +879,14 @@ export default function AdminDashboard() {
               >
                 Add grade band
               </button>
-              <button className="primary-button" disabled={working}>Save grade scale</button>
+              <button className="primary-button" disabled={working}>
+                {working ? busyAction : "Save grade scale"}
+              </button>
             </div>
           </form>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-approvals">
           <div className="panel-title-row">
             <div>
               <p className="eyebrow">APPROVAL QUEUE</p>
@@ -653,6 +897,39 @@ export default function AdminDashboard() {
           <p className="panel-note">
             Instructor corrections stay pending until an academic administrator approves them.
           </p>
+          {approvalData.requests.length > 0 && (
+            <div className="approval-filters">
+              <label>
+                Section
+                <select
+                  value={approvalSection}
+                  onChange={(event) => setApprovalSection(event.target.value)}
+                >
+                  <option value="">All sections</option>
+                  {data.sections.map((section) => (
+                    <option key={section.id} value={section.id}>
+                      {sectionLabels.get(section.id)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Reason
+                <select
+                  value={approvalReason}
+                  onChange={(event) =>
+                    setApprovalReason(event.target.value as CorrectionReasonCode | "")
+                  }
+                >
+                  <option value="">All reasons</option>
+                  {Object.entries(reasonCodeLabels).map(([code, label]) => (
+                    <option key={code} value={code}>{label}</option>
+                  ))}
+                </select>
+              </label>
+              <span className="filter-count">{filteredRequests.length} shown</span>
+            </div>
+          )}
           {approvalError && <p className="form-error" role="alert">{approvalError}</p>}
           {approvalLoading ? (
             <p className="panel-note" role="status" aria-live="polite">
@@ -660,68 +937,124 @@ export default function AdminDashboard() {
             </p>
           ) : approvalData.requests.length === 0 ? (
             <p className="empty-state">No grade changes are waiting for review.</p>
+          ) : filteredRequests.length === 0 ? (
+            <p className="empty-state">No requests match these filters.</p>
           ) : (
             <ul className="review-list">
-              {approvalData.requests.map((request) => (
-                <li key={request.id}>
-                  <div className="review-request-heading">
-                    <strong>{request.student_name}</strong>
-                    <span>{sectionLabels.get(request.section_id) ?? `Section ${request.section_id}`}</span>
-                  </div>
-                  <p>
-                    {request.assessment_title}: {request.previous_points} →{" "}
-                    <strong>{request.new_points}</strong> points ·{" "}
-                    {request.previous_percentage}% {request.previous_letter_grade} →{" "}
-                    {request.new_percentage}% {request.new_letter_grade}
-                  </p>
-                  <p className="review-reason">
-                    {reasonCodeLabels[request.reason_code as CorrectionReasonCode]} ·{" "}
-                    {request.reason}
-                  </p>
-                  <p className="panel-note">
-                    Requested by {request.requested_by_name} on{" "}
-                    {new Date(request.changed_at).toLocaleString()}
-                  </p>
-                  <label>
-                    Review note
-                    <textarea
-                      rows={2}
-                      maxLength={1000}
-                      value={reviewNotes[request.id] ?? ""}
-                      placeholder="Explain an approval or rejection"
-                      onChange={(event) =>
-                        setReviewNotes((current) => ({
+              {filteredRequests.map((request) => {
+                const percentageDelta =
+                  request.new_percentage - request.previous_percentage;
+                const pointDelta = request.new_points - request.previous_points;
+                const detailsOpen = Boolean(expandedRequests[request.id]);
+                return (
+                  <li key={request.id}>
+                    <div className="review-request-heading">
+                      <strong>{request.student_name}</strong>
+                      <span>{sectionLabels.get(request.section_id) ?? `Section ${request.section_id}`}</span>
+                      <span
+                        className={`change-badge change-badge--${percentageDelta >= 0 ? "up" : "down"}`}
+                      >
+                        {percentageDelta >= 0 ? "+" : ""}
+                        {percentageDelta.toFixed(1)} pts
+                      </span>
+                    </div>
+                    <p>
+                      {request.assessment_title}:{" "}
+                      <strong>
+                        {request.previous_points} → {request.new_points}
+                      </strong>{" "}
+                      points ({pointDelta >= 0 ? "+" : ""}
+                      {pointDelta} raw)
+                    </p>
+                    <p className="review-reason">
+                      {reasonCodeLabels[request.reason_code as CorrectionReasonCode]} ·{" "}
+                      {request.reason}
+                    </p>
+                    <button
+                      className="text-button details-toggle"
+                      type="button"
+                      aria-expanded={detailsOpen}
+                      aria-controls={`request-details-${request.id}`}
+                      onClick={() =>
+                        setExpandedRequests((current) => ({
                           ...current,
-                          [request.id]: event.target.value,
+                          [request.id]: !current[request.id],
                         }))
                       }
-                    />
-                  </label>
-                  <div className="button-row">
-                    <button
-                      className="primary-button"
-                      type="button"
-                      disabled={reviewing}
-                      onClick={() => void review(request.id, "approve")}
                     >
-                      Approve and apply
+                      {detailsOpen ? "Hide details" : "Show details"}
                     </button>
-                    <button
-                      className="secondary-button"
-                      type="button"
-                      disabled={reviewing}
-                      onClick={() => void review(request.id, "reject")}
+                    <div
+                      className="review-details"
+                      id={`request-details-${request.id}`}
+                      hidden={!detailsOpen}
                     >
-                      Reject request
-                    </button>
-                  </div>
-                </li>
-              ))}
+                      <p>
+                        {request.previous_percentage}% {request.previous_letter_grade} →{" "}
+                        {request.new_percentage}% {request.new_letter_grade}
+                      </p>
+                      <p className="panel-note">
+                        Requested by {request.requested_by_name} on{" "}
+                        {new Date(request.changed_at).toLocaleString()}
+                      </p>
+                    </div>
+                    <label>
+                      Review note
+                      <textarea
+                        rows={2}
+                        maxLength={1000}
+                        value={reviewNotes[request.id] ?? ""}
+                        placeholder="Explain an approval or rejection"
+                        onChange={(event) =>
+                          setReviewNotes((current) => ({
+                            ...current,
+                            [request.id]: event.target.value,
+                          }))
+                        }
+                      />
+                    </label>
+                    <div className="button-row">
+                      <button
+                        className="primary-button"
+                        type="button"
+                        disabled={reviewing}
+                        onClick={() => {
+                          if (
+                            window.confirm(
+                              `Approve and apply the grade change for ${request.student_name}?`,
+                            )
+                          ) {
+                            void review(request.id, "approve");
+                          }
+                        }}
+                      >
+                        {reviewing ? busyAction : "Approve and apply"}
+                      </button>
+                      <button
+                        className="secondary-button"
+                        type="button"
+                        disabled={reviewing}
+                        onClick={() => {
+                          if (
+                            window.confirm(
+                              `Reject the grade change request for ${request.student_name}?`,
+                            )
+                          ) {
+                            void review(request.id, "reject");
+                          }
+                        }}
+                      >
+                        {reviewing ? busyAction : "Reject request"}
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-audit">
           <div className="panel-title-row">
             <div>
               <p className="eyebrow">ACCOUNTABILITY</p>
@@ -729,23 +1062,58 @@ export default function AdminDashboard() {
             </div>
             <span className="term-pill">{approvalData.auditTrail.length} events</span>
           </div>
+          {approvalData.auditTrail.length > 0 && (
+            <div className="approval-filters audit-filters">
+              <label>
+                Event type
+                <select
+                  value={auditEvent}
+                  onChange={(event) => {
+                    setAuditEvent(event.target.value);
+                    setAuditLimit(8);
+                  }}
+                >
+                  <option value="">All events</option>
+                  <option value="requested">Requested</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </label>
+              <span className="filter-count">{filteredAuditTrail.length} shown</span>
+            </div>
+          )}
           {approvalData.auditTrail.length === 0 ? (
             <p className="empty-state">No grade change events have been recorded yet.</p>
+          ) : filteredAuditTrail.length === 0 ? (
+            <p className="empty-state">No events match this filter.</p>
           ) : (
-            <ol className="audit-list">
-              {approvalData.auditTrail.slice(0, 20).map((event) => (
-                <li key={event.id}>
-                  <span className={`review-badge review-badge--${event.event}`}>
-                    {event.event}
-                  </span>
-                  <div>
-                    <strong>{event.actor_name}</strong> ·{" "}
-                    {new Date(event.occurred_at).toLocaleString()}
-                    <p>{event.note || "No note recorded."}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <>
+              <ol className="audit-list">
+                {filteredAuditTrail.slice(0, auditLimit).map((event) => (
+                  <li key={event.id}>
+                    <span className={`review-badge review-badge--${event.event}`}>
+                      {event.event}
+                    </span>
+                    <div>
+                      <strong>{event.actor_name}</strong> ·{" "}
+                      {new Date(event.occurred_at).toLocaleString()}
+                      <p>{event.note || "No note recorded."}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {filteredAuditTrail.length > auditLimit && (
+                <div className="button-row list-toggle-row">
+                  <button
+                    className="text-button"
+                    type="button"
+                    onClick={() => setAuditLimit((current) => current + 8)}
+                  >
+                    Show more events
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </article>
         </div>
