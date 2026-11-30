@@ -37,6 +37,7 @@ export default function AdminDashboard() {
   const [reviewNotes, setReviewNotes] = useState<Record<number, string>>({});
   const [reviewing, setReviewing] = useState(false);
   const [userQuery, setUserQuery] = useState("");
+  const [showAllSections, setShowAllSections] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -281,6 +282,10 @@ export default function AdminDashboard() {
         ]),
       ),
     [data.sections],
+  );
+  const visibleSections = useMemo(
+    () => (showAllSections ? data.sections : data.sections.slice(0, 6)),
+    [data.sections, showAllSections],
   );
   const students = useMemo(
     () => data.users.filter((user) => user.role === "student"),
@@ -601,7 +606,10 @@ export default function AdminDashboard() {
         </article>
 
         <article className="panel" id="admin-courses">
-          <h2>Courses and sections</h2>
+          <div className="panel-title-row">
+            <h2>Courses and sections</h2>
+            <span className="term-pill">{data.sections.length} sections</span>
+          </div>
           <form className="form-grid" onSubmit={createCourse}>
             <label>
               Course code
@@ -659,7 +667,7 @@ export default function AdminDashboard() {
             </button>
           </form>
           <ul className="record-list">
-            {data.sections.slice(0, 6).map((section) => (
+            {visibleSections.map((section) => (
               <li key={section.id}>
                 <strong>{section.course_code} · Section {section.section_code}</strong>
                 <span>{section.academic_year_name} · {section.term_name} · {section.instructor_name}</span>
@@ -667,6 +675,19 @@ export default function AdminDashboard() {
             ))}
             {data.sections.length === 0 && <li className="empty-state">No sections yet.</li>}
           </ul>
+          {data.sections.length > 6 && (
+            <div className="button-row list-toggle-row">
+              <button
+                className="text-button"
+                type="button"
+                onClick={() => setShowAllSections((current) => !current)}
+              >
+                {showAllSections
+                  ? "Show fewer sections"
+                  : `Show all ${data.sections.length} sections`}
+              </button>
+            </div>
+          )}
         </article>
 
         <article className="panel" id="admin-enrollment">

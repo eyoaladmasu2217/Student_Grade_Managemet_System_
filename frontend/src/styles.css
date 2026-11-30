@@ -1311,6 +1311,10 @@ textarea:focus {
   border-top: 1px solid rgba(214, 221, 235, 0.7);
 }
 
+.list-toggle-row {
+  margin-top: 10px;
+}
+
 .record-list {
   display: grid;
   gap: 8px;
