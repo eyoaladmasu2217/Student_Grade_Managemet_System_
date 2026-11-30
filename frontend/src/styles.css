@@ -1414,6 +1414,61 @@ textarea:focus {
   min-height: 38px;
 }
 
+.grade-scale-preview {
+  display: flex;
+  overflow: hidden;
+  margin-top: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: var(--glass-inset);
+}
+
+.grade-scale-segment {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(135deg, rgba(79, 109, 246, 0.14), rgba(122, 92, 240, 0.12));
+  text-align: center;
+}
+
+.grade-scale-segment:last-child {
+  border-right: 0;
+}
+
+.grade-scale-segment strong {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.grade-scale-segment small {
+  color: var(--color-muted);
+  font-size: 9px;
+}
+
+.scale-issues,
+.scale-ok {
+  margin: 10px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.scale-issues {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+  color: #963838;
+}
+
+.scale-ok {
+  color: #0f6a4c;
+  font-weight: 600;
+}
+
 .text-button {
   min-height: 36px;
   padding: 7px 11px;

@@ -287,6 +287,34 @@ export default function AdminDashboard() {
     () => (showAllSections ? data.sections : data.sections.slice(0, 6)),
     [data.sections, showAllSections],
   );
+  const sortedGradeBands = useMemo(
+    () =>
+      [...data.gradeBands].sort(
+        (left, right) => left.minimum_percentage - right.minimum_percentage,
+      ),
+    [data.gradeBands],
+  );
+  const gradeScaleIssues = useMemo(() => {
+    const issues: string[] = [];
+    const codes = data.gradeBands
+      .map((band) => band.code.trim().toUpperCase())
+      .filter(Boolean);
+    if (data.gradeBands.length < 2) issues.push("Keep at least two grade bands.");
+    if (!data.gradeBands.some((band) => band.minimum_percentage === 0)) {
+      issues.push("Include one band starting at 0%.");
+    }
+    if (new Set(codes).size !== codes.length) {
+      issues.push("Grade codes must be unique.");
+    }
+    if (
+      data.gradeBands.some(
+        (band) => band.minimum_percentage < 0 || band.minimum_percentage > 100,
+      )
+    ) {
+      issues.push("Minimums must be between 0% and 100%.");
+    }
+    return issues;
+  }, [data.gradeBands]);
   const students = useMemo(
     () => data.users.filter((user) => user.role === "student"),
     [data.users],
@@ -729,6 +757,27 @@ export default function AdminDashboard() {
           <p className="panel-note">
             Set each grade minimum. Keep at least two bands, including one starting at 0%.
           </p>
+          <div className="grade-scale-preview" role="img" aria-label="Grade scale preview">
+            {sortedGradeBands.map((band, index) => {
+              const upper = sortedGradeBands[index + 1]?.minimum_percentage ?? 100;
+              const width = Math.max(0, upper - band.minimum_percentage);
+              return (
+                <div className="grade-scale-segment" key={`${band.code}-${index}`} style={{ width: `${width}%` }}>
+                  <strong>{band.code || "?"}</strong>
+                  <small>{band.minimum_percentage}%</small>
+                </div>
+              );
+            })}
+          </div>
+          {gradeScaleIssues.length > 0 ? (
+            <ul className="scale-issues" role="status">
+              {gradeScaleIssues.map((issue) => (
+                <li key={issue}>{issue}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="scale-ok" role="status">Scale rules look good.</p>
+          )}
           <form className="form-grid" onSubmit={saveGradeScale}>
             <div className="grade-band-editor">
               {data.gradeBands.map((band, index) => (
