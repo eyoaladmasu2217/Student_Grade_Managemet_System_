@@ -338,6 +338,17 @@ export default function AdminDashboard() {
         </div>
       </div>
 
+      <nav className="admin-quick-nav" aria-label="Admin setup sections">
+        <a href="#admin-years">Years</a>
+        <a href="#admin-terms">Terms</a>
+        <a href="#admin-accounts">Accounts</a>
+        <a href="#admin-courses">Courses</a>
+        <a href="#admin-enrollment">Enrollment</a>
+        <a href="#admin-scale">Grade scale</a>
+        <a href="#admin-approvals">Approvals</a>
+        <a href="#admin-audit">Audit trail</a>
+      </nav>
+
       {error && <p className="form-error dashboard-message" role="alert">{error}</p>}
       {message && <p className="success-message dashboard-message" role="status">{message}</p>}
 
@@ -385,7 +396,7 @@ export default function AdminDashboard() {
         </div>
       ) : (
         <div className="dashboard-grid">
-        <article className="panel">
+        <article className="panel" id="admin-years">
           <h2>Academic years</h2>
           <form className="form-grid" onSubmit={createYear}>
             <label>
@@ -413,7 +424,7 @@ export default function AdminDashboard() {
           </ul>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-terms">
           <h2>Academic terms</h2>
           <form className="form-grid" onSubmit={createTerm}>
             <label>
@@ -452,7 +463,7 @@ export default function AdminDashboard() {
           </ul>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-accounts">
           <h2>Accounts</h2>
           <form className="form-grid" onSubmit={createUser}>
             <label>
@@ -491,7 +502,7 @@ export default function AdminDashboard() {
           </ul>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-courses">
           <h2>Courses and sections</h2>
           <form className="form-grid" onSubmit={createCourse}>
             <label>
@@ -560,7 +571,7 @@ export default function AdminDashboard() {
           </ul>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-enrollment">
           <h2>Student enrollment</h2>
           <form className="form-grid" onSubmit={enrollStudent}>
             <label>
@@ -594,7 +605,7 @@ export default function AdminDashboard() {
           </form>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-scale">
           <h2>Letter-grade scale</h2>
           <p className="panel-note">
             Set each grade minimum. Keep at least two bands, including one starting at 0%.
@@ -661,7 +672,7 @@ export default function AdminDashboard() {
           </form>
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-approvals">
           <div className="panel-title-row">
             <div>
               <p className="eyebrow">APPROVAL QUEUE</p>
@@ -740,7 +751,7 @@ export default function AdminDashboard() {
           )}
         </article>
 
-        <article className="panel">
+        <article className="panel" id="admin-audit">
           <div className="panel-title-row">
             <div>
               <p className="eyebrow">ACCOUNTABILITY</p>
