@@ -1966,6 +1966,10 @@ textarea:focus {
   font-size: 11px;
 }
 
+.audit-filters {
+  grid-template-columns: minmax(0, 240px) auto;
+}
+
 .filter-count {
   padding-bottom: 10px;
   color: var(--color-faint);

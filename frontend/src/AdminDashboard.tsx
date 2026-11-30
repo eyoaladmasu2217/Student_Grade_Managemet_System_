@@ -41,6 +41,8 @@ export default function AdminDashboard() {
   const [approvalSection, setApprovalSection] = useState("");
   const [approvalReason, setApprovalReason] = useState("");
   const [expandedRequests, setExpandedRequests] = useState<Record<number, boolean>>({});
+  const [auditEvent, setAuditEvent] = useState("");
+  const [auditLimit, setAuditLimit] = useState(8);
 
   useEffect(() => {
     let active = true;
@@ -326,6 +328,13 @@ export default function AdminDashboard() {
           (!approvalReason || request.reason_code === approvalReason),
       ),
     [approvalData.requests, approvalSection, approvalReason],
+  );
+  const filteredAuditTrail = useMemo(
+    () =>
+      approvalData.auditTrail.filter(
+        (event) => !auditEvent || event.event === auditEvent,
+      ),
+    [approvalData.auditTrail, auditEvent],
   );
   const students = useMemo(
     () => data.users.filter((user) => user.role === "student"),
@@ -1012,23 +1021,58 @@ export default function AdminDashboard() {
             </div>
             <span className="term-pill">{approvalData.auditTrail.length} events</span>
           </div>
+          {approvalData.auditTrail.length > 0 && (
+            <div className="approval-filters audit-filters">
+              <label>
+                Event type
+                <select
+                  value={auditEvent}
+                  onChange={(event) => {
+                    setAuditEvent(event.target.value);
+                    setAuditLimit(8);
+                  }}
+                >
+                  <option value="">All events</option>
+                  <option value="requested">Requested</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </label>
+              <span className="filter-count">{filteredAuditTrail.length} shown</span>
+            </div>
+          )}
           {approvalData.auditTrail.length === 0 ? (
             <p className="empty-state">No grade change events have been recorded yet.</p>
+          ) : filteredAuditTrail.length === 0 ? (
+            <p className="empty-state">No events match this filter.</p>
           ) : (
-            <ol className="audit-list">
-              {approvalData.auditTrail.slice(0, 20).map((event) => (
-                <li key={event.id}>
-                  <span className={`review-badge review-badge--${event.event}`}>
-                    {event.event}
-                  </span>
-                  <div>
-                    <strong>{event.actor_name}</strong> ·{" "}
-                    {new Date(event.occurred_at).toLocaleString()}
-                    <p>{event.note || "No note recorded."}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <>
+              <ol className="audit-list">
+                {filteredAuditTrail.slice(0, auditLimit).map((event) => (
+                  <li key={event.id}>
+                    <span className={`review-badge review-badge--${event.event}`}>
+                      {event.event}
+                    </span>
+                    <div>
+                      <strong>{event.actor_name}</strong> ·{" "}
+                      {new Date(event.occurred_at).toLocaleString()}
+                      <p>{event.note || "No note recorded."}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {filteredAuditTrail.length > auditLimit && (
+                <div className="button-row list-toggle-row">
+                  <button
+                    className="text-button"
+                    type="button"
+                    onClick={() => setAuditLimit((current) => current + 8)}
+                  >
+                    Show more events
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </article>
         </div>
