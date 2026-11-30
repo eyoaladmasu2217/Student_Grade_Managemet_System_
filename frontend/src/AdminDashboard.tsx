@@ -40,6 +40,7 @@ export default function AdminDashboard() {
   const [showAllSections, setShowAllSections] = useState(false);
   const [approvalSection, setApprovalSection] = useState("");
   const [approvalReason, setApprovalReason] = useState("");
+  const [expandedRequests, setExpandedRequests] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     let active = true;
@@ -906,61 +907,99 @@ export default function AdminDashboard() {
             <p className="empty-state">No requests match these filters.</p>
           ) : (
             <ul className="review-list">
-              {filteredRequests.map((request) => (
-                <li key={request.id}>
-                  <div className="review-request-heading">
-                    <strong>{request.student_name}</strong>
-                    <span>{sectionLabels.get(request.section_id) ?? `Section ${request.section_id}`}</span>
-                  </div>
-                  <p>
-                    {request.assessment_title}: {request.previous_points} →{" "}
-                    <strong>{request.new_points}</strong> points ·{" "}
-                    {request.previous_percentage}% {request.previous_letter_grade} →{" "}
-                    {request.new_percentage}% {request.new_letter_grade}
-                  </p>
-                  <p className="review-reason">
-                    {reasonCodeLabels[request.reason_code as CorrectionReasonCode]} ·{" "}
-                    {request.reason}
-                  </p>
-                  <p className="panel-note">
-                    Requested by {request.requested_by_name} on{" "}
-                    {new Date(request.changed_at).toLocaleString()}
-                  </p>
-                  <label>
-                    Review note
-                    <textarea
-                      rows={2}
-                      maxLength={1000}
-                      value={reviewNotes[request.id] ?? ""}
-                      placeholder="Explain an approval or rejection"
-                      onChange={(event) =>
-                        setReviewNotes((current) => ({
+              {filteredRequests.map((request) => {
+                const percentageDelta =
+                  request.new_percentage - request.previous_percentage;
+                const pointDelta = request.new_points - request.previous_points;
+                const detailsOpen = Boolean(expandedRequests[request.id]);
+                return (
+                  <li key={request.id}>
+                    <div className="review-request-heading">
+                      <strong>{request.student_name}</strong>
+                      <span>{sectionLabels.get(request.section_id) ?? `Section ${request.section_id}`}</span>
+                      <span
+                        className={`change-badge change-badge--${percentageDelta >= 0 ? "up" : "down"}`}
+                      >
+                        {percentageDelta >= 0 ? "+" : ""}
+                        {percentageDelta.toFixed(1)} pts
+                      </span>
+                    </div>
+                    <p>
+                      {request.assessment_title}:{" "}
+                      <strong>
+                        {request.previous_points} → {request.new_points}
+                      </strong>{" "}
+                      points ({pointDelta >= 0 ? "+" : ""}
+                      {pointDelta} raw)
+                    </p>
+                    <p className="review-reason">
+                      {reasonCodeLabels[request.reason_code as CorrectionReasonCode]} ·{" "}
+                      {request.reason}
+                    </p>
+                    <button
+                      className="text-button details-toggle"
+                      type="button"
+                      aria-expanded={detailsOpen}
+                      aria-controls={`request-details-${request.id}`}
+                      onClick={() =>
+                        setExpandedRequests((current) => ({
                           ...current,
-                          [request.id]: event.target.value,
+                          [request.id]: !current[request.id],
                         }))
                       }
-                    />
-                  </label>
-                  <div className="button-row">
-                    <button
-                      className="primary-button"
-                      type="button"
-                      disabled={reviewing}
-                      onClick={() => void review(request.id, "approve")}
                     >
-                      Approve and apply
+                      {detailsOpen ? "Hide details" : "Show details"}
                     </button>
-                    <button
-                      className="secondary-button"
-                      type="button"
-                      disabled={reviewing}
-                      onClick={() => void review(request.id, "reject")}
+                    <div
+                      className="review-details"
+                      id={`request-details-${request.id}`}
+                      hidden={!detailsOpen}
                     >
-                      Reject request
-                    </button>
-                  </div>
-                </li>
-              ))}
+                      <p>
+                        {request.previous_percentage}% {request.previous_letter_grade} →{" "}
+                        {request.new_percentage}% {request.new_letter_grade}
+                      </p>
+                      <p className="panel-note">
+                        Requested by {request.requested_by_name} on{" "}
+                        {new Date(request.changed_at).toLocaleString()}
+                      </p>
+                    </div>
+                    <label>
+                      Review note
+                      <textarea
+                        rows={2}
+                        maxLength={1000}
+                        value={reviewNotes[request.id] ?? ""}
+                        placeholder="Explain an approval or rejection"
+                        onChange={(event) =>
+                          setReviewNotes((current) => ({
+                            ...current,
+                            [request.id]: event.target.value,
+                          }))
+                        }
+                      />
+                    </label>
+                    <div className="button-row">
+                      <button
+                        className="primary-button"
+                        type="button"
+                        disabled={reviewing}
+                        onClick={() => void review(request.id, "approve")}
+                      >
+                        Approve and apply
+                      </button>
+                      <button
+                        className="secondary-button"
+                        type="button"
+                        disabled={reviewing}
+                        onClick={() => void review(request.id, "reject")}
+                      >
+                        Reject request
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </article>

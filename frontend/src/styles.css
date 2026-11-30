@@ -2006,6 +2006,43 @@ textarea:focus {
   gap: 8px;
 }
 
+.change-badge {
+  margin-left: auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.change-badge--up {
+  background: rgba(14, 159, 110, 0.14);
+  color: #0f6a4c;
+}
+
+.change-badge--down {
+  background: rgba(214, 69, 69, 0.14);
+  color: #963838;
+}
+
+.details-toggle {
+  justify-self: start;
+  padding-left: 0;
+}
+
+.review-details {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-left: 2px solid rgba(79, 109, 246, 0.4);
+  border-radius: 0 10px 10px 0;
+  background: rgba(238, 243, 255, 0.62);
+  font-size: 11.5px;
+}
+
+.review-details[hidden] {
+  display: none;
+}
+
 .review-reason {
   color: var(--color-ink-soft);
   font-size: 12px;
