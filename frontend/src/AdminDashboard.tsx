@@ -849,12 +849,16 @@ export default function AdminDashboard() {
                     className="text-button text-button--danger"
                     type="button"
                     disabled={working || data.gradeBands.length <= 2}
-                    onClick={() =>
-                      setData((current) => ({
-                        ...current,
-                        gradeBands: current.gradeBands.filter((_, bandIndex) => bandIndex !== index),
-                      }))
-                    }
+                    onClick={() => {
+                      if (window.confirm(`Remove grade band ${band.code}?`)) {
+                        setData((current) => ({
+                          ...current,
+                          gradeBands: current.gradeBands.filter(
+                            (_, bandIndex) => bandIndex !== index,
+                          ),
+                        }));
+                      }
+                    }}
                     aria-label={`Remove grade band ${band.code}`}
                   >
                     Remove
@@ -1014,7 +1018,15 @@ export default function AdminDashboard() {
                         className="primary-button"
                         type="button"
                         disabled={reviewing}
-                        onClick={() => void review(request.id, "approve")}
+                        onClick={() => {
+                          if (
+                            window.confirm(
+                              `Approve and apply the grade change for ${request.student_name}?`,
+                            )
+                          ) {
+                            void review(request.id, "approve");
+                          }
+                        }}
                       >
                         {reviewing ? busyAction : "Approve and apply"}
                       </button>
@@ -1022,7 +1034,15 @@ export default function AdminDashboard() {
                         className="secondary-button"
                         type="button"
                         disabled={reviewing}
-                        onClick={() => void review(request.id, "reject")}
+                        onClick={() => {
+                          if (
+                            window.confirm(
+                              `Reject the grade change request for ${request.student_name}?`,
+                            )
+                          ) {
+                            void review(request.id, "reject");
+                          }
+                        }}
                       >
                         {reviewing ? busyAction : "Reject request"}
                       </button>
