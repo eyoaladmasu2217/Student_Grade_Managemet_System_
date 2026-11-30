@@ -28,6 +28,7 @@ export default function AdminDashboard() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [working, setWorking] = useState(false);
+  const [busyAction, setBusyAction] = useState("");
   const [approvalData, setApprovalData] = useState<ApprovalData>({
     requests: [],
     auditTrail: [],
@@ -101,12 +102,14 @@ export default function AdminDashboard() {
     successMessage: string,
     resetForm = true,
     scope: AdminRefreshScope = "all",
+    busyLabel = "Saving...",
   ) {
     const form = event.currentTarget;
     event.preventDefault();
     setError("");
     setMessage("");
     setWorking(true);
+    setBusyAction(busyLabel);
     try {
       await action();
       if (resetForm) form.reset();
@@ -116,6 +119,7 @@ export default function AdminDashboard() {
       setError(messageOf(saveError));
     } finally {
       setWorking(false);
+      setBusyAction("");
     }
   }
 
@@ -132,6 +136,7 @@ export default function AdminDashboard() {
       "Academic year created.",
       true,
       "calendar",
+      "Adding year...",
     );
   }
 
@@ -153,6 +158,7 @@ export default function AdminDashboard() {
       "Academic term created.",
       true,
       "calendar",
+      "Adding term...",
     );
   }
 
@@ -170,6 +176,7 @@ export default function AdminDashboard() {
       "Account created.",
       true,
       "users",
+      "Creating account...",
     );
   }
 
@@ -186,6 +193,7 @@ export default function AdminDashboard() {
       "Course created.",
       true,
       "catalog",
+      "Adding course...",
     );
   }
 
@@ -207,6 +215,7 @@ export default function AdminDashboard() {
       "Course section created.",
       true,
       "sections",
+      "Adding section...",
     );
   }
 
@@ -224,6 +233,7 @@ export default function AdminDashboard() {
       "Student enrolled.",
       true,
       "sections",
+      "Enrolling student...",
     );
   }
 
@@ -238,6 +248,7 @@ export default function AdminDashboard() {
       "Grade scale saved.",
       false,
       "scale",
+      "Saving grade scale...",
     );
   }
 
@@ -262,6 +273,7 @@ export default function AdminDashboard() {
     setError("");
     setMessage("");
     setReviewing(true);
+    setBusyAction("Reviewing request...");
     try {
       await reviewGradeChange(correctionId, decision, note);
       setApprovalData(await loadApprovalData(data.sections));
@@ -275,6 +287,7 @@ export default function AdminDashboard() {
       setError(messageOf(reviewError));
     } finally {
       setReviewing(false);
+      setBusyAction("");
     }
   }
 
@@ -403,7 +416,7 @@ export default function AdminDashboard() {
     <section
       className="dashboard-layout"
       aria-labelledby="admin-title"
-      aria-busy={loading}
+      aria-busy={loading || working || reviewing}
     >
       <div className="dashboard-heading">
         <div>
@@ -542,7 +555,9 @@ export default function AdminDashboard() {
               Ends
               <input name="end_date" type="date" required />
             </label>
-            <button className="primary-button" disabled={working}>Add academic year</button>
+            <button className="primary-button" disabled={working}>
+              {working ? busyAction : "Add academic year"}
+            </button>
           </form>
           <ul className="record-list">
             {data.years.map((year) => (
@@ -580,7 +595,7 @@ export default function AdminDashboard() {
               <input name="end_date" type="date" required />
             </label>
             <button className="primary-button" disabled={working || data.years.length === 0}>
-              Add term
+              {working ? busyAction : "Add term"}
             </button>
           </form>
           <ul className="record-list">
@@ -617,7 +632,9 @@ export default function AdminDashboard() {
                 <option value="admin">Academic administrator</option>
               </select>
             </label>
-            <button className="primary-button" disabled={working}>Create account</button>
+            <button className="primary-button" disabled={working}>
+              {working ? busyAction : "Create account"}
+            </button>
           </form>
           <p className="panel-note">
             Accounts are not self-registered. Deliver account credentials to each user securely.
@@ -672,7 +689,9 @@ export default function AdminDashboard() {
               Description
               <textarea name="description" rows={2} maxLength={2000} />
             </label>
-            <button className="primary-button" disabled={working}>Add course</button>
+            <button className="primary-button" disabled={working}>
+              {working ? busyAction : "Add course"}
+            </button>
           </form>
           <form className="form-grid nested-form" onSubmit={createSection}>
             <label>
@@ -712,7 +731,7 @@ export default function AdminDashboard() {
               className="primary-button"
               disabled={working || data.courses.length === 0 || data.terms.length === 0 || instructors.length === 0}
             >
-              Add section
+              {working ? busyAction : "Add section"}
             </button>
           </form>
           <ul className="record-list">
@@ -768,7 +787,7 @@ export default function AdminDashboard() {
               className="primary-button"
               disabled={working || data.sections.length === 0 || students.length === 0}
             >
-              Enroll student
+              {working ? busyAction : "Enroll student"}
             </button>
           </form>
         </article>
@@ -856,7 +875,9 @@ export default function AdminDashboard() {
               >
                 Add grade band
               </button>
-              <button className="primary-button" disabled={working}>Save grade scale</button>
+              <button className="primary-button" disabled={working}>
+                {working ? busyAction : "Save grade scale"}
+              </button>
             </div>
           </form>
         </article>
@@ -995,7 +1016,7 @@ export default function AdminDashboard() {
                         disabled={reviewing}
                         onClick={() => void review(request.id, "approve")}
                       >
-                        Approve and apply
+                        {reviewing ? busyAction : "Approve and apply"}
                       </button>
                       <button
                         className="secondary-button"
@@ -1003,7 +1024,7 @@ export default function AdminDashboard() {
                         disabled={reviewing}
                         onClick={() => void review(request.id, "reject")}
                       >
-                        Reject request
+                        {reviewing ? busyAction : "Reject request"}
                       </button>
                     </div>
                   </li>
