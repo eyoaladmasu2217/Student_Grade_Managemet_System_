@@ -1113,6 +1113,55 @@ textarea:focus {
   color: #0f6a4c;
 }
 
+.account-search-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.account-search-row label {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  color: var(--color-ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.account-search-row input {
+  min-height: 38px;
+  font-size: 11px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(102, 112, 133, 0.12);
+  color: var(--color-ink-soft);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.role-badge--admin {
+  background: rgba(122, 92, 240, 0.14);
+  color: #5c42b8;
+}
+
+.role-badge--instructor {
+  background: rgba(79, 109, 246, 0.14);
+  color: #3659a7;
+}
+
+.role-badge--student {
+  background: rgba(14, 159, 110, 0.14);
+  color: #0f6a4c;
+}
+
 .dashboard-message {
   margin: 0 0 16px;
   padding: 13px 16px;

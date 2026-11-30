@@ -36,6 +36,7 @@ export default function AdminDashboard() {
   const [approvalError, setApprovalError] = useState("");
   const [reviewNotes, setReviewNotes] = useState<Record<number, string>>({});
   const [reviewing, setReviewing] = useState(false);
+  const [userQuery, setUserQuery] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -293,6 +294,15 @@ export default function AdminDashboard() {
     () => data.users.filter((user) => user.role === "admin"),
     [data.users],
   );
+  const filteredUsers = useMemo(() => {
+    const query = userQuery.trim().toLowerCase();
+    if (!query) return data.users;
+    return data.users.filter((user) =>
+      [user.full_name, user.email, user.role].some((value) =>
+        value.toLowerCase().includes(query),
+      ),
+    );
+  }, [data.users, userQuery]);
   const yearById = useMemo(
     () => new Map(data.years.map((year) => [year.id, year.name])),
     [data.years],
@@ -558,14 +568,35 @@ export default function AdminDashboard() {
           <p className="panel-note">
             Accounts are not self-registered. Deliver account credentials to each user securely.
           </p>
+          <div className="account-search-row">
+            <label>
+              Find an account
+              <input
+                type="search"
+                value={userQuery}
+                placeholder="Name, email, or role"
+                onChange={(event) => setUserQuery(event.target.value)}
+              />
+            </label>
+            <span className="term-pill">{filteredUsers.length} shown</span>
+          </div>
           <ul className="record-list">
-            {data.users.slice(0, 5).map((user) => (
+            {filteredUsers.slice(0, 8).map((user) => (
               <li key={user.id}>
                 <strong>{user.full_name}</strong>
-                <span>{user.role} · {user.email}</span>
+                <span>
+                  <span className={`role-badge role-badge--${user.role}`}>{user.role}</span>{" "}
+                  {user.email}
+                </span>
               </li>
             ))}
-            {data.users.length === 0 && <li className="empty-state">No accounts yet.</li>}
+            {filteredUsers.length === 0 && (
+              <li className="empty-state">
+                {data.users.length === 0
+                  ? "No accounts yet."
+                  : "No accounts match that search."}
+              </li>
+            )}
           </ul>
         </article>
 
