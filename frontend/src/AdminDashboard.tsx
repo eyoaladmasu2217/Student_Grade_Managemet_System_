@@ -289,6 +289,10 @@ export default function AdminDashboard() {
     () => data.users.filter((user) => user.role === "instructor"),
     [data.users],
   );
+  const admins = useMemo(
+    () => data.users.filter((user) => user.role === "admin"),
+    [data.users],
+  );
   const yearById = useMemo(
     () => new Map(data.years.map((year) => [year.id, year.name])),
     [data.years],
@@ -300,8 +304,24 @@ export default function AdminDashboard() {
       { label: "Courses", value: data.courses.length, hint: "Catalog entries" },
       { label: "Sections", value: data.sections.length, hint: "Scheduled classes" },
       { label: "Students", value: students.length, hint: "Active accounts" },
+      { label: "Instructors", value: instructors.length, hint: "Teaching staff" },
+      { label: "Administrators", value: admins.length, hint: "Setup access" },
+      {
+        label: "Pending reviews",
+        value: approvalData.requests.length,
+        hint: "Grade corrections",
+      },
     ],
-    [data.years, data.terms, data.courses, data.sections, students.length],
+    [
+      data.years,
+      data.terms,
+      data.courses,
+      data.sections,
+      students.length,
+      instructors.length,
+      admins.length,
+      approvalData.requests.length,
+    ],
   );
   const setupChecks = useMemo(
     () => [
@@ -417,7 +437,7 @@ export default function AdminDashboard() {
       {loading ? (
         <>
           <div className="stat-grid" aria-hidden="true">
-            {[0, 1, 2, 3, 4].map((index) => (
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((index) => (
               <span className="skeleton skeleton-stat" key={index} />
             ))}
           </div>
