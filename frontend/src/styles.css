@@ -2599,6 +2599,53 @@ html {
   }
 }
 
+@media (max-width: 800px) {
+  .heading-actions {
+    justify-content: flex-start;
+  }
+
+  .admin-quick-nav {
+    margin-right: -8px;
+    padding-right: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .heading-actions {
+    width: 100%;
+  }
+
+  .updated-at {
+    flex-basis: 100%;
+  }
+
+  .account-search-row {
+    display: grid;
+  }
+
+  .account-search-row .term-pill {
+    justify-self: start;
+  }
+
+  .approval-filters,
+  .audit-filters {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .filter-count {
+    padding-bottom: 0;
+  }
+
+  .grade-scale-segment {
+    padding: 9px 2px;
+  }
+
+  .grade-scale-segment small {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
