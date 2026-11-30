@@ -1945,6 +1945,35 @@ textarea:focus {
   }
 }
 
+.approval-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.approval-filters label {
+  display: grid;
+  gap: 6px;
+  color: var(--color-ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.approval-filters select {
+  min-height: 38px;
+  font-size: 11px;
+}
+
+.filter-count {
+  padding-bottom: 10px;
+  color: var(--color-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .review-list,
 .audit-list {
   display: grid;

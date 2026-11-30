@@ -38,6 +38,8 @@ export default function AdminDashboard() {
   const [reviewing, setReviewing] = useState(false);
   const [userQuery, setUserQuery] = useState("");
   const [showAllSections, setShowAllSections] = useState(false);
+  const [approvalSection, setApprovalSection] = useState("");
+  const [approvalReason, setApprovalReason] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -315,6 +317,15 @@ export default function AdminDashboard() {
     }
     return issues;
   }, [data.gradeBands]);
+  const filteredRequests = useMemo(
+    () =>
+      approvalData.requests.filter(
+        (request) =>
+          (!approvalSection || String(request.section_id) === approvalSection) &&
+          (!approvalReason || request.reason_code === approvalReason),
+      ),
+    [approvalData.requests, approvalSection, approvalReason],
+  );
   const students = useMemo(
     () => data.users.filter((user) => user.role === "student"),
     [data.users],
@@ -851,6 +862,39 @@ export default function AdminDashboard() {
           <p className="panel-note">
             Instructor corrections stay pending until an academic administrator approves them.
           </p>
+          {approvalData.requests.length > 0 && (
+            <div className="approval-filters">
+              <label>
+                Section
+                <select
+                  value={approvalSection}
+                  onChange={(event) => setApprovalSection(event.target.value)}
+                >
+                  <option value="">All sections</option>
+                  {data.sections.map((section) => (
+                    <option key={section.id} value={section.id}>
+                      {sectionLabels.get(section.id)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Reason
+                <select
+                  value={approvalReason}
+                  onChange={(event) =>
+                    setApprovalReason(event.target.value as CorrectionReasonCode | "")
+                  }
+                >
+                  <option value="">All reasons</option>
+                  {Object.entries(reasonCodeLabels).map(([code, label]) => (
+                    <option key={code} value={code}>{label}</option>
+                  ))}
+                </select>
+              </label>
+              <span className="filter-count">{filteredRequests.length} shown</span>
+            </div>
+          )}
           {approvalError && <p className="form-error" role="alert">{approvalError}</p>}
           {approvalLoading ? (
             <p className="panel-note" role="status" aria-live="polite">
@@ -858,9 +902,11 @@ export default function AdminDashboard() {
             </p>
           ) : approvalData.requests.length === 0 ? (
             <p className="empty-state">No grade changes are waiting for review.</p>
+          ) : filteredRequests.length === 0 ? (
+            <p className="empty-state">No requests match these filters.</p>
           ) : (
             <ul className="review-list">
-              {approvalData.requests.map((request) => (
+              {filteredRequests.map((request) => (
                 <li key={request.id}>
                   <div className="review-request-heading">
                     <strong>{request.student_name}</strong>
