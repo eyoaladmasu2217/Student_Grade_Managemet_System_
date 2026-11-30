@@ -303,6 +303,17 @@ export default function AdminDashboard() {
     ],
     [data.years, data.terms, data.courses, data.sections, students.length],
   );
+  const setupChecks = useMemo(
+    () => [
+      { label: "Academic year", done: data.years.length > 0 },
+      { label: "Term", done: data.terms.length > 0 },
+      { label: "Course", done: data.courses.length > 0 },
+      { label: "Instructor", done: instructors.length > 0 },
+      { label: "Section", done: data.sections.length > 0 },
+      { label: "Student", done: students.length > 0 },
+    ],
+    [data.years.length, data.terms.length, data.courses.length, data.sections.length, instructors.length, students.length],
+  );
 
   return (
     <section
@@ -353,18 +364,54 @@ export default function AdminDashboard() {
       {message && <p className="success-message dashboard-message" role="status">{message}</p>}
 
       {!loading && !loadError && (
-        <div className="stat-grid">
-          {stats.map((stat, index) => (
-            <article
-              className={`stat-card ${index === 0 ? "stat-card--accent" : ""}`}
-              key={stat.label}
+        <>
+          <section className="panel setup-panel" aria-labelledby="setup-progress-title">
+            <div className="panel-title-row">
+              <div>
+                <p className="eyebrow">SETUP PROGRESS</p>
+                <h2 id="setup-progress-title">Getting started</h2>
+              </div>
+              <span className="term-pill">
+                {setupChecks.filter((check) => check.done).length}/{setupChecks.length} complete
+              </span>
+            </div>
+            <div
+              className="setup-progress-track"
+              role="progressbar"
+              aria-label="Academic setup progress"
+              aria-valuemin={0}
+              aria-valuemax={setupChecks.length}
+              aria-valuenow={setupChecks.filter((check) => check.done).length}
             >
-              <span className="stat-label">{stat.label}</span>
-              <strong className="stat-value">{stat.value}</strong>
-              <span className="stat-hint">{stat.hint}</span>
-            </article>
-          ))}
-        </div>
+              <span
+                style={{
+                  width: `${(setupChecks.filter((check) => check.done).length / setupChecks.length) * 100}%`,
+                }}
+              />
+            </div>
+            <ul className="setup-checks">
+              {setupChecks.map((check) => (
+                <li key={check.label} className={check.done ? "is-done" : ""}>
+                  <span aria-hidden="true">{check.done ? "✓" : "○"}</span>
+                  {check.label}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <div className="stat-grid">
+            {stats.map((stat, index) => (
+              <article
+                className={`stat-card ${index === 0 ? "stat-card--accent" : ""}`}
+                key={stat.label}
+              >
+                <span className="stat-label">{stat.label}</span>
+                <strong className="stat-value">{stat.value}</strong>
+                <span className="stat-hint">{stat.hint}</span>
+              </article>
+            ))}
+          </div>
+        </>
       )}
 
       {loading ? (
