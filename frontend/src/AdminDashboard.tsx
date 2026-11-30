@@ -23,6 +23,7 @@ export default function AdminDashboard() {
     scope: "all",
   });
   const [loading, setLoading] = useState(true);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [loadError, setLoadError] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -45,6 +46,7 @@ export default function AdminDashboard() {
         const patch = await loadAdminData(refresh.scope);
         if (active) {
           setData((current) => ({ ...current, ...patch }));
+          setLastUpdated(new Date());
         }
       } catch (loadError) {
         if (active) {
@@ -81,6 +83,10 @@ export default function AdminDashboard() {
       active = false;
     };
   }, [data.sections, refresh]);
+
+  function refreshAll() {
+    setRefresh((current) => ({ key: current.key + 1, scope: "all" }));
+  }
 
   async function save(
     event: FormEvent<HTMLFormElement>,
@@ -312,9 +318,24 @@ export default function AdminDashboard() {
             Manage the calendar, accounts, course sections, enrollment, and grade scale.
           </p>
         </div>
-        <span className="term-pill">
-          {loading ? "Loading setup..." : `${data.sections.length} sections`}
-        </span>
+        <div className="heading-actions">
+          <span className="term-pill">
+            {loading ? "Loading setup..." : `${data.sections.length} sections`}
+          </span>
+          <button
+            className="secondary-button secondary-button--compact"
+            type="button"
+            onClick={refreshAll}
+            disabled={loading}
+          >
+            Refresh
+          </button>
+          <span className="updated-at" aria-live="polite">
+            {lastUpdated
+              ? `Updated ${lastUpdated.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+              : "Not updated yet"}
+          </span>
+        </div>
       </div>
 
       {error && <p className="form-error dashboard-message" role="alert">{error}</p>}
@@ -357,9 +378,7 @@ export default function AdminDashboard() {
           <button
             className="secondary-button"
             type="button"
-            onClick={() =>
-              setRefresh((current) => ({ key: current.key + 1, scope: "all" }))
-            }
+            onClick={refreshAll}
           >
             Retry loading setup
           </button>

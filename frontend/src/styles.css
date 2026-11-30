@@ -1010,6 +1010,21 @@ textarea:focus {
   font-size: 14px;
 }
 
+.heading-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.updated-at {
+  color: var(--color-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
 .dashboard-message {
   margin: 0 0 16px;
   padding: 13px 16px;
