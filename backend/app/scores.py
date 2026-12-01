@@ -38,6 +38,7 @@ class AssessmentInGradebook(BaseModel):
     title: str
     max_points: float
     due_date: str | None
+    effort_hours: float
 
 
 class StudentGradebookRow(BaseModel):
@@ -161,7 +162,8 @@ def get_gradebook(
         SELECT assessments.id, assessments.category_id,
                assessment_categories.name AS category_name,
                assessment_categories.weight AS category_weight,
-               assessments.title, assessments.max_points, assessments.due_date
+               assessments.title, assessments.max_points, assessments.due_date,
+               assessments.effort_hours
         FROM assessments
         JOIN assessment_categories ON assessment_categories.id = assessments.category_id
         WHERE assessment_categories.section_id = ?
