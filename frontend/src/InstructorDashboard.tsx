@@ -1,6 +1,7 @@
 import { FormEvent, memo, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { apiRequest, Assessment, Category, CorrectionReasonCode, Section } from "./api";
+import { apiRequest, Assessment, Category, CorrectionReasonCode, Section, SectionFeedback } from "./api";
 import { reasonCodeLabels } from "./approvalData";
+import { loadSectionFeedback, saveStudentFeedback } from "./feedbackData";
 import {
   createInstructorGradebookWorkflow,
 } from "./instructorGradebookWorkflow";
@@ -169,6 +170,11 @@ export default function InstructorDashboard() {
   const [sectionsLoadKey, setSectionsLoadKey] = useState(0);
   const [sectionId, setSectionId] = useState("");
   const [sectionError, setSectionError] = useState("");
+  const [feedback, setFeedback] = useState<SectionFeedback[]>([]);
+  const [feedbackLoadKey, setFeedbackLoadKey] = useState(0);
+  const [feedbackError, setFeedbackError] = useState("");
+  const [feedbackDrafts, setFeedbackDrafts] = useState<Record<number, string>>({});
+  const [savingFeedbackId, setSavingFeedbackId] = useState<number | null>(null);
   const {
     gradebook,
     categories,
@@ -215,6 +221,39 @@ export default function InstructorDashboard() {
     void workflow.selectSection(sectionId);
   }, [sectionId, workflow]);
 
+  useEffect(() => {
+    if (!sectionId) {
+      setFeedback([]);
+      return;
+    }
+    let active = true;
+    setFeedbackError("");
+    loadSectionFeedback(Number(sectionId))
+      .then((rows) => {
+        if (!active) return;
+        setFeedback(rows);
+        setFeedbackDrafts((current) => {
+          const next = { ...current };
+          rows.forEach((row) => {
+            next[row.student_id] = row.feedback_text ?? "";
+          });
+          return next;
+        });
+      })
+      .catch((loadError: unknown) => {
+        if (active) {
+          setFeedbackError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Feedback could not be loaded.",
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [sectionId, feedbackLoadKey]);
+
   async function createCategory(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!sectionId) return;
@@ -244,6 +283,27 @@ export default function InstructorDashboard() {
     if (saved) formElement.reset();
   }
 
+  async function saveFeedback(studentId: number) {
+    if (!sectionId) return;
+    const feedbackText = (feedbackDrafts[studentId] ?? "").trim();
+    if (!feedbackText) {
+      setFeedbackError("Write a short piece of feedback before saving.");
+      return;
+    }
+    setSavingFeedbackId(studentId);
+    setFeedbackError("");
+    try {
+      await saveStudentFeedback(Number(sectionId), studentId, feedbackText);
+      setFeedbackLoadKey((key) => key + 1);
+    } catch (saveError: unknown) {
+      setFeedbackError(
+        saveError instanceof Error ? saveError.message : "Feedback could not be saved.",
+      );
+    } finally {
+      setSavingFeedbackId(null);
+    }
+  }
+
   const section = sections.find((item) => String(item.id) === sectionId);
   const releaseReadiness = useMemo(
     () => getGradeReleaseReadiness(gradebook),
@@ -256,6 +316,10 @@ export default function InstructorDashboard() {
   const correctionTimes = useMemo(
     () => new Map(corrections.map((entry) => [entry.id, new Date(entry.changed_at).toLocaleString()])),
     [corrections],
+  );
+  const feedbackByStudent = useMemo(
+    () => new Map(feedback.map((entry) => [entry.student_id, entry])),
+    [feedback],
   );
   const metrics = useMemo(
     () => [
@@ -603,6 +667,92 @@ export default function InstructorDashboard() {
                 </tbody>
               </table>
             </div>
+          </section>
+
+          <section className="panel feedback-panel">
+            <div className="panel-title-row">
+              <div>
+                <p className="eyebrow">FEEDBACK</p>
+                <h2>Feedback & read-receipts</h2>
+              </div>
+              <button
+                className="secondary-button"
+                type="button"
+                onClick={() => setFeedbackLoadKey((key) => key + 1)}
+              >
+                Refresh acknowledgements
+              </button>
+            </div>
+            <p className="panel-note">
+              Released grades stay locked for each student until they acknowledge
+              the feedback with a short reflection. Updating feedback locks the
+              grade again.
+            </p>
+            {feedbackError && (
+              <p className="form-error" role="alert">
+                {feedbackError}
+              </p>
+            )}
+            {roster.length === 0 ? (
+              <p className="empty-state">No students enrolled.</p>
+            ) : (
+              <ul className="feedback-list">
+                {roster.map((student) => {
+                  const entry = feedbackByStudent.get(student.student_id);
+                  const saving = savingFeedbackId === student.student_id;
+                  return (
+                    <li key={student.student_id}>
+                      <div className="feedback-student">
+                        <strong>{student.student_name}</strong>
+                        <span>{student.student_email}</span>
+                      </div>
+                      <textarea
+                        rows={2}
+                        maxLength={2000}
+                        aria-label={`Feedback for ${student.student_name}`}
+                        placeholder="Specific, actionable feedback tied to the grade."
+                        value={feedbackDrafts[student.student_id] ?? ""}
+                        onChange={(event) =>
+                          setFeedbackDrafts((current) => ({
+                            ...current,
+                            [student.student_id]: event.target.value,
+                          }))
+                        }
+                      />
+                      <div className="feedback-row-actions">
+                        <button
+                          className="primary-button"
+                          type="button"
+                          disabled={saving}
+                          onClick={() => void saveFeedback(student.student_id)}
+                        >
+                          {saving
+                            ? "Saving..."
+                            : entry?.feedback_text
+                              ? "Update feedback"
+                              : "Save feedback"}
+                        </button>
+                        {entry?.acknowledgement_required ? (
+                          <span className="feedback-status feedback-status--pending">
+                            Awaiting acknowledgement
+                          </span>
+                        ) : entry?.acknowledged ? (
+                          <span className="feedback-status feedback-status--done">
+                            Acknowledged
+                            {entry.acknowledged_at
+                              ? ` ${new Date(entry.acknowledged_at).toLocaleDateString()}`
+                              : ""}
+                            {entry.reflection ? <small>“{entry.reflection}”</small> : null}
+                          </span>
+                        ) : entry?.feedback_text ? (
+                          <span className="feedback-status">Not yet released</span>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </section>
 
           <section className="panel">
