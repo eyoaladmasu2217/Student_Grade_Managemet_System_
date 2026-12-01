@@ -13,9 +13,9 @@ const categories: SimulationCategory[] = [
 ];
 
 const assessments: SimulationAssessment[] = [
-  { id: 10, category_id: 1, title: "Midterm", max_points: 50, due_date: null, points: 40 },
-  { id: 11, category_id: 1, title: "Final", max_points: 50, due_date: null, points: null },
-  { id: 12, category_id: 2, title: "Project", max_points: 100, due_date: null, points: null },
+  { id: 10, category_id: 1, title: "Midterm", max_points: 50, due_date: null, effort_hours: 2, points: 40 },
+  { id: 11, category_id: 1, title: "Final", max_points: 50, due_date: null, effort_hours: 3, points: null },
+  { id: 12, category_id: 2, title: "Project", max_points: 100, due_date: null, effort_hours: 10, points: null },
 ];
 
 const bands: GradeBand[] = [
