@@ -15,6 +15,7 @@ from app.corrections import router as corrections_router
 from app.csrf import validate_request_origin
 from app.database import initialize_database, purge_expired_sessions
 from app.enrollments import router as enrollments_router
+from app.feedback import router as feedback_router
 from app.gradebook import router as gradebook_router
 from app.grade_scale import router as grade_scale_router
 from app.releases import router as releases_router
@@ -88,6 +89,7 @@ def create_app() -> FastAPI:
     api.include_router(grade_scale_router)
     api.include_router(releases_router)
     api.include_router(corrections_router)
+    api.include_router(feedback_router)
     api.include_router(simulation_router)
 
     @api.get("/api/health", tags=["health"])
