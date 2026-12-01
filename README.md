@@ -36,6 +36,10 @@ Released-grade corrections require a reason code and an explanation. Instructor 
 
 Students can use the private What-If simulator on their dashboard to replace hypothetical scores and see the resulting weighted grade. The endpoint exposes assessment structure and grade bands but hides personal scores until grades are released. The simulator never writes grades.
 
+Each assessment also carries an estimated student effort in hours, which instructors set when creating it. The student simulator turns those estimates into an effort-to-impact recommendation: it ranks the remaining assessments by how much grade movement each hour of effort could buy, so students can spend time where it matters most. Recommendations are advisory and never change a recorded score.
+
+Instructors can attach written feedback to a student's released grade. Until the student reads it and acknowledges it with a short reflection, the released grade is hidden behind a lock; acknowledging is idempotent, and editing the feedback re-locks the grade. Every acknowledgement is kept in an append-only action log that instructors can review from the gradebook, and both actions appear in the student's grade card.
+
 For deployments where the browser calls the API from a different origin, set `SGMS_FRONTEND_ORIGINS` to a comma-separated allowlist. Wildcards and relative URLs are rejected. See [.env.example](./.env.example) for every supported setting.
 
 ## Production security checklist
