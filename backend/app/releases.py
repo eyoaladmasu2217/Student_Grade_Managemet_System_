@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from app.auth import get_current_user, require_roles
 from app.database import get_db
+from app.feedback import acknowledgement_pending
 from app.grade_math import calculate_grades_for_students
 from app.grade_scale import letter_grade_from, load_grade_bands
 from app.gradebook import require_section_manager
@@ -21,9 +22,70 @@ class ReleasedGradeResponse(BaseModel):
     course_title: str
     section_code: str
     term_name: str
-    percentage: float
-    letter_grade: str
+    percentage: float | None
+    letter_grade: str | None
     released_at: str
+    feedback_text: str | None = None
+    feedback_by_name: str | None = None
+    feedback_updated_at: str | None = None
+    acknowledgement_required: bool = False
+    acknowledged: bool = False
+    acknowledged_at: str | None = None
+    reflection: str | None = None
+
+
+RELEASED_GRADE_SELECT = """
+    SELECT released_grades.section_id, sections.term_id,
+           courses.code AS course_code,
+           courses.title AS course_title, sections.section_code,
+           terms.name AS term_name, released_grades.percentage,
+           released_grades.letter_grade, section_releases.released_at,
+           grade_feedback.feedback_text,
+           grade_feedback.updated_at AS feedback_updated_at,
+           feedback_author.full_name AS feedback_by_name,
+           latest.reflection,
+           latest.acknowledged_at
+    FROM released_grades
+    JOIN section_releases ON section_releases.section_id = released_grades.section_id
+    JOIN sections ON sections.id = released_grades.section_id
+    JOIN courses ON courses.id = sections.course_id
+    JOIN terms ON terms.id = sections.term_id
+    LEFT JOIN grade_feedback
+        ON grade_feedback.section_id = released_grades.section_id
+        AND grade_feedback.student_id = released_grades.student_id
+    LEFT JOIN users feedback_author ON feedback_author.id = grade_feedback.created_by
+    LEFT JOIN feedback_acknowledgements latest ON latest.id = (
+        SELECT id FROM feedback_acknowledgements
+        WHERE feedback_id = grade_feedback.id
+        ORDER BY acknowledged_at DESC, id DESC
+        LIMIT 1
+    )
+"""
+
+
+def released_grade_response(row: sqlite3.Row) -> ReleasedGradeResponse:
+    pending = row["feedback_text"] is not None and acknowledgement_pending(
+        row["feedback_updated_at"], row["acknowledged_at"]
+    )
+    acknowledged = row["feedback_text"] is not None and not pending
+    return ReleasedGradeResponse(
+        section_id=row["section_id"],
+        term_id=row["term_id"],
+        course_code=row["course_code"],
+        course_title=row["course_title"],
+        section_code=row["section_code"],
+        term_name=row["term_name"],
+        percentage=None if pending else row["percentage"],
+        letter_grade=None if pending else row["letter_grade"],
+        released_at=row["released_at"],
+        feedback_text=row["feedback_text"],
+        feedback_by_name=row["feedback_by_name"],
+        feedback_updated_at=row["feedback_updated_at"],
+        acknowledgement_required=pending,
+        acknowledged=acknowledged,
+        acknowledged_at=row["acknowledged_at"] if acknowledged else None,
+        reflection=row["reflection"] if acknowledged else None,
+    )
 
 
 class ReleaseResult(BaseModel):
@@ -137,17 +199,8 @@ def get_my_released_grade(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Enrollment not found")
 
     row = connection.execute(
-        """
-        SELECT released_grades.section_id, sections.term_id,
-               courses.code AS course_code,
-               courses.title AS course_title, sections.section_code,
-               terms.name AS term_name, released_grades.percentage,
-               released_grades.letter_grade, section_releases.released_at
-        FROM released_grades
-        JOIN section_releases ON section_releases.section_id = released_grades.section_id
-        JOIN sections ON sections.id = released_grades.section_id
-        JOIN courses ON courses.id = sections.course_id
-        JOIN terms ON terms.id = sections.term_id
+        RELEASED_GRADE_SELECT
+        + """
         WHERE released_grades.section_id = ? AND released_grades.student_id = ?
         """,
         (section_id, user["id"]),
@@ -157,7 +210,7 @@ def get_my_released_grade(
             status_code=status.HTTP_409_CONFLICT,
             detail="Grades for this section have not been released",
         )
-    return ReleasedGradeResponse(**dict(row))
+    return released_grade_response(row)
 
 
 @router.get(
@@ -169,20 +222,11 @@ def list_my_released_grades(
     connection: Annotated[sqlite3.Connection, Depends(get_db)],
 ) -> list[ReleasedGradeResponse]:
     rows = connection.execute(
-        """
-        SELECT released_grades.section_id, sections.term_id,
-               courses.code AS course_code,
-               courses.title AS course_title, sections.section_code,
-               terms.name AS term_name, released_grades.percentage,
-               released_grades.letter_grade, section_releases.released_at
-        FROM released_grades
-        JOIN section_releases ON section_releases.section_id = released_grades.section_id
-        JOIN sections ON sections.id = released_grades.section_id
-        JOIN courses ON courses.id = sections.course_id
-        JOIN terms ON terms.id = sections.term_id
+        RELEASED_GRADE_SELECT
+        + """
         WHERE released_grades.student_id = ?
         ORDER BY section_releases.released_at DESC, courses.code
         """,
         (user["id"],),
     ).fetchall()
-    return [ReleasedGradeResponse(**dict(row)) for row in rows]
+    return [released_grade_response(row) for row in rows]
