@@ -6,6 +6,7 @@ import {
   WhatIfSimulation,
 } from "./api";
 import { clampPercentage, gradeTone } from "./gradeDisplay";
+import { acknowledgeSectionFeedback } from "./feedbackData";
 import {
   EffortRecommendation,
   letterForPercentage,
@@ -32,6 +33,9 @@ export default function StudentDashboard() {
   const [solveAssessmentId, setSolveAssessmentId] = useState("");
   const [simulationLoading, setSimulationLoading] = useState(false);
   const [simulationError, setSimulationError] = useState("");
+  const [reflections, setReflections] = useState<Record<number, string>>({});
+  const [acknowledgingId, setAcknowledgingId] = useState<number | null>(null);
+  const [ackErrors, setAckErrors] = useState<Record<number, string>>({});
 
   useEffect(() => {
     let active = true;
@@ -110,6 +114,34 @@ export default function StudentDashboard() {
     };
   }, [simulationSectionId]);
 
+  async function acknowledge(grade: ReleasedGrade) {
+    const reflection = (reflections[grade.section_id] ?? "").trim();
+    if (!reflection) {
+      setAckErrors((current) => ({
+        ...current,
+        [grade.section_id]: "Add a one-sentence reflection before acknowledging feedback.",
+      }));
+      return;
+    }
+    setAcknowledgingId(grade.section_id);
+    setAckErrors((current) => ({ ...current, [grade.section_id]: "" }));
+    try {
+      await acknowledgeSectionFeedback(grade.section_id, reflection);
+      setReflections((current) => ({ ...current, [grade.section_id]: "" }));
+      setReloadKey((key) => key + 1);
+    } catch (ackError: unknown) {
+      setAckErrors((current) => ({
+        ...current,
+        [grade.section_id]:
+          ackError instanceof Error
+            ? ackError.message
+            : "Unable to acknowledge feedback.",
+      }));
+    } finally {
+      setAcknowledgingId(null);
+    }
+  }
+
   const sortedGrades = useMemo(
     () =>
       [...grades].sort(
@@ -118,24 +150,34 @@ export default function StudentDashboard() {
     [grades],
   );
   const stats = useMemo(() => {
+    const releasedScores = grades.filter(
+      (grade): grade is ReleasedGrade & { percentage: number } =>
+        grade.percentage !== null,
+    );
     const average =
-      grades.length > 0
-        ? grades.reduce((sum, grade) => sum + grade.percentage, 0) / grades.length
+      releasedScores.length > 0
+        ? releasedScores.reduce((sum, grade) => sum + grade.percentage, 0) /
+          releasedScores.length
         : 0;
-    const best = grades.reduce<ReleasedGrade | null>(
+    const best = releasedScores.reduce<(ReleasedGrade & { percentage: number }) | null>(
       (top, grade) => (!top || grade.percentage > top.percentage ? grade : top),
       null,
     );
     const termCount = new Set(grades.map((grade) => grade.term_id)).size;
+    const lockedCount = grades.filter((grade) => grade.acknowledgement_required).length;
     return [
       { label: "Released grades", value: grades.length, hint: "Published results" },
-      { label: "Average", value: `${average.toFixed(1)}%`, hint: "Across released courses" },
+      { label: "Average", value: `${average.toFixed(1)}%`, hint: "Across unlocked courses" },
       {
         label: "Strongest result",
         value: best ? `${best.percentage}%` : "—",
         hint: best ? `${best.course_code} · ${best.letter_grade}` : "No results yet",
       },
-      { label: "Terms", value: termCount, hint: "With released grades" },
+      {
+        label: lockedCount > 0 ? "Awaiting acknowledgement" : "Terms",
+        value: lockedCount > 0 ? lockedCount : termCount,
+        hint: lockedCount > 0 ? "Feedback to read" : "With released grades",
+      },
     ];
   }, [grades]);
   const terms = useMemo(
@@ -307,6 +349,7 @@ export default function StudentDashboard() {
         <div className="student-grade-grid">
           {visibleGrades.map((grade) => {
             const tone = gradeTone(grade.letter_grade);
+            const locked = Boolean(grade.acknowledgement_required);
             return (
               <article className="student-grade-card" key={grade.section_id}>
                 <div>
@@ -315,23 +358,98 @@ export default function StudentDashboard() {
                   <p className="student-course-title">{grade.course_title}</p>
                   <span className="section-caption">Section {grade.section_code}</span>
                 </div>
-                <div
-                  className={`grade-result grade-result--${tone}`}
-                  role="group"
-                  aria-label={`Final grade ${grade.letter_grade}, ${grade.percentage} percent`}
-                >
-                  <strong>{grade.letter_grade}</strong>
-                  <span>{grade.percentage}%</span>
-                </div>
-                <div
-                  className={`grade-meter grade-meter--${tone}`}
-                  aria-hidden="true"
-                >
-                  <span style={{ width: `${clampPercentage(grade.percentage)}%` }} />
-                </div>
+                {locked ? (
+                  <div
+                    className="grade-result grade-result--locked"
+                    role="group"
+                    aria-label="Grade locked until instructor feedback is acknowledged"
+                  >
+                    <strong>Locked</strong>
+                    <span>Read feedback to unlock</span>
+                  </div>
+                ) : grade.percentage !== null && grade.letter_grade !== null ? (
+                  <div
+                    className={`grade-result grade-result--${tone}`}
+                    role="group"
+                    aria-label={`Final grade ${grade.letter_grade}, ${grade.percentage} percent`}
+                  >
+                    <strong>{grade.letter_grade}</strong>
+                    <span>{grade.percentage}%</span>
+                  </div>
+                ) : (
+                  <div className="grade-result grade-result--locked" role="group">
+                    <strong>Pending</strong>
+                    <span>Not yet released</span>
+                  </div>
+                )}
+                {!locked && grade.percentage !== null && (
+                  <div
+                    className={`grade-meter grade-meter--${tone}`}
+                    aria-hidden="true"
+                  >
+                    <span style={{ width: `${clampPercentage(grade.percentage)}%` }} />
+                  </div>
+                )}
                 <p className="released-caption">
                   Released {new Date(grade.released_at).toLocaleDateString()}
                 </p>
+                {grade.feedback_text && (
+                  <details
+                    className="feedback-block"
+                    open={locked}
+                  >
+                    <summary>
+                      Instructor feedback
+                      {grade.feedback_by_name ? ` from ${grade.feedback_by_name}` : ""}
+                    </summary>
+                    <blockquote>{grade.feedback_text}</blockquote>
+                    {locked ? (
+                      <div className="feedback-ack">
+                        <label htmlFor={`reflection-${grade.section_id}`}>
+                          Your reflection (required to unlock this grade)
+                        </label>
+                        <textarea
+                          id={`reflection-${grade.section_id}`}
+                          rows={2}
+                          maxLength={1000}
+                          placeholder="In one sentence, what will you do with this feedback?"
+                          value={reflections[grade.section_id] ?? ""}
+                          onChange={(event) =>
+                            setReflections((current) => ({
+                              ...current,
+                              [grade.section_id]: event.target.value,
+                            }))
+                          }
+                        />
+                        {ackErrors[grade.section_id] && (
+                          <p className="form-error" role="alert">
+                            {ackErrors[grade.section_id]}
+                          </p>
+                        )}
+                        <button
+                          className="primary-button"
+                          type="button"
+                          disabled={acknowledgingId === grade.section_id}
+                          onClick={() => void acknowledge(grade)}
+                        >
+                          {acknowledgingId === grade.section_id
+                            ? "Saving..."
+                            : "Acknowledge feedback"}
+                        </button>
+                      </div>
+                    ) : grade.acknowledged ? (
+                      <p className="acknowledged-note">
+                        Acknowledged
+                        {grade.acknowledged_at
+                          ? ` ${new Date(grade.acknowledged_at).toLocaleDateString()}`
+                          : ""}
+                        {grade.reflection ? (
+                          <small>“{grade.reflection}”</small>
+                        ) : null}
+                      </p>
+                    ) : null}
+                  </details>
+                )}
               </article>
             );
           })}
