@@ -159,3 +159,63 @@ export function letterForPercentage(
   );
   return sorted.find((band) => percentage >= band.minimum_percentage)?.code ?? "—";
 }
+
+export interface EffortRecommendation {
+  assessment_id: number;
+  title: string;
+  category_id: number;
+  category_name: string;
+  category_weight: number;
+  status: "missing" | "low";
+  current_points: number | null;
+  max_points: number;
+  potential_gain: number;
+  effort_hours: number;
+  impact_per_hour: number;
+}
+
+export function recommendByEffort(
+  categories: SimulationCategory[],
+  assessments: SimulationAssessment[],
+  scenario: SimulationScenario = {},
+): EffortRecommendation[] {
+  const baseline = projectGrade(categories, assessments, scenario);
+  const categoriesById = new Map(categories.map((category) => [category.id, category]));
+  const recommendations: EffortRecommendation[] = [];
+
+  for (const assessment of assessments) {
+    const category = categoriesById.get(assessment.category_id);
+    if (!category) continue;
+    const currentPoints = effectivePoints(assessment, scenario);
+    if (currentPoints !== null && currentPoints >= assessment.max_points - 0.005) {
+      continue;
+    }
+    const improved = projectGrade(categories, assessments, {
+      ...scenario,
+      [assessment.id]: assessment.max_points,
+    });
+    const gain = round(improved.weighted_points - baseline.weighted_points);
+    if (gain <= 0) continue;
+    const effort = assessment.effort_hours > 0 ? assessment.effort_hours : 1;
+    recommendations.push({
+      assessment_id: assessment.id,
+      title: assessment.title,
+      category_id: assessment.category_id,
+      category_name: category.name,
+      category_weight: category.weight,
+      status: currentPoints === null ? "missing" : "low",
+      current_points: currentPoints,
+      max_points: assessment.max_points,
+      potential_gain: gain,
+      effort_hours: effort,
+      impact_per_hour: round(gain / effort),
+    });
+  }
+
+  return recommendations.sort(
+    (left, right) =>
+      right.impact_per_hour - left.impact_per_hour ||
+      right.potential_gain - left.potential_gain ||
+      left.assessment_id - right.assessment_id,
+  );
+}

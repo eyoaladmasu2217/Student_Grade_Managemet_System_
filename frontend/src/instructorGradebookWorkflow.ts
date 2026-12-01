@@ -171,12 +171,18 @@ export function createInstructorGradebookWorkflow(
       title: string,
       maxPoints: number,
       dueDate: string | null,
+      effortHours = 1,
     ) {
       return write(
         () =>
           request(`/api/categories/${categoryId}/assessments`, {
             method: "POST",
-            body: jsonBody({ title, max_points: maxPoints, due_date: dueDate }),
+            body: jsonBody({
+              title,
+              max_points: maxPoints,
+              due_date: dueDate,
+              effort_hours: effortHours,
+            }),
           }),
         "Assessment created.",
       );

@@ -178,6 +178,7 @@ def initialize_database() -> None:
                 title TEXT NOT NULL COLLATE NOCASE,
                 max_points REAL NOT NULL CHECK (max_points > 0),
                 due_date TEXT,
+                effort_hours REAL NOT NULL DEFAULT 1 CHECK (effort_hours > 0),
                 UNIQUE (category_id, title)
             );
 
@@ -272,6 +273,46 @@ def initialize_database() -> None:
             BEGIN
                 SELECT RAISE(ABORT, 'grade change events are immutable');
             END;
+
+            CREATE TABLE IF NOT EXISTS grade_feedback (
+                id INTEGER PRIMARY KEY,
+                section_id INTEGER NOT NULL REFERENCES sections(id) ON DELETE RESTRICT,
+                student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+                feedback_text TEXT NOT NULL,
+                created_by INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                UNIQUE (section_id, student_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS grade_feedback_student_idx
+                ON grade_feedback(student_id);
+
+            CREATE TABLE IF NOT EXISTS feedback_acknowledgements (
+                id INTEGER PRIMARY KEY,
+                feedback_id INTEGER NOT NULL
+                    REFERENCES grade_feedback(id) ON DELETE CASCADE,
+                section_id INTEGER NOT NULL REFERENCES sections(id) ON DELETE RESTRICT,
+                student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+                reflection TEXT NOT NULL DEFAULT '',
+                acknowledged_at TEXT NOT NULL
+                    DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            );
+
+            CREATE INDEX IF NOT EXISTS feedback_acknowledgements_feedback_idx
+                ON feedback_acknowledgements(feedback_id, acknowledged_at DESC);
+
+            CREATE TRIGGER IF NOT EXISTS feedback_acknowledgements_no_update
+            BEFORE UPDATE ON feedback_acknowledgements
+            BEGIN
+                SELECT RAISE(ABORT, 'feedback acknowledgements are immutable');
+            END;
+
+            CREATE TRIGGER IF NOT EXISTS feedback_acknowledgements_no_delete
+            BEFORE DELETE ON feedback_acknowledgements
+            BEGIN
+                SELECT RAISE(ABORT, 'feedback acknowledgements are immutable');
+            END;
             """
         )
         session_columns = {
@@ -309,6 +350,15 @@ def initialize_database() -> None:
             "CREATE INDEX IF NOT EXISTS grade_corrections_status_idx "
             "ON grade_corrections(status, changed_at DESC)"
         )
+
+        assessment_columns = {
+            row["name"] for row in connection.execute("PRAGMA table_info(assessments)")
+        }
+        if "effort_hours" not in assessment_columns:
+            connection.execute(
+                "ALTER TABLE assessments "
+                "ADD COLUMN effort_hours REAL NOT NULL DEFAULT 1"
+            )
 
         connection.executemany(
             """

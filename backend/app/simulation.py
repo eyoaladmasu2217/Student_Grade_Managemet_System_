@@ -23,6 +23,7 @@ class SimulationAssessment(BaseModel):
     title: str
     max_points: float
     due_date: str | None
+    effort_hours: float
     points: float | None
 
 
@@ -92,7 +93,7 @@ def get_what_if_simulation(
     assessments = connection.execute(
         """
         SELECT assessments.id, assessments.category_id, assessments.title,
-               assessments.max_points, assessments.due_date,
+               assessments.max_points, assessments.due_date, assessments.effort_hours,
                CASE WHEN ? = 1 THEN assessment_scores.points ELSE NULL END AS points
         FROM assessment_categories
         JOIN assessments ON assessments.category_id = assessment_categories.id

@@ -39,6 +39,7 @@ class AssessmentCreate(BaseModel):
     title: str = Field(min_length=1, max_length=160)
     max_points: float = Field(gt=0, le=100000)
     due_date: date | None = None
+    effort_hours: float = Field(default=1, gt=0, le=100)
 
     @field_validator("title")
     @classmethod
@@ -57,6 +58,7 @@ class AssessmentResponse(BaseModel):
     title: str
     max_points: float
     due_date: date | None
+    effort_hours: float
 
 
 def require_section_manager(
@@ -229,7 +231,8 @@ def list_assessments(
         SELECT assessments.id, assessments.category_id,
                assessment_categories.name AS category_name,
                assessment_categories.weight AS category_weight,
-               assessments.title, assessments.max_points, assessments.due_date
+               assessments.title, assessments.max_points, assessments.due_date,
+               assessments.effort_hours
         FROM assessments
         JOIN assessment_categories ON assessment_categories.id = assessments.category_id
         WHERE assessment_categories.section_id = ?
@@ -257,14 +260,15 @@ def create_assessment(
     try:
         cursor = connection.execute(
             """
-            INSERT INTO assessments (category_id, title, max_points, due_date)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO assessments (category_id, title, max_points, due_date, effort_hours)
+            VALUES (?, ?, ?, ?, ?)
             """,
             (
                 category_id,
                 payload.title,
                 payload.max_points,
                 payload.due_date.isoformat() if payload.due_date else None,
+                payload.effort_hours,
             ),
         )
         connection.commit()
@@ -281,7 +285,8 @@ def create_assessment(
         SELECT assessments.id, assessments.category_id,
                assessment_categories.name AS category_name,
                assessment_categories.weight AS category_weight,
-               assessments.title, assessments.max_points, assessments.due_date
+               assessments.title, assessments.max_points, assessments.due_date,
+               assessments.effort_hours
         FROM assessments
         JOIN assessment_categories ON assessment_categories.id = assessments.category_id
         WHERE assessments.id = ?
