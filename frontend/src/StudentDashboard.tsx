@@ -7,8 +7,10 @@ import {
 } from "./api";
 import { clampPercentage, gradeTone } from "./gradeDisplay";
 import {
+  EffortRecommendation,
   letterForPercentage,
   projectGrade,
+  recommendByEffort,
   scoreNeededForTarget,
   SimulationScenario,
 } from "./gradeSimulator";
@@ -180,6 +182,17 @@ export default function StudentDashboard() {
           )
         : null,
     [simulation, targetBand, solvedAssessment, simulationScenario],
+  );
+  const recommendations = useMemo<EffortRecommendation[]>(
+    () =>
+      simulation
+        ? recommendByEffort(
+            simulation.categories,
+            simulation.assessments,
+            simulationScenario,
+          )
+        : [],
+    [simulation, simulationScenario],
   );
 
   return (
@@ -496,6 +509,59 @@ export default function StudentDashboard() {
                 )}
               </div>
             )}
+            <div className="effort-panel" aria-labelledby="effort-title">
+              <div className="panel-title-row">
+                <div>
+                  <h3 id="effort-title" className="subheading">
+                    Where effort pays off most
+                  </h3>
+                  <p className="panel-note">
+                    Ranked by the grade points each assessment adds per estimated hour of
+                    effort. Uses your recorded or hypothetical scores above.
+                  </p>
+                </div>
+              </div>
+              {recommendations.length === 0 ? (
+                <p className="empty-state">
+                  Every assessment is already at full marks in this scenario.
+                </p>
+              ) : (
+                <ol className="effort-list">
+                  {recommendations.slice(0, 5).map((item) => {
+                    const width = Math.min(
+                      100,
+                      Math.max(
+                        4,
+                        (item.impact_per_hour /
+                          (recommendations[0].impact_per_hour || 1)) *
+                          100,
+                      ),
+                    );
+                    return (
+                      <li className="effort-item" key={item.assessment_id}>
+                        <div className="effort-item__heading">
+                          <strong>{item.title}</strong>
+                          <span className={`effort-badge effort-badge--${item.status}`}>
+                            {item.status === "missing" ? "Missing" : "Low score"}
+                          </span>
+                        </div>
+                        <div className="effort-bar" aria-hidden="true">
+                          <span style={{ width: `${width}%` }} />
+                        </div>
+                        <p className="effort-item__metrics">
+                          <span>+{item.potential_gain} pts possible</span>
+                          <span>{item.effort_hours}h effort</span>
+                          <strong>{item.impact_per_hour} pts/hour</strong>
+                        </p>
+                        <small>
+                          {item.category_name} · {item.category_weight}% of grade
+                        </small>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+            </div>
           </>
         )}
         {!simulation && !simulationLoading && !simulationError && (
