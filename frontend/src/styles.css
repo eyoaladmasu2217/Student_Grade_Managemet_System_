@@ -2228,6 +2228,136 @@ textarea:focus {
   color: var(--color-muted);
 }
 
+.grade-result--locked {
+  border-style: dashed;
+  background: rgba(246, 248, 253, 0.9);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.feedback-block {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 13px;
+}
+
+.feedback-block summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.feedback-block blockquote {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--color-brand);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  color: var(--color-ink-soft);
+}
+
+.feedback-ack {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.feedback-ack label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.feedback-ack textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font: inherit;
+  resize: vertical;
+}
+
+.acknowledged-note {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 0;
+  color: #0f7a58;
+  font-size: 12px;
+}
+
+.acknowledged-note small {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.feedback-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedback-list li {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+
+.feedback-student {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.feedback-student span {
+  color: var(--color-muted);
+}
+
+.feedback-list textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  resize: vertical;
+}
+
+.feedback-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.feedback-status {
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.feedback-status--pending {
+  color: #946821;
+}
+
+.feedback-status--done {
+  display: grid;
+  gap: 2px;
+  color: #0f7a58;
+}
+
+.feedback-status small {
+  color: var(--color-muted);
+  font-style: italic;
+  font-weight: 500;
+}
+
 .grade-result strong {
   font-family: inherit;
   font-size: 26px;
