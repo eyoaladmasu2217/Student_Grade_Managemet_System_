@@ -178,6 +178,7 @@ def initialize_database() -> None:
                 title TEXT NOT NULL COLLATE NOCASE,
                 max_points REAL NOT NULL CHECK (max_points > 0),
                 due_date TEXT,
+                effort_hours REAL NOT NULL DEFAULT 1 CHECK (effort_hours > 0),
                 UNIQUE (category_id, title)
             );
 
@@ -309,6 +310,15 @@ def initialize_database() -> None:
             "CREATE INDEX IF NOT EXISTS grade_corrections_status_idx "
             "ON grade_corrections(status, changed_at DESC)"
         )
+
+        assessment_columns = {
+            row["name"] for row in connection.execute("PRAGMA table_info(assessments)")
+        }
+        if "effort_hours" not in assessment_columns:
+            connection.execute(
+                "ALTER TABLE assessments "
+                "ADD COLUMN effort_hours REAL NOT NULL DEFAULT 1"
+            )
 
         connection.executemany(
             """
