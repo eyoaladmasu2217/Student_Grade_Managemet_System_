@@ -103,9 +103,30 @@ export interface ReleasedGrade {
   course_title: string;
   section_code: string;
   term_name: string;
-  percentage: number;
-  letter_grade: string;
+  percentage: number | null;
+  letter_grade: string | null;
   released_at: string;
+  feedback_text?: string | null;
+  feedback_by_name?: string | null;
+  feedback_updated_at?: string | null;
+  acknowledgement_required?: boolean;
+  acknowledged?: boolean;
+  acknowledged_at?: string | null;
+  reflection?: string | null;
+}
+
+export interface SectionFeedback {
+  section_id: number;
+  student_id: number;
+  student_name: string;
+  student_email: string;
+  feedback_text: string | null;
+  updated_at: string | null;
+  created_by_name: string | null;
+  acknowledgement_required: boolean;
+  acknowledged: boolean;
+  acknowledged_at: string | null;
+  reflection: string | null;
 }
 
 export interface SimulationCategory {
