@@ -55,6 +55,21 @@ A change to a previously released grade that retains the prior value and correct
 **What-if simulation**:
 A private, read-only calculation that shows how hypothetical assessment scores would change a student's course grade. A simulation never writes an assessment score.
 
+**Assessment effort**:
+An instructor's estimate of how many hours a typical student needs to complete one assessment. Effort is advisory metadata used by recommendations and never affects the course grade calculation.
+
+**Effort-to-impact recommendation**:
+A simulator ranking of remaining assessments by the grade improvement each estimated hour of effort could produce, used to help a student decide where to focus.
+
+**Grade feedback**:
+An instructor's written commentary attached to one student's released grade in a section.
+
+**Feedback acknowledgement**:
+A student's recorded action of reading grade feedback and writing a reflection on it. Acknowledgements are append-only read receipts; a grade is locked while feedback exists that the student has not acknowledged.
+
+**Grade lock**:
+The state in which a released grade is hidden from the student until grade feedback for it has been acknowledged. Editing the feedback returns the grade to the locked state.
+
 **Grade change request**:
 A proposed correction to a released grade. An instructor submits a request; an academic administrator reviews it before the score changes. A request records a reason code, an explanation, the requester, and the submission time.
 
