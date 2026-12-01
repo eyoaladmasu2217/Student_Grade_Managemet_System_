@@ -233,11 +233,13 @@ export default function InstructorDashboard() {
     const form = new FormData(formElement);
     const categoryId = Number(form.get("category_id"));
     const dueDate = String(form.get("due_date") ?? "");
+    const effortHours = Number(form.get("effort_hours") || 1);
     const saved = await workflow.createAssessment(
       categoryId,
       String(form.get("title") ?? ""),
       Number(form.get("max_points")),
       dueDate || null,
+      effortHours,
     );
     if (saved) formElement.reset();
   }
@@ -449,6 +451,18 @@ export default function InstructorDashboard() {
                     <label>
                       Due date
                       <input name="due_date" type="date" />
+                    </label>
+                    <label>
+                      Effort (hours)
+                      <input
+                        name="effort_hours"
+                        type="number"
+                        min="0.1"
+                        max="100"
+                        step="0.5"
+                        defaultValue="1"
+                        title="Estimated student effort in hours, used for recommendations"
+                      />
                     </label>
                     <button className="primary-button" disabled={working}>Add assessment</button>
                   </form>

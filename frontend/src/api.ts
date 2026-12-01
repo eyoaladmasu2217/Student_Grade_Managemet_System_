@@ -72,6 +72,7 @@ export interface Assessment {
   title: string;
   max_points: number;
   due_date: string | null;
+  effort_hours: number;
 }
 
 export interface GradebookStudent {
@@ -119,6 +120,7 @@ export interface SimulationAssessment {
   title: string;
   max_points: number;
   due_date: string | null;
+  effort_hours: number;
   points: number | null;
 }
 
