@@ -9,7 +9,11 @@ SECURITY_HEADERS = {
         "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; "
         "form-action 'self'; object-src 'none'"
     ),
-    "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
+    "Permissions-Policy": (
+        "accelerometer=(), camera=(), geolocation=(), gyroscope=(), "
+        "magnetometer=(), microphone=(), payment=(), usb=()"
+    ),
+    "X-XSS-Protection": "0",
     "Cross-Origin-Opener-Policy": "same-origin",
     "Cross-Origin-Resource-Policy": "same-origin",
     "X-Permitted-Cross-Domain-Policies": "none",

@@ -29,6 +29,9 @@ def test_responses_include_security_headers(client: TestClient) -> None:
     assert response.headers["cross-origin-opener-policy"] == "same-origin"
     assert response.headers["cross-origin-resource-policy"] == "same-origin"
     assert response.headers["x-permitted-cross-domain-policies"] == "none"
+    assert response.headers["x-xss-protection"] == "0"
+    for directive in ("payment", "usb", "camera", "microphone", "geolocation"):
+        assert f"{directive}=()" in response.headers["permissions-policy"]
 
 
 def test_hsts_is_only_added_for_https_requests(client: TestClient) -> None:
