@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app.audit import log_security_event
-from app.config import SESSION_IDLE_TIMEOUT, use_secure_cookies
+from app.config import SESSION_IDLE_TIMEOUT, trust_proxy_headers, use_secure_cookies
 from app.database import get_db
 from app.login_guard import login_throttle
 from app.password_policy import validate_password
@@ -159,6 +159,12 @@ def require_roles(*roles: str):
 
 
 def client_address(request: Request) -> str:
+    if trust_proxy_headers():
+        forwarded = request.headers.get("x-forwarded-for")
+        if forwarded:
+            first_hop = forwarded.split(",", 1)[0].strip()
+            if first_hop:
+                return first_hop[:64]
     return request.client.host if request.client else "unknown"
 
 
