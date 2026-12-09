@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { ApiError, apiRequest, User } from "./api";
+import ConnectionBanner from "./ConnectionBanner";
 import LoginPage from "./LoginPage";
 import PasswordChangeForm from "./PasswordChangeForm";
 import ThemeToggle from "./ThemeToggle";
@@ -196,6 +197,7 @@ export default function App() {
           </div>
         </header>
 
+        <ConnectionBanner />
         {error && <p className="form-error global-error" role="alert">{error}</p>}
         {accountMessage && <p className="success-message global-error" role="status">{accountMessage}</p>}
         {changingPassword && (
