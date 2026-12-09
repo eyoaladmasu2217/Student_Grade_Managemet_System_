@@ -1472,6 +1472,114 @@ textarea:focus {
   line-height: 1.4;
 }
 
+.password-strength {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.password-form .password-strength,
+.password-form .password-mismatch {
+  grid-column: 1 / -1;
+}
+
+.password-strength__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.password-strength__label {
+  font-weight: 600;
+}
+
+.password-strength__head strong {
+  color: var(--color-ink-soft);
+}
+
+.password-strength__track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(233, 237, 246, 0.94);
+  box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.07);
+}
+
+.password-strength__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-brand);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.password-strength--risk .password-strength__track span {
+  background: linear-gradient(90deg, #e8590c, #ff6b6b);
+}
+
+.password-strength--fair .password-strength__track span {
+  background: linear-gradient(90deg, #e8a33d, #ffd43b);
+}
+
+.password-strength--good .password-strength__track span {
+  background: linear-gradient(90deg, #3b5bdb, #748ffc);
+}
+
+.password-strength--excellent .password-strength__track span {
+  background: linear-gradient(90deg, #0ca678, #38d9a9);
+}
+
+.password-strength__checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.password-strength__checks li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.password-strength__marker {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border: 1.5px solid var(--color-faint);
+  border-radius: 50%;
+}
+
+.password-strength__checks li.is-met {
+  color: var(--color-ink-soft);
+}
+
+.password-strength__checks li.is-met .password-strength__marker {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.password-mismatch {
+  margin: 0;
+  color: var(--color-danger);
+}
+
+[data-theme="dark"] .password-strength__track {
+  background: rgba(12, 18, 30, 0.9);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
 .grade-band-editor {
   display: grid;
   gap: 8px;
