@@ -20,6 +20,15 @@ def is_production() -> bool:
     return environment() in {"production", "prod"}
 
 
+def trust_proxy_headers() -> bool:
+    return os.getenv("SGMS_TRUST_PROXY", "false").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+
 def use_secure_cookies() -> bool:
     explicitly_secure = os.getenv("SGMS_COOKIE_SECURE", "true").strip().lower() == "true"
     if explicitly_secure:

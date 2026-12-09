@@ -1,7 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { ApiError, apiRequest, User } from "./api";
+import ConnectionBanner from "./ConnectionBanner";
+import { titleForRole } from "./documentTitle";
 import LoginPage from "./LoginPage";
 import PasswordChangeForm from "./PasswordChangeForm";
+import ScrollToTop from "./ScrollToTop";
+import ThemeToggle from "./ThemeToggle";
 
 const AdminDashboard = lazy(() => import("./AdminDashboard"));
 const InstructorDashboard = lazy(() => import("./InstructorDashboard"));
@@ -30,6 +34,10 @@ export default function App() {
   const [error, setError] = useState("");
   const [changingPassword, setChangingPassword] = useState(false);
   const [accountMessage, setAccountMessage] = useState("");
+
+  useEffect(() => {
+    document.title = titleForRole(user?.role);
+  }, [user]);
 
   useEffect(() => {
     let active = true;
@@ -165,6 +173,7 @@ export default function App() {
               </span>
             </span>
             <div className="account-actions">
+              <ThemeToggle />
               <button
                 className="secondary-button secondary-button--compact"
                 onClick={() => {
@@ -194,6 +203,7 @@ export default function App() {
           </div>
         </header>
 
+        <ConnectionBanner />
         {error && <p className="form-error global-error" role="alert">{error}</p>}
         {accountMessage && <p className="success-message global-error" role="status">{accountMessage}</p>}
         {changingPassword && (
@@ -216,6 +226,7 @@ export default function App() {
           {user.role === "instructor" && <InstructorDashboard />}
           {user.role === "student" && <StudentDashboard />}
         </Suspense>
+        <ScrollToTop />
         <footer className="app-footer">
           <span>BITS College · Student Grade Management System</span>
           <span>For account help, contact your academic administrator.</span>

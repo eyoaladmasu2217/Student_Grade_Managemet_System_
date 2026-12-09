@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from starlette.status import HTTP_422_UNPROCESSABLE_ENTITY
 
 from app.academic import router as academic_router
@@ -22,6 +22,7 @@ from app.releases import router as releases_router
 from app.request_limits import limit_request_body, max_request_bytes
 from app.scores import router as scores_router
 from app.security_headers import add_security_headers
+from app.security_txt import render_security_txt
 from app.simulation import router as simulation_router
 from app.users import router as users_router
 
@@ -95,6 +96,17 @@ def create_app() -> FastAPI:
     @api.get("/api/health", tags=["health"])
     def health_check() -> dict[str, str]:
         return {"status": "ok"}
+
+    @api.get(
+        "/.well-known/security.txt",
+        include_in_schema=False,
+        response_class=PlainTextResponse,
+    )
+    def security_txt(request: Request) -> PlainTextResponse:
+        return PlainTextResponse(
+            render_security_txt(str(request.base_url)),
+            media_type="text/plain; charset=utf-8",
+        )
 
     return api
 

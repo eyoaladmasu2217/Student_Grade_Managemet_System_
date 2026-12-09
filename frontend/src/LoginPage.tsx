@@ -1,5 +1,7 @@
 import { FormEvent, useState } from "react";
 import { apiRequest, jsonBody, User } from "./api";
+import PasswordInput from "./PasswordInput";
+import ThemeToggle from "./ThemeToggle";
 
 interface LoginPageProps {
   onLogin: (user: User) => void;
@@ -38,6 +40,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         Skip to sign in
       </a>
       <main className="login-layout">
+        <ThemeToggle className="login-theme-toggle" />
         <aside className="login-showcase">
           <div className="showcase-aurora" aria-hidden="true" />
           <div className="showcase-topline">
@@ -110,8 +113,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
               </label>
             <label>
               Password
-              <input
-                type="password"
+              <PasswordInput
                 name="password"
                 autoComplete="current-password"
                 value={password}

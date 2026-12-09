@@ -1,5 +1,7 @@
 import { FormEvent, useState } from "react";
 import { apiRequest, jsonBody } from "./api";
+import PasswordInput from "./PasswordInput";
+import PasswordStrengthMeter from "./PasswordStrengthMeter";
 
 interface PasswordChangeFormProps {
   onComplete: () => void;
@@ -12,13 +14,15 @@ export default function PasswordChangeForm({
 }: PasswordChangeFormProps) {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const mismatch =
+    confirmation.length > 0 && newPassword !== confirmation;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const currentPassword = String(form.get("current_password") ?? "");
-    const newPassword = String(form.get("new_password") ?? "");
-    const confirmation = String(form.get("confirmation") ?? "");
     if (newPassword !== confirmation) {
       setError("New password and confirmation do not match.");
       return;
@@ -62,31 +66,39 @@ export default function PasswordChangeForm({
       <form className="password-form" onSubmit={submit}>
         <label>
           Current password
-          <input name="current_password" type="password" autoComplete="current-password" required />
+          <PasswordInput name="current_password" autoComplete="current-password" required />
         </label>
         <label>
           New password
-          <input
+          <PasswordInput
             name="new_password"
-            type="password"
             autoComplete="new-password"
             minLength={12}
             maxLength={128}
+            value={newPassword}
+            onChange={(event) => setNewPassword(event.target.value)}
             required
           />
           <span className="field-hint">Use at least 12 characters.</span>
         </label>
         <label>
           Confirm new password
-          <input
+          <PasswordInput
             name="confirmation"
-            type="password"
             autoComplete="new-password"
             minLength={12}
             maxLength={128}
+            value={confirmation}
+            onChange={(event) => setConfirmation(event.target.value)}
             required
           />
         </label>
+        <PasswordStrengthMeter password={newPassword} />
+        {mismatch && (
+          <p className="field-hint password-mismatch" role="status">
+            New password and confirmation do not match.
+          </p>
+        )}
         {error && <p className="form-error" role="alert">{error}</p>}
         <div className="button-row">
           <button className="primary-button" type="submit" disabled={saving}>
