@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { ApiError, apiRequest, User } from "./api";
 import ConnectionBanner from "./ConnectionBanner";
+import { titleForRole } from "./documentTitle";
 import LoginPage from "./LoginPage";
 import PasswordChangeForm from "./PasswordChangeForm";
 import ThemeToggle from "./ThemeToggle";
@@ -32,6 +33,10 @@ export default function App() {
   const [error, setError] = useState("");
   const [changingPassword, setChangingPassword] = useState(false);
   const [accountMessage, setAccountMessage] = useState("");
+
+  useEffect(() => {
+    document.title = titleForRole(user?.role);
+  }, [user]);
 
   useEffect(() => {
     let active = true;
