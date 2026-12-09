@@ -4,6 +4,7 @@ import ConnectionBanner from "./ConnectionBanner";
 import { titleForRole } from "./documentTitle";
 import LoginPage from "./LoginPage";
 import PasswordChangeForm from "./PasswordChangeForm";
+import ScrollToTop from "./ScrollToTop";
 import ThemeToggle from "./ThemeToggle";
 
 const AdminDashboard = lazy(() => import("./AdminDashboard"));
@@ -225,6 +226,7 @@ export default function App() {
           {user.role === "instructor" && <InstructorDashboard />}
           {user.role === "student" && <StudentDashboard />}
         </Suspense>
+        <ScrollToTop />
         <footer className="app-footer">
           <span>BITS College · Student Grade Management System</span>
           <span>For account help, contact your academic administrator.</span>

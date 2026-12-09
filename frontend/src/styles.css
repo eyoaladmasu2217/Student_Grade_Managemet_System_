@@ -928,6 +928,45 @@ textarea:focus {
   z-index: 20;
 }
 
+.scroll-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  box-shadow: 0 14px 30px rgba(79, 109, 246, 0.34), var(--glass-inset);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+  animation: rise-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scroll-to-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(79, 109, 246, 0.42), var(--glass-inset);
+}
+
+.scroll-to-top:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring), 0 14px 30px rgba(79, 109, 246, 0.34);
+}
+
+@media (max-width: 560px) {
+  .scroll-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
 .form-error {
   margin: 0;
   padding: 10px 12px;
