@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { ApiError, apiRequest, User } from "./api";
 import LoginPage from "./LoginPage";
 import PasswordChangeForm from "./PasswordChangeForm";
+import ThemeToggle from "./ThemeToggle";
 
 const AdminDashboard = lazy(() => import("./AdminDashboard"));
 const InstructorDashboard = lazy(() => import("./InstructorDashboard"));
@@ -165,6 +166,7 @@ export default function App() {
               </span>
             </span>
             <div className="account-actions">
+              <ThemeToggle />
               <button
                 className="secondary-button secondary-button--compact"
                 onClick={() => {
