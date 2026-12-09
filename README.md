@@ -48,6 +48,8 @@ For deployments where the browser calls the API from a different origin, set `SG
 - Terminate HTTPS and set `SGMS_COOKIE_SECURE=true`. `SGMS_ALLOW_INSECURE_COOKIES` is intended only for local development over plain HTTP.
 - Keep `SGMS_FRONTEND_ORIGINS` as an exact allowlist. The API additionally rejects cross-site state-changing requests that carry an untrusted `Origin` or `Sec-Fetch-Site` header, and browser writes must include `X-Requested-With: XMLHttpRequest` (the frontend does this automatically).
 - Failed sign-ins are throttled per account across all client addresses and per address; security events are written to the `sgms.security` logger, so configure your log collector to retain them.
+- Behind a reverse proxy, set `SGMS_TRUST_PROXY=true` only when that proxy overwrites `X-Forwarded-For`; otherwise throttling and logging key on the proxy address instead of the real client.
+- A machine-readable disclosure policy is served at `/.well-known/security.txt`; set `SGMS_SECURITY_CONTACT` to the monitored mailbox or URL for your team.
 - Sign-in rotates the presented session token, and oversized session tokens are rejected before they are hashed. Sessions expire after 12 hours or two hours of inactivity. Use `POST /api/auth/logout-all` to revoke every session for the current account, and `PATCH /api/users/{id}/active` to disable an account during incident response.
 - Request bodies are capped by `SGMS_MAX_REQUEST_BYTES` (1 MiB by default). Rejected writes, permission denials, and oversized bodies are logged as security events.
 - Grade-change audit events are immutable at the database level, and the SQLite database directory and files are created with owner-only permissions.
@@ -66,6 +68,8 @@ npm run dev
 ```
 
 Vite runs at `http://localhost:5173` and proxies `/api` requests to the local FastAPI server.
+
+The interface follows the operating system color scheme and offers a persisted light/dark toggle. Production builds also embed a Content Security Policy and a `no-referrer` policy in the generated HTML.
 
 ## Checks
 
