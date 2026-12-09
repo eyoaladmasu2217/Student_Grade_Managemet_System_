@@ -175,7 +175,7 @@ def login(
     response: Response,
     connection: Annotated[sqlite3.Connection, Depends(get_db)],
 ) -> UserResponse:
-    email = str(payload.email)
+    email = str(payload.email).strip().lower()
     address = client_address(request)
     retry_after = login_throttle.retry_after(email, address)
     if retry_after is not None:
