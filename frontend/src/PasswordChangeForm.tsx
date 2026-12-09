@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { apiRequest, jsonBody } from "./api";
+import PasswordInput from "./PasswordInput";
 
 interface PasswordChangeFormProps {
   onComplete: () => void;
@@ -62,13 +63,12 @@ export default function PasswordChangeForm({
       <form className="password-form" onSubmit={submit}>
         <label>
           Current password
-          <input name="current_password" type="password" autoComplete="current-password" required />
+          <PasswordInput name="current_password" autoComplete="current-password" required />
         </label>
         <label>
           New password
-          <input
+          <PasswordInput
             name="new_password"
-            type="password"
             autoComplete="new-password"
             minLength={12}
             maxLength={128}
@@ -78,9 +78,8 @@ export default function PasswordChangeForm({
         </label>
         <label>
           Confirm new password
-          <input
+          <PasswordInput
             name="confirmation"
-            type="password"
             autoComplete="new-password"
             minLength={12}
             maxLength={128}

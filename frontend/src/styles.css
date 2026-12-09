@@ -777,6 +777,47 @@ textarea:focus {
   box-shadow: var(--focus-ring), inset 0 1px 2px rgba(16, 24, 40, 0.03);
 }
 
+.password-input {
+  position: relative;
+  display: block;
+}
+
+.password-input input {
+  padding-right: 46px;
+}
+
+.password-input__toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.password-input__toggle:hover {
+  background: rgba(79, 109, 246, 0.1);
+  color: var(--color-brand);
+}
+
+.password-input__toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+[data-theme="dark"] .password-input__toggle:hover {
+  background: rgba(142, 162, 255, 0.16);
+}
+
 .primary-button:focus-visible,
 .secondary-button:focus-visible,
 .text-button:focus-visible,

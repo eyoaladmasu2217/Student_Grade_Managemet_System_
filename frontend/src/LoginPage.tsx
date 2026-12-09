@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { apiRequest, jsonBody, User } from "./api";
+import PasswordInput from "./PasswordInput";
 import ThemeToggle from "./ThemeToggle";
 
 interface LoginPageProps {
@@ -112,8 +113,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
               </label>
             <label>
               Password
-              <input
-                type="password"
+              <PasswordInput
                 name="password"
                 autoComplete="current-password"
                 value={password}
