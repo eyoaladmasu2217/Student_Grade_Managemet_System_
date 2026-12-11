@@ -19,6 +19,7 @@ from app.feedback import router as feedback_router
 from app.gradebook import router as gradebook_router
 from app.grade_scale import router as grade_scale_router
 from app.releases import router as releases_router
+from app.request_context import add_request_context
 from app.request_limits import limit_request_body, max_request_bytes
 from app.scores import router as scores_router
 from app.security_headers import add_security_headers
@@ -68,13 +69,15 @@ def create_app() -> FastAPI:
     api.state.allowed_origins = frozenset(origins)
     api.state.max_request_bytes = max_request_bytes()
 
+    api.middleware("http")(add_request_context)
     api.middleware("http")(limit_request_body)
     api.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-        allow_headers=["Authorization", "Content-Type", "X-Requested-With"],
+        allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-Request-ID"],
+        expose_headers=["X-Request-ID", "X-Process-Time-Ms"],
         max_age=600,
     )
     api.middleware("http")(validate_request_origin)
