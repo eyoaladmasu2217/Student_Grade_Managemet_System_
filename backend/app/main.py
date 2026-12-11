@@ -5,9 +5,10 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse
-from starlette.status import HTTP_422_UNPROCESSABLE_ENTITY
+from starlette.status import HTTP_422_UNPROCESSABLE_CONTENT
 
 from app.academic import router as academic_router
+from app.admin import router as admin_router
 from app.auth import router as auth_router
 from app.config import frontend_origins, is_production
 from app.courses import course_router, section_router
@@ -18,7 +19,10 @@ from app.enrollments import router as enrollments_router
 from app.feedback import router as feedback_router
 from app.gradebook import router as gradebook_router
 from app.grade_scale import router as grade_scale_router
+from app.health import router as health_router
+from app.meta import router as meta_router
 from app.releases import router as releases_router
+from app.request_context import add_request_context
 from app.request_limits import limit_request_body, max_request_bytes
 from app.scores import router as scores_router
 from app.security_headers import add_security_headers
@@ -39,7 +43,7 @@ async def handle_validation_error(
 ) -> JSONResponse:
     if request.url.path == "/api/auth/login":
         return JSONResponse(
-            status_code=HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTP_422_UNPROCESSABLE_CONTENT,
             content={"detail": "Email or password is not acceptable"},
         )
     details = [
@@ -47,7 +51,7 @@ async def handle_validation_error(
         for item in error.errors()
     ]
     return JSONResponse(
-        status_code=HTTP_422_UNPROCESSABLE_ENTITY, content={"detail": details}
+        status_code=HTTP_422_UNPROCESSABLE_CONTENT, content={"detail": details}
     )
 
 
@@ -68,18 +72,24 @@ def create_app() -> FastAPI:
     api.state.allowed_origins = frozenset(origins)
     api.state.max_request_bytes = max_request_bytes()
 
+    api.middleware("http")(add_request_context)
     api.middleware("http")(limit_request_body)
     api.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-        allow_headers=["Authorization", "Content-Type", "X-Requested-With"],
+        allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-Request-ID"],
+        expose_headers=["X-Request-ID", "X-Process-Time-Ms"],
+        max_age=600,
     )
     api.middleware("http")(validate_request_origin)
     api.middleware("http")(add_security_headers)
 
     api.include_router(auth_router)
+    api.include_router(health_router)
+    api.include_router(meta_router)
+    api.include_router(admin_router)
     api.include_router(academic_router)
     api.include_router(course_router)
     api.include_router(section_router)
@@ -95,7 +105,7 @@ def create_app() -> FastAPI:
 
     @api.get("/api/health", tags=["health"])
     def health_check() -> dict[str, str]:
-        return {"status": "ok"}
+        return {"status": "ok", "service": "sgms-api", "version": api.version}
 
     @api.get(
         "/.well-known/security.txt",

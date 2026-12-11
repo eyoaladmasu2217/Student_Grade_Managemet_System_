@@ -21,7 +21,11 @@ def client(tmp_path, monkeypatch):
 def test_health_check(client: TestClient) -> None:
     response = client.get("/api/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert response.json() == {
+        "status": "ok",
+        "service": "sgms-api",
+        "version": "0.1.0",
+    }
 
 
 def test_login_sets_http_only_session_cookie(client: TestClient, tmp_path) -> None:

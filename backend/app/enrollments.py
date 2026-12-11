@@ -48,7 +48,7 @@ def enroll_student(
     ).fetchone()
     if student is None:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="An active student account is required",
         )
 
@@ -113,6 +113,52 @@ def list_section_enrollments(
         (section_id,),
     ).fetchall()
     return [EnrollmentResponse(**dict(row)) for row in rows]
+
+
+@router.delete(
+    "/api/sections/{section_id}/enrollments/{student_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def remove_enrollment(
+    section_id: int,
+    student_id: int,
+    _: Annotated[sqlite3.Row, Depends(require_roles("admin"))],
+    connection: Annotated[sqlite3.Connection, Depends(get_db)],
+) -> None:
+    connection.execute("BEGIN IMMEDIATE")
+    row = connection.execute(
+        """
+        SELECT enrollments.id
+        FROM enrollments
+        JOIN sections ON sections.id = enrollments.section_id
+        WHERE enrollments.section_id = ? AND enrollments.student_id = ?
+          AND enrollments.status = 'active'
+        """,
+        (section_id, student_id),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Active enrollment not found")
+    has_scores = connection.execute(
+        """
+        SELECT 1
+        FROM assessment_scores
+        JOIN assessments ON assessments.id = assessment_scores.assessment_id
+        JOIN assessment_categories ON assessment_categories.id = assessments.category_id
+        WHERE assessment_categories.section_id = ? AND assessment_scores.student_id = ?
+        LIMIT 1
+        """,
+        (section_id, student_id),
+    ).fetchone()
+    if has_scores:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Students with recorded scores cannot be removed from a section",
+        )
+    connection.execute(
+        "UPDATE enrollments SET status = 'withdrawn' WHERE id = ?",
+        (row["id"],),
+    )
+    connection.commit()
 
 
 @router.get("/api/enrollments/mine", response_model=list[SectionResponse])

@@ -312,7 +312,7 @@ def change_password(
     if verify_password(payload.new_password, account["password_hash"]):
         log_security_event("password_change", "failure", user_id=user["id"], reason="reused")
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="New password must be different from the current password",
         )
     try:
@@ -320,7 +320,7 @@ def change_password(
     except ValueError as error:
         log_security_event("password_change", "failure", user_id=user["id"], reason="weak")
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(error)
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(error)
         ) from error
 
     token = create_session_token()

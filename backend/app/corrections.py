@@ -162,7 +162,7 @@ def validate_change_target(
     require_section_manager(connection, assessment["section_id"], user)
     if points > assessment["max_points"]:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Score cannot exceed {assessment['max_points']} points",
         )
 
@@ -235,7 +235,7 @@ def apply_approved_change(
     letter_grade = letter_grade_for(connection, summary.final_percentage)
     if letter_grade is None:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Grade scale does not cover the corrected percentage",
         )
     connection.execute(
@@ -275,7 +275,7 @@ def correct_released_score(
     new_letter_grade = letter_grade_for(connection, hypothetical.final_percentage)
     if new_letter_grade is None:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Grade scale does not cover the corrected percentage",
         )
 

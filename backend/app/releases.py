@@ -128,7 +128,7 @@ def release_section_grades(
     ).fetchall()
     if not students:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="A section must have active students before grades can be released",
         )
 
@@ -145,14 +145,14 @@ def release_section_grades(
         letter_grade = letter_grade_from(bands, summary.final_percentage)
         if letter_grade is None:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail="Grade scale does not cover every final percentage",
             )
         grades.append((student_id, summary.final_percentage, letter_grade))
 
     if incomplete_student_ids:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={
                 "message": "All category weights and student assessment scores must be complete",
                 "incomplete_student_ids": incomplete_student_ids,

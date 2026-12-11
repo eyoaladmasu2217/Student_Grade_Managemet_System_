@@ -85,4 +85,18 @@ npm run build
 npm test -- --run
 ```
 
+## Backend API additions
+
+- `GET /api/meta` returns service version, UTC time, and a database connectivity flag.
+- `GET /api/health/db` confirms database connectivity.
+- `GET /api/admin/stats` gives administrators system counts (users, courses, sections, pending corrections).
+- `GET /api/admin/audit-events?limit=` lists recent grade-change audit events for administrators.
+- `POST /api/admin/sessions/purge-expired` removes expired/idle sessions on demand.
+- `GET /api/academic-years/{id}`, `GET /api/academic-years/{id}/terms/{term_id}` provide detail endpoints.
+- `GET /api/courses/{id}`, `GET /api/sections/{id}` provide detail endpoints with role-aware access.
+- `GET /api/users/{id}` gives administrators a single-user lookup.
+- `DELETE /api/categories/{id}` removes an empty unreleased category.
+- `DELETE /api/assessments/{id}` removes an unreleased assessment with no recorded scores.
+- `DELETE /api/sections/{section_id}/enrollments/{student_id}` withdraws an enrollment with no recorded scores.
+
 Domain terms and grade concepts are documented in [GLOSSARY.md](./GLOSSARY.md).
