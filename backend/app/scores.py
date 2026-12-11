@@ -90,7 +90,7 @@ def record_score(
 
     if payload.points > assessment["max_points"]:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Score cannot exceed {assessment['max_points']} points",
         )
 

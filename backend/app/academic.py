@@ -150,7 +150,7 @@ def create_term(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Academic year not found")
     if payload.start_date.isoformat() < year["start_date"] or payload.end_date.isoformat() > year["end_date"]:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Term dates must fall within the academic year",
         )
 

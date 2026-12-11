@@ -149,7 +149,7 @@ def create_category(
     ).fetchone()["total"]
     if total_weight + payload.weight > 100.000001:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Category weights cannot total more than 100%",
         )
 
@@ -200,7 +200,7 @@ def update_category_weight(
     ).fetchone()["total"]
     if other_weight + payload.weight > 100.000001:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Category weights cannot total more than 100%",
         )
 

@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse
-from starlette.status import HTTP_422_UNPROCESSABLE_ENTITY
+from starlette.status import HTTP_422_UNPROCESSABLE_CONTENT
 
 from app.academic import router as academic_router
 from app.auth import router as auth_router
@@ -39,7 +39,7 @@ async def handle_validation_error(
 ) -> JSONResponse:
     if request.url.path == "/api/auth/login":
         return JSONResponse(
-            status_code=HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTP_422_UNPROCESSABLE_CONTENT,
             content={"detail": "Email or password is not acceptable"},
         )
     details = [
@@ -47,7 +47,7 @@ async def handle_validation_error(
         for item in error.errors()
     ]
     return JSONResponse(
-        status_code=HTTP_422_UNPROCESSABLE_ENTITY, content={"detail": details}
+        status_code=HTTP_422_UNPROCESSABLE_CONTENT, content={"detail": details}
     )
 
 
