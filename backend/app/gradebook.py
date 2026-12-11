@@ -294,3 +294,36 @@ def create_assessment(
         (cursor.lastrowid,),
     ).fetchone()
     return AssessmentResponse(**dict(row))
+
+
+@router.delete("/api/assessments/{assessment_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_assessment(
+    assessment_id: int,
+    user: Annotated[sqlite3.Row, Depends(get_current_user)],
+    connection: Annotated[sqlite3.Connection, Depends(get_db)],
+) -> None:
+    assessment = connection.execute(
+        """
+        SELECT assessments.id, assessment_categories.section_id
+        FROM assessments
+        JOIN assessment_categories ON assessment_categories.id = assessments.category_id
+        WHERE assessments.id = ?
+        """,
+        (assessment_id,),
+    ).fetchone()
+    if assessment is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Assessment not found")
+    require_section_manager(connection, assessment["section_id"], user)
+    connection.execute("BEGIN IMMEDIATE")
+    require_gradebook_unreleased(connection, assessment["section_id"])
+    has_scores = connection.execute(
+        "SELECT 1 FROM assessment_scores WHERE assessment_id = ? LIMIT 1",
+        (assessment_id,),
+    ).fetchone()
+    if has_scores:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Assessments with recorded scores cannot be deleted",
+        )
+    connection.execute("DELETE FROM assessments WHERE id = ?", (assessment_id,))
+    connection.commit()
