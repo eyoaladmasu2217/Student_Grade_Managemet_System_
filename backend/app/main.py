@@ -20,6 +20,7 @@ from app.feedback import router as feedback_router
 from app.gradebook import router as gradebook_router
 from app.grade_scale import router as grade_scale_router
 from app.health import router as health_router
+from app.meta import router as meta_router
 from app.releases import router as releases_router
 from app.request_context import add_request_context
 from app.request_limits import limit_request_body, max_request_bytes
@@ -87,6 +88,7 @@ def create_app() -> FastAPI:
 
     api.include_router(auth_router)
     api.include_router(health_router)
+    api.include_router(meta_router)
     api.include_router(admin_router)
     api.include_router(academic_router)
     api.include_router(course_router)
