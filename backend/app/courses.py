@@ -125,6 +125,21 @@ def create_course(
     return CourseResponse(**dict(row))
 
 
+@course_router.get("/{course_id}", response_model=CourseResponse)
+def get_course(
+    course_id: int,
+    _: Annotated[sqlite3.Row, Depends(get_current_user)],
+    connection: Annotated[sqlite3.Connection, Depends(get_db)],
+) -> CourseResponse:
+    row = connection.execute(
+        "SELECT id, code, title, description FROM courses WHERE id = ?",
+        (course_id,),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
+    return CourseResponse(**dict(row))
+
+
 @course_router.post(
     "/{course_id}/sections",
     response_model=SectionResponse,
@@ -217,6 +232,27 @@ def list_course_sections(
     return [SectionResponse(**dict(row)) for row in rows]
 
 
+def _section_for_user(
+    connection: sqlite3.Connection, section_id: int, user: sqlite3.Row
+) -> sqlite3.Row | None:
+    query = section_query() + " WHERE sections.id = ?"
+    params: tuple[int, ...] = (section_id,)
+    if user["role"] == "instructor":
+        query += " AND sections.instructor_id = ?"
+        params += (user["id"],)
+    elif user["role"] == "student":
+        query = (
+            section_query()
+            + """
+            JOIN enrollments ON enrollments.section_id = sections.id
+            WHERE sections.id = ? AND enrollments.student_id = ?
+              AND enrollments.status = 'active'
+            """
+        )
+        params = (section_id, user["id"])
+    return connection.execute(query, params).fetchone()
+
+
 @section_router.get("", response_model=list[SectionResponse])
 def list_sections(
     user: Annotated[sqlite3.Row, Depends(get_current_user)],
@@ -236,3 +272,18 @@ def list_sections(
     query += " ORDER BY terms.start_date DESC, courses.code, sections.section_code"
     rows = connection.execute(query, params).fetchall()
     return [SectionResponse(**dict(row)) for row in rows]
+
+
+@section_router.get("/{section_id}", response_model=SectionResponse)
+def get_section(
+    section_id: int,
+    user: Annotated[sqlite3.Row, Depends(get_current_user)],
+    connection: Annotated[sqlite3.Connection, Depends(get_db)],
+) -> SectionResponse:
+    exists = connection.execute("SELECT id FROM sections WHERE id = ?", (section_id,)).fetchone()
+    if exists is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Section not found")
+    row = _section_for_user(connection, section_id, user)
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient permissions")
+    return SectionResponse(**dict(row))
