@@ -75,6 +75,7 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type", "X-Requested-With"],
+        max_age=600,
     )
     api.middleware("http")(validate_request_origin)
     api.middleware("http")(add_security_headers)
@@ -95,7 +96,7 @@ def create_app() -> FastAPI:
 
     @api.get("/api/health", tags=["health"])
     def health_check() -> dict[str, str]:
-        return {"status": "ok"}
+        return {"status": "ok", "service": "sgms-api", "version": api.version}
 
     @api.get(
         "/.well-known/security.txt",
