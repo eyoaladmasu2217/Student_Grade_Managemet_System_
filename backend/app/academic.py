@@ -106,6 +106,21 @@ def create_academic_year(
     return AcademicYearResponse(**dict(row))
 
 
+@router.get("/{academic_year_id}", response_model=AcademicYearResponse)
+def get_academic_year(
+    academic_year_id: int,
+    _: Annotated[sqlite3.Row, Depends(get_current_user)],
+    connection: Annotated[sqlite3.Connection, Depends(get_db)],
+) -> AcademicYearResponse:
+    row = connection.execute(
+        "SELECT id, name, start_date, end_date FROM academic_years WHERE id = ?",
+        (academic_year_id,),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Academic year not found")
+    return AcademicYearResponse(**dict(row))
+
+
 @router.get("/{academic_year_id}/terms", response_model=list[TermResponse])
 def list_terms(
     academic_year_id: int,
@@ -129,6 +144,26 @@ def list_terms(
         (academic_year_id,),
     ).fetchall()
     return [TermResponse(**dict(row)) for row in rows]
+
+
+@router.get("/{academic_year_id}/terms/{term_id}", response_model=TermResponse)
+def get_term(
+    academic_year_id: int,
+    term_id: int,
+    _: Annotated[sqlite3.Row, Depends(get_current_user)],
+    connection: Annotated[sqlite3.Connection, Depends(get_db)],
+) -> TermResponse:
+    row = connection.execute(
+        """
+        SELECT id, academic_year_id, name, start_date, end_date
+        FROM terms
+        WHERE id = ? AND academic_year_id = ?
+        """,
+        (term_id, academic_year_id),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Term not found")
+    return TermResponse(**dict(row))
 
 
 @router.post(
