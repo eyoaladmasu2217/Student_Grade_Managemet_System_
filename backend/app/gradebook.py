@@ -216,6 +216,28 @@ def update_category_weight(
     return CategoryResponse(**dict(row))
 
 
+@router.delete("/api/categories/{category_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_category(
+    category_id: int,
+    user: Annotated[sqlite3.Row, Depends(get_current_user)],
+    connection: Annotated[sqlite3.Connection, Depends(get_db)],
+) -> None:
+    category = require_category_manager(connection, category_id, user)
+    connection.execute("BEGIN IMMEDIATE")
+    require_gradebook_unreleased(connection, category["section_id"])
+    has_assessments = connection.execute(
+        "SELECT 1 FROM assessments WHERE category_id = ? LIMIT 1",
+        (category_id,),
+    ).fetchone()
+    if has_assessments:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Categories with assessments cannot be deleted",
+        )
+    connection.execute("DELETE FROM assessment_categories WHERE id = ?", (category_id,))
+    connection.commit()
+
+
 @router.get(
     "/api/sections/{section_id}/assessments",
     response_model=list[AssessmentResponse],
