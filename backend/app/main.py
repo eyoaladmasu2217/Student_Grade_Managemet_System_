@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from starlette.status import HTTP_422_UNPROCESSABLE_CONTENT
 
 from app.academic import router as academic_router
+from app.admin import router as admin_router
 from app.auth import router as auth_router
 from app.config import frontend_origins, is_production
 from app.courses import course_router, section_router
@@ -86,6 +87,7 @@ def create_app() -> FastAPI:
 
     api.include_router(auth_router)
     api.include_router(health_router)
+    api.include_router(admin_router)
     api.include_router(academic_router)
     api.include_router(course_router)
     api.include_router(section_router)
