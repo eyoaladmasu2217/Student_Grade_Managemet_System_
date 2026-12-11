@@ -66,6 +66,21 @@ def list_users(
     return [UserResponse(**dict(row)) for row in rows]
 
 
+@router.get("/{user_id}", response_model=UserResponse)
+def get_user(
+    user_id: int,
+    _: Annotated[sqlite3.Row, Depends(require_roles("admin"))],
+    connection: Annotated[sqlite3.Connection, Depends(get_db)],
+) -> UserResponse:
+    row = connection.execute(
+        "SELECT id, email, full_name, role, is_active FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    return UserResponse(**dict(row))
+
+
 @router.post("", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 def create_user(
     payload: UserCreate,
