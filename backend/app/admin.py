@@ -1,12 +1,11 @@
 import sqlite3
-from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
 
 from app.auth import require_roles
-from app.database import get_db
+from app.database import get_db, purge_expired_sessions
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -57,9 +56,8 @@ def get_admin_stats(
 def list_recent_audit_events(
     _: Annotated[sqlite3.Row, Depends(require_roles("admin"))],
     connection: Annotated[sqlite3.Connection, Depends(get_db)],
-    limit: int = 50,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
 ) -> list[AuditEventResponse]:
-    safe_limit = max(1, min(limit, 200))
     rows = connection.execute(
         """
         SELECT grade_change_events.id, grade_change_events.section_id,
@@ -71,7 +69,7 @@ def list_recent_audit_events(
         ORDER BY grade_change_events.occurred_at DESC, grade_change_events.id DESC
         LIMIT ?
         """,
-        (safe_limit,),
+        (limit,),
     ).fetchall()
     return [AuditEventResponse(**dict(row)) for row in rows]
 
@@ -79,18 +77,5 @@ def list_recent_audit_events(
 @router.post("/sessions/purge-expired")
 def purge_expired_sessions_endpoint(
     _: Annotated[sqlite3.Row, Depends(require_roles("admin"))],
-    connection: Annotated[sqlite3.Connection, Depends(get_db)],
 ) -> dict[str, int]:
-    now = datetime.now(UTC)
-    idle_cutoff = now - timedelta(hours=2)
-    cursor = connection.execute(
-        """
-        DELETE FROM sessions
-        WHERE expires_at <= ?
-           OR last_seen_at < ?
-           OR (last_seen_at IS NULL AND created_at < ?)
-        """,
-        (now.isoformat(), idle_cutoff.isoformat(), idle_cutoff.isoformat()),
-    )
-    connection.commit()
-    return {"removed": cursor.rowcount if cursor.rowcount != -1 else 0}
+    return {"removed": purge_expired_sessions()}
