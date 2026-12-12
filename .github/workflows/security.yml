@@ -40,6 +40,8 @@ jobs:
         run: npm ci
       - name: Dependency vulnerability scan
         run: npm audit --audit-level=high
+      - name: Type check
+        run: npm run typecheck
       - name: Build
         run: npm run build
       - name: Tests
