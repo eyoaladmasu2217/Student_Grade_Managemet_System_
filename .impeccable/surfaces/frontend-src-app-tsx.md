@@ -16,13 +16,13 @@ related_targets: []
 
 ## Direction contract
 
-**THESIS:** A registrar's docket, not a consumer dashboard. Official sheets, ruled totals, and stamped states replace glass cards, gradients, and decorative blur. The category default this refuses is the friendlySaaS workspace with a violet hero and floating rounded cards.
+**THESIS:** An archival paper-and-ink record, not a consumer dashboard. Official sheets, ruled totals, and stamped states replace glass cards, gradients, and decorative blur. The category default this refuses is the friendlySaaS workspace with a violet hero and floating rounded cards.
 
-**OWN-WORLD:** Warm paper ground, navy administrative shell, ink-black hairlines, vermilion status stamps, and ochre for attention. One system sans carries every label; tabular mono carries measurements. Square corners, flat fills, real rules, and dense but readable structure.
+**OWN-WORLD:** Warm paper ground, deep green administrative ink, hairline borders, terracotta danger marks, and ochre attention marks. Self-hosted Source Serif 4 carries document titles; Source Sans 3 carries work; tabular figures carry measurements. Square-ish corners, flat fills, real rules, and dense but readable structure.
 
 **STORY:** The visitor understands where they are in the grade workflow, what still needs attention, what has been officially released, and what action they are allowed to take. Administrators scan setup completeness and the approval queue; instructors work a section ledger; students read released slips and private planning data.
 
-**FIRST VIEWPORT:** A full-width navy masthead holds the BITS College mark, account identity, and session actions. Directly below sits a compact document title with role context and status, a ruled setup-progress strip, totals in one measured band, and the first work panel beginning above the fold. Primary actions are inline with the work they change.
+**FIRST VIEWPORT:** A paper masthead with a green top rule holds the BITS College mark, account identity, and session actions. Directly below sits a compact document title in serif with a ruled separator, totals in one measured band, and the first work panel beginning above the fold. Primary actions are inline with the work they change.
 
 **FORM:** Registrar's docket, position 3 of the grounded list. seed:9598952a4630e09a.
 
