@@ -108,6 +108,106 @@ body::after {
   scrollbar-width: thin;
 }
 
+/* Feedback, locks, and corrections read as annotations in the record. */
+.grade-result {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.grade-result--excellent,
+.grade-result--good {
+  background: var(--success-pale);
+  color: var(--success);
+}
+
+.grade-result--fair {
+  background: var(--warn-pale);
+  color: var(--warn);
+}
+
+.grade-result--pass {
+  background: var(--warm-pale);
+  color: var(--warm);
+}
+
+.grade-result--risk {
+  background: var(--danger-pale);
+  color: var(--danger);
+}
+
+.grade-result--neutral {
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+}
+
+.grade-result--locked {
+  border-style: dashed;
+  background: var(--paper-warm);
+  color: var(--ink-muted);
+}
+
+.grade-result strong {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.grade-meter {
+  height: 6px;
+  border-radius: 0;
+  background: var(--paper-deep);
+  box-shadow: none;
+}
+
+.grade-meter span {
+  border-radius: 0;
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.feedback-block {
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.feedback-panel {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.feedback-list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.feedback-list textarea {
+  border-color: var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.feedback-status small {
+  color: var(--ink-muted);
+}
+
+.review-details {
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  background: var(--paper-warm);
+  color: var(--ink-soft);
+}
+
+.review-reason {
+  color: var(--ink-soft);
+}
+
 /* Buttons behave like stamped marks, not floating upgrades. */
 .primary-button,
 .secondary-button {
