@@ -108,6 +108,83 @@ body::after {
   scrollbar-width: thin;
 }
 
+/* Fields sit flat on the sheet and respond with a single focus ring. */
+input,
+select,
+textarea {
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: none;
+  font-size: 13px;
+}
+
+input:hover:not(:disabled),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  border-color: var(--ink-faint);
+  background: var(--surface);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: var(--focus-ring);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--surface-muted);
+  color: var(--ink-faint);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+
+.form-stack label,
+.form-grid label {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.field-hint {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.form-error,
+.field-error {
+  color: var(--danger);
+}
+
+.form-error {
+  border-color: #efcfca;
+  background: var(--danger-pale);
+  border-radius: var(--radius-sm);
+}
+
+.success-message {
+  color: var(--success);
+}
+
+.password-input__toggle {
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+}
+
+.password-input__toggle:hover {
+  background: var(--accent-pale);
+  color: var(--accent);
+}
+
 /* Status badges are plain ink-on-paper tabs, not glossy pills. */
 .role-badge,
 .review-badge,
