@@ -14,6 +14,14 @@
   --accent-hover: #184a3f;
   --accent-pale: #e8f0ee;
   --accent-line: #b9d4cd;
+  --warm: #a65d3f;
+  --warm-pale: #f9f1ed;
+  --danger: #b54a3c;
+  --danger-pale: #fbefed;
+  --success: #2f6a4f;
+  --success-pale: #edf6f1;
+  --warn: #a06a1c;
+  --warn-pale: #fbf6ea;
   --line: #d9ddd8;
   --line-strong: #bfc8c3;
 
@@ -98,6 +106,114 @@ body::after {
 * {
   scrollbar-color: var(--line-strong) transparent;
   scrollbar-width: thin;
+}
+
+/* Status badges are plain ink-on-paper tabs, not glossy pills. */
+.role-badge,
+.review-badge,
+.grade-badge,
+.release-badge,
+.feedback-status,
+.effort-badge,
+.change-badge,
+.term-pill {
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.role-badge--admin {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.role-badge--instructor {
+  background: var(--warm-pale);
+  color: var(--warm);
+}
+
+.role-badge--student {
+  background: var(--accent-pale);
+  color: var(--accent);
+}
+
+.review-badge--pending,
+.review-badge--requested {
+  background: var(--warn-pale);
+  color: var(--warn);
+}
+
+.review-badge--approved {
+  background: var(--success-pale);
+  color: var(--success);
+}
+
+.review-badge--rejected {
+  background: var(--danger-pale);
+  color: var(--danger);
+}
+
+.grade-badge--excellent,
+.grade-badge--good {
+  background: var(--success-pale);
+  color: var(--success);
+}
+
+.grade-badge--fair {
+  background: var(--warn-pale);
+  color: var(--warn);
+}
+
+.grade-badge--pass {
+  background: var(--warm-pale);
+  color: var(--warm);
+}
+
+.grade-badge--risk {
+  background: var(--danger-pale);
+  color: var(--danger);
+}
+
+.grade-badge--neutral {
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+}
+
+.release-badge {
+  border-color: #e6d5b5;
+  background: var(--warn-pale);
+  color: var(--warn);
+}
+
+.release-badge--released {
+  border-color: #cfe3d8;
+  background: var(--success-pale);
+  color: var(--success);
+}
+
+.feedback-status--pending {
+  background: var(--warn-pale);
+  color: var(--warn);
+}
+
+.feedback-status--done {
+  background: var(--success-pale);
+  color: var(--success);
+}
+
+.effort-badge--missing,
+.change-badge--down {
+  background: var(--danger-pale);
+  color: var(--danger);
+}
+
+.effort-badge--low,
+.change-badge--up {
+  background: var(--warn-pale);
+  color: var(--warn);
 }
 
 /* Tables read as columns of figures on a ruled sheet. */
@@ -581,6 +697,14 @@ body::after {
   --accent-hover: #9bceb3;
   --accent-pale: #1c3027;
   --accent-line: #355c4a;
+  --warm: #d9a184;
+  --warm-pale: #33271f;
+  --danger: #e29386;
+  --danger-pale: #34211e;
+  --success: #8fc6a5;
+  --success-pale: #1d3327;
+  --warn: #d3a35a;
+  --warn-pale: #302719;
   --focus-ring: 0 0 0 3px rgba(130, 189, 160, 0.2);
 
   --color-ink: var(--ink);
