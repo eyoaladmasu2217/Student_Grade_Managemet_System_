@@ -4,8 +4,8 @@ export type ResolvedTheme = "light" | "dark";
 export const THEME_STORAGE_KEY = "sgms.theme";
 
 const THEME_COLORS: Record<ResolvedTheme, string> = {
-  light: "#f8f9fd",
-  dark: "#0b1120",
+  light: "#f6f4f0",
+  dark: "#111816",
 };
 
 export function isThemePreference(value: unknown): value is ThemePreference {
