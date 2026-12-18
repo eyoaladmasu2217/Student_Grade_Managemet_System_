@@ -100,6 +100,64 @@ body::after {
   scrollbar-width: thin;
 }
 
+/* Tables read as columns of figures on a ruled sheet. */
+.table-scroll {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.table-scroll:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.data-table {
+  min-width: 720px;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.data-table thead th {
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--paper-warm);
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 10.5px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.data-table tbody tr:hover {
+  background: var(--surface-muted);
+}
+
+.data-table th small,
+.data-table td small {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.data-table tbody th {
+  color: var(--ink);
+}
+
+.compact-table th,
+.compact-table td {
+  padding: 8px 12px;
+}
+
 /* Panels are plain sheets; section summaries carry a single accent rule. */
 .dashboard-grid {
   gap: 20px;
