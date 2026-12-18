@@ -1253,6 +1253,243 @@ textarea::placeholder {
   scrollbar-color: var(--line-strong) transparent;
 }
 
+/* Dark sheets keep the same ink-on-paper relationships. */
+[data-theme="dark"] .topbar,
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .notice-card,
+[data-theme="dark"] .loading-shell,
+[data-theme="dark"] .dashboard-message,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .section-summary,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .student-grade-card,
+[data-theme="dark"] .table-scroll,
+[data-theme="dark"] .empty-panel {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .topbar {
+  background: var(--paper);
+  border-bottom-color: var(--ink);
+}
+
+[data-theme="dark"] .stat-card--accent {
+  background: var(--accent-pale);
+}
+
+[data-theme="dark"] .account-chip,
+[data-theme="dark"] .term-pill,
+[data-theme="dark"] .review-list li,
+[data-theme="dark"] .audit-list li,
+[data-theme="dark"] .effort-item,
+[data-theme="dark"] .feedback-list li,
+[data-theme="dark"] .simulator-summary article,
+[data-theme="dark"] .review-details {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+[data-theme="dark"] .secondary-button,
+[data-theme="dark"] .theme-toggle {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+[data-theme="dark"] .data-table thead th {
+  border-bottom-color: var(--line-strong);
+  background: var(--paper-warm);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .data-table tbody tr:hover {
+  background: var(--surface-muted);
+}
+
+[data-theme="dark"] .skeleton {
+  border-color: var(--line);
+  background: var(--surface-muted);
+}
+
+[data-theme="dark"] .grade-meter,
+[data-theme="dark"] .readiness-track,
+[data-theme="dark"] .setup-progress-track {
+  background: var(--paper-deep);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .form-error {
+  border-color: #5b302b;
+  background: var(--danger-pale);
+  color: var(--danger);
+}
+
+[data-theme="dark"] .success-message,
+[data-theme="dark"] .scale-ok,
+[data-theme="dark"] .acknowledged-note {
+  color: var(--success);
+}
+
+[data-theme="dark"] .scale-issues {
+  color: var(--danger);
+}
+
+[data-theme="dark"] .grade-result--excellent,
+[data-theme="dark"] .grade-badge--excellent {
+  background: var(--success-pale);
+  color: var(--success);
+}
+
+[data-theme="dark"] .grade-result--good,
+[data-theme="dark"] .grade-badge--good {
+  background: var(--accent-pale);
+  color: var(--accent);
+}
+
+[data-theme="dark"] .grade-result--fair,
+[data-theme="dark"] .grade-badge--fair {
+  background: var(--warn-pale);
+  color: var(--warn);
+}
+
+[data-theme="dark"] .grade-result--pass,
+[data-theme="dark"] .grade-badge--pass {
+  background: var(--warm-pale);
+  color: var(--warm);
+}
+
+[data-theme="dark"] .grade-result--risk,
+[data-theme="dark"] .grade-badge--risk {
+  background: var(--danger-pale);
+  color: var(--danger);
+}
+
+[data-theme="dark"] .grade-result--neutral,
+[data-theme="dark"] .grade-result--locked,
+[data-theme="dark"] .grade-badge--neutral {
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+}
+
+[data-theme="dark"] .review-badge--pending,
+[data-theme="dark"] .review-badge--requested,
+[data-theme="dark"] .effort-badge--low,
+[data-theme="dark"] .change-badge--up {
+  background: var(--warn-pale);
+  color: var(--warn);
+}
+
+[data-theme="dark"] .review-badge--approved {
+  background: var(--success-pale);
+  color: var(--success);
+}
+
+[data-theme="dark"] .review-badge--rejected,
+[data-theme="dark"] .effort-badge--missing,
+[data-theme="dark"] .change-badge--down {
+  background: var(--danger-pale);
+  color: var(--danger);
+}
+
+[data-theme="dark"] .role-badge--admin {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+[data-theme="dark"] .role-badge--instructor {
+  background: var(--warm-pale);
+  color: var(--warm);
+}
+
+[data-theme="dark"] .role-badge--student {
+  background: var(--accent-pale);
+  color: var(--accent);
+}
+
+/* Hold the reading measure on smaller screens. */
+@media (max-width: 900px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+    width: min(720px, 100%);
+    padding: 32px 20px;
+  }
+
+  .login-aside {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid > .panel:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(1180px, calc(100% - 24px));
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .account-menu {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .account-actions {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-heading {
+    flex-direction: column;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-card:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .stat-card:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .login-aside,
+  .login-card {
+    padding: 28px;
+  }
+
+  .simulator-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
