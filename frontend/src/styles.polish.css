@@ -100,6 +100,120 @@ body::after {
   scrollbar-width: thin;
 }
 
+/* Masthead: a ruled band, not a floating glass card. */
+.app-shell {
+  width: min(1180px, calc(100% - 40px));
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  min-height: 72px;
+  gap: 16px;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.brand {
+  border-radius: var(--radius-sm);
+  transition: none;
+}
+
+.brand:hover {
+  transform: none;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--paper);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-mark::before {
+  content: none;
+}
+
+.brand-copy strong {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-copy small {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.account-menu {
+  gap: 8px;
+}
+
+.account-chip {
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.avatar {
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-pale);
+  box-shadow: none;
+  color: var(--accent);
+}
+
+.account-details strong {
+  font-size: 13px;
+}
+
+.account-details small {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.account-actions {
+  gap: 6px;
+}
+
+.app-footer {
+  margin: 24px 0 28px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.scroll-to-top {
+  border-color: var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  animation: none;
+}
+
+.scroll-to-top:hover {
+  transform: none;
+  box-shadow: var(--shadow-lg);
+}
+
 /* Same sheets under low light. */
 [data-theme="dark"] {
   color-scheme: dark;
