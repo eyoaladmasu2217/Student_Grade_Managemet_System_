@@ -108,6 +108,74 @@ body::after {
   scrollbar-width: thin;
 }
 
+/* Buttons behave like stamped marks, not floating upgrades. */
+.primary-button,
+.secondary-button {
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.primary-button {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  box-shadow: none;
+  color: #fff;
+}
+
+.primary-button:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  box-shadow: none;
+  transform: none;
+}
+
+.primary-button:active:not(:disabled),
+.secondary-button:active:not(:disabled) {
+  transform: none;
+}
+
+.secondary-button {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--ink-soft);
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: var(--ink-faint);
+  background: var(--paper-warm);
+  box-shadow: none;
+}
+
+.secondary-button--compact {
+  border-radius: var(--radius-sm);
+}
+
+.text-button {
+  color: var(--accent);
+}
+
+.text-button--danger {
+  color: var(--danger);
+}
+
+.theme-toggle {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--ink-muted);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink-faint);
+  background: var(--paper-warm);
+  color: var(--ink);
+  transform: none;
+}
+
 /* Fields sit flat on the sheet and respond with a single focus ring. */
 input,
 select,
