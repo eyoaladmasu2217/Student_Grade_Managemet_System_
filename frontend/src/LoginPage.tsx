@@ -105,7 +105,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 />
               </label>
               {error && <p className="form-error" role="alert">{error}</p>}
-              <button className="primary-button" type="submit" disabled={submitting}>
+              <button className="primary-button login-submit" type="submit" disabled={submitting}>
                 {submitting ? "Signing in..." : "Sign in"}
               </button>
             </form>

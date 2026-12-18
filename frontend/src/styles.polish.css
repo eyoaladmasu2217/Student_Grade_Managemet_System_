@@ -100,6 +100,130 @@ body::after {
   scrollbar-width: thin;
 }
 
+/* Sign-in: an institutional notice sheet beside the form. */
+.login-layout {
+  grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+  width: min(1080px, 100%);
+  min-height: 100vh;
+  gap: 0;
+  padding: 48px 24px;
+}
+
+.login-toolbar {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+}
+
+.login-aside {
+  display: flex;
+  align-items: center;
+  padding: 44px;
+  border: 1px solid var(--line);
+  border-right: 0;
+  background: var(--paper-warm);
+}
+
+.login-aside-inner {
+  max-width: 460px;
+}
+
+.login-institution {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.login-aside-title {
+  margin: 16px 0 14px;
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.1;
+}
+
+.login-aside-lead {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.login-facts {
+  display: grid;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.login-fact {
+  padding-top: 14px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.login-fact dt {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login-fact dd {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.login-aside-foot {
+  margin-top: 36px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.login-card {
+  padding: 44px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.login-card-inner {
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.login-product-name {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.login-card h1 {
+  margin-top: 12px;
+  font-size: 36px;
+}
+
+.form-stack {
+  margin-top: 28px;
+  gap: 16px;
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.login-footnote {
+  margin-top: 20px;
+  text-align: left;
+}
+
 /* Masthead: a ruled band, not a floating glass card. */
 .app-shell {
   width: min(1180px, calc(100% - 40px));
