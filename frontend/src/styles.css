@@ -1,3 +1,5 @@
+﻿@import "./fonts.css";
+
 :root {
   --color-ink: #111827;
   --color-ink-soft: #364152;
@@ -3624,3 +3626,4 @@ html {
     -webkit-print-color-adjust: exact;
   }
 }
+
