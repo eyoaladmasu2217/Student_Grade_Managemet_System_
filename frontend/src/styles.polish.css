@@ -1,7 +1,88 @@
-/* Final pass on the paper-and-ink system: remove default chrome, unify states, and hold the dark lighting condition. */
+/* Paper-and-ink skin applied over the restored component stylesheet.
+   Tokens are remapped here so the original rules keep their layout and states
+   while the visual language stays flat, quiet, and print-like. */
 
 :root {
+  --paper: #f6f4f0;
+  --paper-warm: #f2efea;
+  --paper-deep: #ebe7e0;
+  --ink: #1e2b2b;
+  --ink-soft: #3d4a47;
+  --ink-muted: #5f6c68;
+  --ink-faint: #7a8682;
+  --accent: #1f5c4e;
+  --accent-hover: #184a3f;
+  --accent-pale: #e8f0ee;
+  --accent-line: #b9d4cd;
+  --line: #d9ddd8;
+  --line-strong: #bfc8c3;
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--ink-muted);
+  --color-faint: var(--ink-faint);
+  --color-brand: var(--accent);
+  --color-brand-hover: var(--accent-hover);
+  --color-violet: #a65d3f;
+  --color-accent: #2f6a4f;
+  --color-danger: #b54a3c;
+  --color-border: var(--line);
+  --color-border-strong: var(--line-strong);
+  --surface: #ffffff;
+  --surface-muted: #f3f1ec;
+  --glass-surface: #fcfcfa;
+  --glass-surface-strong: #ffffff;
+  --glass-border: var(--line);
+  --glass-inset: none;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --shadow-xs: 0 1px 2px rgba(30, 43, 43, 0.05);
+  --shadow-sm: 0 1px 3px rgba(30, 43, 43, 0.07);
+  --shadow-md: 0 2px 8px rgba(30, 43, 43, 0.08), 0 1px 2px rgba(30, 43, 43, 0.05);
+  --shadow-lg: 0 4px 14px rgba(30, 43, 43, 0.1), 0 1px 2px rgba(30, 43, 43, 0.05);
+  --gradient-brand: var(--accent);
+  --gradient-brand-soft: var(--accent-pale);
+  --focus-ring: 0 0 0 3px rgba(31, 92, 78, 0.18);
+
+  font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
   caret-color: var(--accent);
+}
+
+html,
+body {
+  background: var(--paper);
+}
+
+body {
+  font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+body::before,
+body::after {
+  content: none !important;
+}
+
+::selection {
+  background: #d7e7de;
+  color: var(--ink);
 }
 
 /* The record speaks for itself; no kicker labels above headings. */
@@ -9,63 +90,9 @@
   display: none !important;
 }
 
-/* Opaque masthead: this is a working sheet, not frosted glass. */
-.topbar {
-  background: var(--paper) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-/* Totals are one ruled band of measurements, not a row of floating cards. */
-.stat-grid {
-  gap: 0 !important;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.stat-card {
-  border: 0 !important;
-  border-right: 1px solid var(--line) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-.stat-card:last-child {
-  border-right: 0 !important;
-}
-
-.stat-card--accent {
-  background: var(--accent-pale) !important;
-}
-
-/* Data reads as columns of figures. */
-.data-table,
-.stat-value,
-.updated-at,
-.filter-count,
-.released-caption,
-.section-caption,
-.grade-result strong,
-.simulator-summary strong {
-  font-variant-numeric: tabular-nums;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: var(--faint);
-  opacity: 1;
-}
-
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-::selection {
-  background: #d7e7de;
-  color: var(--ink);
 }
 
 * {
@@ -83,31 +110,29 @@ textarea::placeholder {
   --surface-muted: #1b2520;
   --ink: #e8eee9;
   --ink-soft: #c2cec6;
-  --muted: #9ba9a1;
-  --faint: #78877e;
+  --ink-muted: #9ba9a1;
+  --ink-faint: #78877e;
   --line: #2f3d36;
   --line-strong: #4b5e54;
   --accent: #82bda0;
   --accent-hover: #9bceb3;
   --accent-pale: #1c3027;
   --accent-line: #355c4a;
-  --danger: #e29386;
-  --danger-pale: #34211e;
-  --warn: #d3a35a;
-  --warn-pale: #302719;
-  --focus: 0 0 0 3px rgba(130, 189, 160, 0.2);
-}
+  --focus-ring: 0 0 0 3px rgba(130, 189, 160, 0.2);
 
-[data-theme="dark"] body::before {
-  background: var(--accent);
-}
-
-[data-theme="dark"] .brand-mark {
-  color: #101714;
-}
-
-[data-theme="dark"] .stat-card--accent .stat-value {
-  color: var(--accent);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--ink-muted);
+  --color-faint: var(--ink-faint);
+  --color-brand: var(--accent);
+  --color-brand-hover: var(--accent-hover);
+  --color-border: var(--line);
+  --color-border-strong: var(--line-strong);
+  --glass-surface: var(--surface);
+  --glass-surface-strong: var(--surface);
+  --glass-border: var(--line);
+  --gradient-brand: var(--accent);
+  --gradient-brand-soft: var(--accent-pale);
 }
 
 [data-theme="dark"] ::selection {
