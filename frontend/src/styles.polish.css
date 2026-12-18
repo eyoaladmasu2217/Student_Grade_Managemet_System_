@@ -100,6 +100,106 @@ body::after {
   scrollbar-width: thin;
 }
 
+/* Dashboard heading and the ruled band of measurements. */
+.dashboard-layout {
+  padding: 32px 0 24px;
+}
+
+.dashboard-heading {
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dashboard-heading h1 {
+  font-size: clamp(30px, 3.6vw, 40px);
+  letter-spacing: -0.02em;
+}
+
+.dashboard-heading .welcome-copy {
+  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.updated-at {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.stat-grid {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0;
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.stat-card {
+  padding: 18px 20px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: none;
+}
+
+.stat-card:last-child {
+  border-right: 0;
+}
+
+.stat-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.stat-card::after,
+.stat-card--accent::after {
+  content: none;
+}
+
+.stat-label {
+  color: var(--ink-muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.stat-value {
+  margin: 8px 0 4px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-hint {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.stat-card--accent {
+  border-color: var(--line);
+  background: var(--accent-pale);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.stat-card--accent .stat-label,
+.stat-card--accent .stat-hint {
+  color: var(--ink-soft);
+}
+
+.stat-card--accent .stat-value {
+  color: var(--accent);
+}
+
 /* Sign-in: an institutional notice sheet beside the form. */
 .login-layout {
   grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
