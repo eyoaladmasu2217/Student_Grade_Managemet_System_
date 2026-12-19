@@ -1,0 +1,80 @@
+/* Short-rule refinements: checklist marks, annotations, and sign-in footer. */
+
+.setup-check-marker {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border: 1px solid var(--rule-dark);
+  background: var(--sheet);
+}
+
+.setup-checks li.is-done .setup-check-marker {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.audit-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--rule);
+  background: var(--sheet-muted);
+}
+
+.effort-panel {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.simulator-target {
+  margin-top: var(--space-4);
+  padding: 12px 14px;
+  border: 1px solid var(--green-line);
+  border-left: 3px solid var(--green);
+  background: var(--green-pale);
+  font-size: 13px;
+}
+
+.simulator-target p {
+  margin: 0;
+}
+
+.simulator-target--warning {
+  border-color: #d9c493;
+  border-left-color: var(--ochre);
+  background: var(--ochre-pale);
+}
+
+.login-aside-lead {
+  text-wrap: pretty;
+}
+
+.login-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.login-foot .login-footnote {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.login-toolbar {
+  position: static;
+}
+
+:root[data-theme="dark"] .simulator-target {
+  border-color: var(--rule-dark);
+  border-left-color: var(--green-line);
+  background: var(--sheet-muted);
+}
+
+:root[data-theme="dark"] .simulator-target--warning {
+  border-left-color: var(--ochre);
+}

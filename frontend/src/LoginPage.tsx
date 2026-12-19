@@ -40,9 +40,6 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         Skip to sign in
       </a>
       <main className="login-layout">
-        <div className="login-toolbar">
-          <ThemeToggle />
-        </div>
         <section className="login-aside" aria-label="About this workspace">
           <div className="login-aside-inner">
             <h1 className="login-aside-title">
@@ -111,9 +108,14 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 {submitting ? "Signing in..." : "Sign in"}
               </button>
             </form>
-            <p className="login-footnote">
-              Need an account? Contact your academic administrator.
-            </p>
+            <div className="login-foot">
+              <p className="login-footnote">
+                Need an account? Contact your academic administrator.
+              </p>
+              <div className="login-toolbar">
+                <ThemeToggle />
+              </div>
+            </div>
           </div>
         </section>
       </main>
