@@ -327,7 +327,10 @@ export default function StudentDashboard() {
       ) : grades.length === 0 ? (
         <section className="panel empty-panel">
           <h2>No released grades yet</h2>
-          <p>Your released course results will appear here.</p>
+          <p>
+            When an instructor releases a course grade, it will appear here with
+            its breakdown and any feedback.
+          </p>
         </section>
       ) : visibleGrades.length === 0 ? (
         <section className="panel empty-panel">
