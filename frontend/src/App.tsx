@@ -189,7 +189,7 @@ export default function App() {
                 Sign out
               </button>
               <button
-                className="secondary-button secondary-button--compact"
+                className="text-button account-danger-action"
                 onClick={() => {
                   if (window.confirm("Sign out of all devices?")) {
                     void signOutEverywhere();

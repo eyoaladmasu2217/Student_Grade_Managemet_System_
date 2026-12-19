@@ -125,7 +125,18 @@
 .account-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.account-danger-action {
+  color: var(--ink-muted);
+  font-size: 12px;
+  text-decoration-color: var(--rule-strong);
+}
+
+.account-danger-action:hover {
+  color: var(--red);
 }
 
 .app-footer {
@@ -308,4 +319,34 @@
 .scroll-to-top:hover {
   background: var(--green);
   color: var(--sheet);
+}
+
+@media (max-width: 960px) {
+  .topbar {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 0;
+  }
+
+  .account-menu {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .account-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(1180px, calc(100% - 32px));
+  }
+
+  .app-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
