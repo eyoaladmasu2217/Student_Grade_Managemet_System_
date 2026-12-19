@@ -1,0 +1,372 @@
+﻿/* Controls: buttons, fields, and form structure. */
+
+.primary-button,
+.secondary-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.primary-button {
+  border-color: var(--green);
+  background: var(--green);
+  color: #f8faf6;
+}
+
+.primary-button:hover:not(:disabled) {
+  border-color: var(--green-hover);
+  background: var(--green-hover);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.58;
+}
+
+.secondary-button {
+  border-color: var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: var(--ink-muted);
+  background: var(--sheet-muted);
+}
+
+.secondary-button--compact {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.text-button {
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.text-button:hover:not(:disabled) {
+  color: var(--green-hover);
+}
+
+.text-button--danger {
+  color: var(--red);
+}
+
+.text-button--danger:hover:not(:disabled) {
+  color: #7a2a20;
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7a8780;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--ink-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--green);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--red);
+  background: #fffaf9;
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+select {
+  padding-right: 34px;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.password-input {
+  position: relative;
+  display: block;
+}
+
+.password-input input {
+  padding-right: 72px;
+}
+
+.password-input__toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transform: translateY(-50%);
+}
+
+.password-input__toggle:hover {
+  color: var(--ink);
+  background: var(--sheet-muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.form-grid > .primary-button,
+.form-grid > .secondary-button,
+.form-grid > .form-error,
+.form-grid > .field-hint {
+  grid-column: 1 / -1;
+}
+
+.form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.inline-form label {
+  min-width: min(220px, 100%);
+  flex: 1;
+}
+
+.category-info {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.cell-error {
+  display: block;
+  margin-top: 6px;
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.list-toggle-row {
+  margin-top: 12px;
+}
+
+@media (max-width: 720px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--sheet);
+  color: var(--ink-soft);
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink-muted);
+  background: var(--sheet-muted);
+  color: var(--ink);
+}
+
+.theme-toggle__icon {
+  display: inline-grid;
+  place-items: center;
+}
+
+.password-strength {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  background: var(--sheet-muted);
+}
+
+.password-strength__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.password-strength__label {
+  color: var(--ink-muted);
+}
+
+.password-strength__track {
+  height: 6px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  overflow: hidden;
+}
+
+.password-strength__track > span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transition: width 160ms ease;
+}
+
+.password-strength--weak .password-strength__track > span {
+  background: var(--red);
+}
+
+.password-strength--fair .password-strength__track > span {
+  background: var(--ochre);
+}
+
+.password-strength__checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.password-strength__checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.password-strength__checks li.is-met {
+  color: var(--ink-soft);
+}
+
+.password-strength__marker {
+  width: 10px;
+  height: 10px;
+  margin-top: 3px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  flex: 0 0 auto;
+}
+
+.password-strength__checks li.is-met .password-strength__marker {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.password-mismatch {
+  color: var(--red);
+}
+
+.details-toggle {
+  white-space: nowrap;
+}
+
+.password-form {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.password-form .button-row {
+  margin-top: 4px;
+}
+
+.password-panel {
+  border-top: 3px solid var(--green);
+}
+
+.global-error.form-error,
+.global-error.success-message {
+  padding: 12px 14px;
+}
+
+.global-error.success-message {
+  border: 1px solid #b9d3c5;
+  border-left: 3px solid var(--green);
+  background: var(--green-pale);
+}

@@ -420,7 +420,6 @@ export default function AdminDashboard() {
     >
       <div className="dashboard-heading">
         <div>
-          <p className="eyebrow">ADMINISTRATION</p>
           <h1 id="admin-title">Academic setup</h1>
           <p className="welcome-copy">
             Manage the calendar, accounts, course sections, enrollment, and grade scale.
@@ -465,7 +464,6 @@ export default function AdminDashboard() {
           <section className="panel setup-panel" aria-labelledby="setup-progress-title">
             <div className="panel-title-row">
               <div>
-                <p className="eyebrow">SETUP PROGRESS</p>
                 <h2 id="setup-progress-title">Getting started</h2>
               </div>
               <span className="term-pill">
@@ -489,7 +487,7 @@ export default function AdminDashboard() {
             <ul className="setup-checks">
               {setupChecks.map((check) => (
                 <li key={check.label} className={check.done ? "is-done" : ""}>
-                  <span aria-hidden="true">{check.done ? "✓" : "○"}</span>
+                  <span className="setup-check-marker" aria-hidden="true" />
                   {check.label}
                 </li>
               ))}
@@ -889,7 +887,6 @@ export default function AdminDashboard() {
         <article className="panel" id="admin-approvals">
           <div className="panel-title-row">
             <div>
-              <p className="eyebrow">APPROVAL QUEUE</p>
               <h2>Grade change requests</h2>
             </div>
             <span className="term-pill">{approvalData.requests.length} pending</span>
@@ -1057,7 +1054,6 @@ export default function AdminDashboard() {
         <article className="panel" id="admin-audit">
           <div className="panel-title-row">
             <div>
-              <p className="eyebrow">ACCOUNTABILITY</p>
               <h2>Grade change audit trail</h2>
             </div>
             <span className="term-pill">{approvalData.auditTrail.length} events</span>

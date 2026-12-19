@@ -1,0 +1,32 @@
+/* The instructor's section ledger: figures line up in ruled columns. */
+
+.gradebook-panel {
+  margin: var(--space-4) 0;
+}
+
+.gradebook-panel .data-table th:not(:first-child),
+.gradebook-panel .data-table td:not(:first-child) {
+  text-align: right;
+}
+
+.gradebook-panel .score-cell {
+  justify-items: end;
+}
+
+.gradebook-panel .grade-badge {
+  text-align: left;
+}
+
+.section-caption,
+.released-caption {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.roster-panel .record-list li {
+  gap: 2px;
+}
+
+.feedback-panel .feedback-list textarea {
+  min-height: 68px;
+}

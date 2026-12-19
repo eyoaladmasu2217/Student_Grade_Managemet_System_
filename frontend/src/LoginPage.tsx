@@ -40,15 +40,11 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         Skip to sign in
       </a>
       <main className="login-layout">
-        <div className="login-toolbar">
-          <ThemeToggle />
-        </div>
         <section className="login-aside" aria-label="About this workspace">
           <div className="login-aside-inner">
-            <p className="login-institution">BITS College</p>
-            <h2 className="login-aside-title">
+            <h1 className="login-aside-title">
               Grade records, kept clear.
-            </h2>
+            </h1>
             <p className="login-aside-lead">
               One workspace for academic administrators, instructors, and
               students to manage results with care.
@@ -67,21 +63,21 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 <dd>See released results and acknowledge instructor feedback.</dd>
               </div>
             </dl>
-            <p className="login-aside-foot">Academic services office</p>
+            <p className="login-aside-foot">BITS College · Academic services office</p>
           </div>
         </section>
 
         <section id="login-main" className="login-card" aria-labelledby="login-title" tabIndex={-1}>
           <div className="login-card-inner">
-            <p className="login-product-name">Student Grade Management</p>
-            <h1 id="login-title">Sign in</h1>
+            <h2 id="login-title">Sign in</h2>
             <p className="login-description">
               Use the college account provided by your administrator.
             </p>
             <form className="form-stack" onSubmit={submit}>
-              <label>
+              <label htmlFor="login-email">
                 College email
                 <input
+                  id="login-email"
                   type="email"
                   name="email"
                   autoComplete="username"
@@ -92,26 +88,34 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   required
+                  aria-describedby={error ? "login-error" : undefined}
                 />
               </label>
-              <label>
+              <label htmlFor="login-password">
                 Password
                 <PasswordInput
+                  id="login-password"
                   name="password"
                   autoComplete="current-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   required
+                  aria-describedby={error ? "login-error" : undefined}
                 />
               </label>
-              {error && <p className="form-error" role="alert">{error}</p>}
+              {error && <p id="login-error" className="form-error" role="alert">{error}</p>}
               <button className="primary-button login-submit" type="submit" disabled={submitting}>
                 {submitting ? "Signing in..." : "Sign in"}
               </button>
             </form>
-            <p className="login-footnote">
-              Need an account? Contact your academic administrator.
-            </p>
+            <div className="login-foot">
+              <p className="login-footnote">
+                Need an account? Contact your academic administrator.
+              </p>
+              <div className="login-toolbar">
+                <ThemeToggle />
+              </div>
+            </div>
           </div>
         </section>
       </main>

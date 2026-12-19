@@ -128,7 +128,6 @@ export default function App() {
     return (
       <main id="main-content" className="loading-screen">
         <section className="notice-card">
-          <p className="eyebrow">CONNECTION ISSUE</p>
           <h1>We could not load your workspace.</h1>
           <p>{error}</p>
           <button className="secondary-button" onClick={() => window.location.reload()}>
@@ -190,7 +189,7 @@ export default function App() {
                 Sign out
               </button>
               <button
-                className="secondary-button secondary-button--compact"
+                className="text-button account-danger-action"
                 onClick={() => {
                   if (window.confirm("Sign out of all devices?")) {
                     void signOutEverywhere();

@@ -1,0 +1,154 @@
+/* BITS College registrar's docket — the only source of visual decisions. */
+
+:root {
+  --paper: #e6ebe6;
+  --paper-warm: #dde4dd;
+  --sheet: #f8faf6;
+  --sheet-muted: #f0f3ee;
+  --sheet-deep: #e8ede7;
+
+  --ink: #16251f;
+  --ink-soft: #33443c;
+  --ink-muted: #4d5c54;
+  --ink-faint: #627169;
+
+  --green: #1f5c4e;
+  --green-hover: #16483c;
+  --green-pale: #e3efe9;
+  --green-line: #a9c9b9;
+
+  --clay: #9d5236;
+  --clay-pale: #f7ebe5;
+  --ochre: #795414;
+  --ochre-pale: #f7f0df;
+  --red: #98382b;
+  --red-pale: #f8e9e6;
+
+  --rule: #cbd4cb;
+  --rule-strong: #aebcaf;
+  --rule-dark: #7f9084;
+
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --focus-ring: 0 0 0 3px rgba(31, 92, 78, 0.24);
+
+  /* Compatibility aliases while the last glass-era selectors retire. */
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--ink-muted);
+  --color-faint: var(--ink-faint);
+  --color-brand: var(--green);
+  --color-brand-hover: var(--green-hover);
+  --color-accent: #226247;
+  --color-danger: var(--red);
+  --color-border: var(--rule);
+  --color-border-strong: var(--rule-strong);
+  --surface: var(--sheet);
+  --surface-muted: var(--sheet-muted);
+
+  color-scheme: light;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+:root[data-theme="dark"] {
+  --paper: #121816;
+  --paper-warm: #171f1c;
+  --sheet: #1a2320;
+  --sheet-muted: #1f2a26;
+  --sheet-deep: #24302c;
+
+  --ink: #e7ece8;
+  --ink-soft: #c7d2cb;
+  --ink-muted: #a7b5ad;
+  --ink-faint: #8a9991;
+
+  --green: #7ab79f;
+  --green-hover: #93c8b3;
+  --green-pale: #1a2d27;
+  --green-line: #355248;
+
+  --clay: #e0a082;
+  --clay-pale: #2d211d;
+  --ochre: #e3c47a;
+  --ochre-pale: #2d2718;
+  --red: #e39a90;
+  --red-pale: #2f1f1d;
+
+  --rule: #33403a;
+  --rule-strong: #4a5a53;
+  --rule-dark: #6a7b73;
+
+  --focus-ring: 0 0 0 3px rgba(122, 183, 159, 0.28);
+
+  --color-accent: #8bc6a9;
+
+  color-scheme: dark;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] body {
+  background: var(--paper);
+}
+
+:root[data-theme="dark"] .primary-button {
+  color: #10211b;
+}
+
+:root[data-theme="dark"] .data-table tbody tr:hover {
+  background: #1d2825;
+}
+
+:root[data-theme="dark"] .data-table .row-muted td {
+  background: #18201d;
+}
+
+:root[data-theme="dark"] input[aria-invalid="true"],
+:root[data-theme="dark"] select[aria-invalid="true"],
+:root[data-theme="dark"] textarea[aria-invalid="true"] {
+  background: #2a1e1c;
+}
+
+:root[data-theme="dark"] .grade-result {
+  background: #182522;
+}
+
+:root[data-theme="dark"] .scale-issues {
+  color: #f0dcae;
+  border-color: #6a5a2a;
+  background: #2a2416;
+}
+
+:root[data-theme="dark"] .scale-ok {
+  border-color: #355248;
+}
+
+:root[data-theme="dark"] .form-error {
+  background: #2a1e1c;
+}
+
+:root[data-theme="dark"] .notice-card {
+  background: var(--sheet);
+}
+
+:root[data-theme="dark"] .connection-banner--offline {
+  background: #2a2416;
+}
