@@ -237,3 +237,121 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--sheet);
+  color: var(--ink-soft);
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink-muted);
+  background: var(--sheet-muted);
+  color: var(--ink);
+}
+
+.theme-toggle__icon {
+  display: inline-grid;
+  place-items: center;
+}
+
+.password-strength {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  background: var(--sheet-muted);
+}
+
+.password-strength__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.password-strength__label {
+  color: var(--ink-muted);
+}
+
+.password-strength__track {
+  height: 6px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  overflow: hidden;
+}
+
+.password-strength__track > span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transition: width 160ms ease;
+}
+
+.password-strength--weak .password-strength__track > span {
+  background: var(--red);
+}
+
+.password-strength--fair .password-strength__track > span {
+  background: var(--ochre);
+}
+
+.password-strength__checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.password-strength__checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.password-strength__checks li.is-met {
+  color: var(--ink-soft);
+}
+
+.password-strength__marker {
+  width: 10px;
+  height: 10px;
+  margin-top: 3px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  flex: 0 0 auto;
+}
+
+.password-strength__checks li.is-met .password-strength__marker {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.password-mismatch {
+  color: var(--red);
+}
+
+.details-toggle {
+  white-space: nowrap;
+}
+
+.password-form {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.password-form .button-row {
+  margin-top: 4px;
+}
