@@ -1,0 +1,35 @@
+/* The administrator's docket index: a ruled strip of destinations. */
+
+.admin-quick-nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--rule);
+  scrollbar-width: thin;
+}
+
+.admin-quick-nav a {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 2px solid transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin-quick-nav a:first-child {
+  padding-left: 0;
+}
+
+.admin-quick-nav a:hover,
+.admin-quick-nav a:focus-visible,
+.admin-quick-nav a[aria-current="true"] {
+  border-bottom-color: var(--green);
+  background: transparent;
+  color: var(--green);
+  transform: none;
+}
