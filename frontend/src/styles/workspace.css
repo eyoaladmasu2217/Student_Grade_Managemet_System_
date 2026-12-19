@@ -1,0 +1,157 @@
+/* Document headings and the plain sheets that hold each task. */
+
+.dashboard-layout {
+  padding: var(--space-6) 0 var(--space-5);
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--ink);
+}
+
+.dashboard-heading h1 {
+  margin-bottom: 6px;
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+}
+
+.dashboard-heading .welcome-copy {
+  max-width: 68ch;
+  margin-bottom: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.heading-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.updated-at {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-message {
+  margin: 0 0 var(--space-4);
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--green);
+  background: var(--sheet);
+  font-size: 13px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.dashboard-grid > .panel:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.panel[id] {
+  scroll-margin-top: 96px;
+}
+
+.panel h2 {
+  margin-bottom: var(--space-3);
+  font-size: 1.3rem;
+}
+
+.panel-title-row,
+.panel-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.panel-title-row {
+  align-items: center;
+}
+
+.panel-title-row h2,
+.panel-heading-row h2 {
+  margin-bottom: 0;
+}
+
+.panel-note {
+  margin: var(--space-3) 0 0;
+}
+
+.subheading {
+  margin: var(--space-5) 0 10px;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.section-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--green);
+  background: var(--sheet);
+}
+
+.section-summary h2 {
+  margin-bottom: 4px;
+  font-size: 1.4rem;
+}
+
+.empty-panel {
+  padding: 40px 24px;
+  border-style: dashed;
+  border-color: var(--rule-strong);
+  background: var(--sheet-muted);
+  text-align: center;
+}
+
+.empty-panel h2 {
+  margin-bottom: 10px;
+}
+
+.empty-panel p {
+  margin-bottom: var(--space-4);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.empty-state {
+  padding: var(--space-3) 0;
+}
+
+/* The setup panel is a checklist at the top of the administrator's docket. */
+
+.setup-panel {
+  margin-bottom: var(--space-5);
+}
