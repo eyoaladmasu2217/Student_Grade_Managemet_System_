@@ -77,9 +77,10 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
               Use the college account provided by your administrator.
             </p>
             <form className="form-stack" onSubmit={submit}>
-              <label>
+              <label htmlFor="login-email">
                 College email
                 <input
+                  id="login-email"
                   type="email"
                   name="email"
                   autoComplete="username"
@@ -90,19 +91,22 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   required
+                  aria-describedby={error ? "login-error" : undefined}
                 />
               </label>
-              <label>
+              <label htmlFor="login-password">
                 Password
                 <PasswordInput
+                  id="login-password"
                   name="password"
                   autoComplete="current-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   required
+                  aria-describedby={error ? "login-error" : undefined}
                 />
               </label>
-              {error && <p className="form-error" role="alert">{error}</p>}
+              {error && <p id="login-error" className="form-error" role="alert">{error}</p>}
               <button className="primary-button login-submit" type="submit" disabled={submitting}>
                 {submitting ? "Signing in..." : "Sign in"}
               </button>
