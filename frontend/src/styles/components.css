@@ -355,3 +355,18 @@ select {
 .password-form .button-row {
   margin-top: 4px;
 }
+
+.password-panel {
+  border-top: 3px solid var(--green);
+}
+
+.global-error.form-error,
+.global-error.success-message {
+  padding: 12px 14px;
+}
+
+.global-error.success-message {
+  border: 1px solid #b9d3c5;
+  border-left: 3px solid var(--green);
+  background: var(--green-pale);
+}
