@@ -351,7 +351,6 @@ export default function InstructorDashboard() {
     >
       <div className="dashboard-heading">
         <div>
-          <p className="eyebrow">INSTRUCTOR WORKSPACE</p>
           <h1 id="instructor-title">Course gradebooks</h1>
           <p className="welcome-copy">
             Set assessments, enter scores, and release completed course grades.
@@ -407,13 +406,11 @@ export default function InstructorDashboard() {
         <>
           <section className="section-summary">
             <div>
-              <p className="eyebrow">
-                {section
-                  ? `${section.academic_year_name} · ${section.term_name}`
-                  : "COURSE SECTION"}
-              </p>
               <h2>{section?.course_code} · {section?.course_title}</h2>
-              <p className="panel-note">Section {section?.section_code}</p>
+              <p className="panel-note">
+                Section {section?.section_code}
+                {section && ` · ${section.academic_year_name} · ${section.term_name}`}
+              </p>
             </div>
             <div className={`release-badge ${gradebook?.grades_released ? "release-badge--released" : ""}`}>
               {loading
@@ -556,7 +553,6 @@ export default function InstructorDashboard() {
           <section className="panel gradebook-panel">
             <div className="panel-title-row">
               <div>
-                <p className="eyebrow">GRADEBOOK</p>
                 <h2>Assessment scores</h2>
               </div>
               {!gradebook?.grades_released ? (
@@ -672,7 +668,6 @@ export default function InstructorDashboard() {
           <section className="panel feedback-panel">
             <div className="panel-title-row">
               <div>
-                <p className="eyebrow">FEEDBACK</p>
                 <h2>Feedback & read-receipts</h2>
               </div>
               <button
@@ -758,7 +753,6 @@ export default function InstructorDashboard() {
           <section className="panel">
             <div className="panel-title-row">
               <div>
-                <p className="eyebrow">ACCOUNTABILITY</p>
                 <h2>Grade changes</h2>
               </div>
               <span className="term-pill">{corrections.length} requests and corrections</span>

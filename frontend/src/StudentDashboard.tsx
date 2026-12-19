@@ -245,7 +245,6 @@ export default function StudentDashboard() {
     >
       <div className="dashboard-heading">
         <div>
-          <p className="eyebrow">STUDENT WORKSPACE</p>
           <h1 id="student-title">My course grades</h1>
           <p className="welcome-copy">
             Only grades released by your instructors appear here.
@@ -353,10 +352,11 @@ export default function StudentDashboard() {
             return (
               <article className="student-grade-card" key={grade.section_id}>
                 <div>
-                  <p className="eyebrow">{grade.term_name}</p>
                   <h2>{grade.course_code}</h2>
                   <p className="student-course-title">{grade.course_title}</p>
-                  <span className="section-caption">Section {grade.section_code}</span>
+                  <span className="section-caption">
+                    Section {grade.section_code} · {grade.term_name}
+                  </span>
                 </div>
                 {locked ? (
                   <div
@@ -459,7 +459,6 @@ export default function StudentDashboard() {
       <section className="panel what-if-panel" aria-labelledby="what-if-title">
         <div className="panel-heading-row">
           <div>
-            <p className="eyebrow">PRIVATE PLANNING</p>
             <h2 id="what-if-title">What-if grade simulator</h2>
             <p className="panel-note">
               Try hypothetical scores and see what you need on one assessment to reach a
