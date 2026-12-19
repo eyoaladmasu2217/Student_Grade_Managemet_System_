@@ -164,3 +164,45 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .topbar,
+  .admin-quick-nav,
+  .account-actions,
+  .theme-toggle,
+  .scroll-to-top,
+  .connection-banner,
+  .skip-link,
+  .primary-button,
+  .secondary-button,
+  .text-button,
+  .password-input__toggle {
+    display: none !important;
+  }
+
+  .app-shell {
+    width: 100%;
+    margin: 0;
+  }
+
+  .panel,
+  .student-grade-card,
+  .stat-card,
+  .notice-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .table-scroll {
+    overflow: visible;
+    border: 0;
+  }
+
+  .data-table {
+    min-width: 0;
+  }
+}
