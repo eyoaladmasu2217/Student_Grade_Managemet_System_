@@ -1,0 +1,122 @@
+/* Sign-in: an institutional notice beside the form, on one sheet. */
+
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  width: min(1080px, 100%);
+  min-height: 100vh;
+  align-items: stretch;
+  margin: 0 auto;
+}
+
+.login-toolbar {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 20;
+}
+
+.login-aside {
+  display: flex;
+  align-items: center;
+  padding: 48px 44px;
+  border-right: 1px solid var(--rule-strong);
+  background: var(--paper-warm);
+}
+
+.login-aside-inner {
+  width: 100%;
+  max-width: 460px;
+}
+
+.login-aside-title {
+  max-width: 14ch;
+  margin-bottom: var(--space-4);
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+  line-height: 1.06;
+}
+
+.login-aside-lead {
+  max-width: 46ch;
+  margin-bottom: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.login-facts {
+  display: grid;
+  gap: var(--space-4);
+  margin: 36px 0 0;
+}
+
+.login-fact {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.login-fact dt {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login-fact dd {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.login-aside-foot {
+  margin: 36px 0 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.login-card {
+  display: flex;
+  align-items: center;
+  padding: 48px 44px;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--green);
+  background: var(--sheet);
+}
+
+.login-card-inner {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.login-card h1,
+.login-card h2 {
+  margin-bottom: var(--space-2);
+  font-size: 2rem;
+}
+
+.login-description {
+  margin-bottom: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.form-stack {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: 28px;
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.login-footnote {
+  margin: 20px 0 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
