@@ -15,7 +15,7 @@
 
 .stat-card--accent {
   border-top-color: var(--green);
-  background: #f6f9f6;
+  background: color-mix(in srgb, var(--green-pale) 45%, var(--sheet));
 }
 
 .stat-label {
@@ -209,11 +209,16 @@
   justify-content: center;
   min-width: 0;
   padding: 4px 6px;
-  border-right: 1px solid rgba(255, 255, 255, 0.55);
+  border-right: 1px solid rgba(255, 255, 255, 0.45);
   color: #18352d;
   font-size: 11px;
   font-weight: 700;
   text-align: center;
+}
+
+:root[data-theme="dark"] .grade-scale-segment {
+  color: #10211b;
+  border-right-color: rgba(0, 0, 0, 0.2);
 }
 
 .grade-scale-segment:last-child {

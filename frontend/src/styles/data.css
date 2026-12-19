@@ -35,7 +35,7 @@
 }
 
 .data-table tbody tr:hover {
-  background: #f3f6f2;
+  background: var(--sheet-muted);
 }
 
 .data-table tbody tr:last-child td {
@@ -48,7 +48,7 @@
 
 .data-table .row-muted td {
   color: var(--ink-muted);
-  background: #fafaf8;
+  background: var(--paper-warm);
 }
 
 .data-table .empty-cell {

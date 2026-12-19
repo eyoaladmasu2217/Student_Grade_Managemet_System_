@@ -67,3 +67,88 @@
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
 }
+
+:root[data-theme="dark"] {
+  --paper: #121816;
+  --paper-warm: #171f1c;
+  --sheet: #1a2320;
+  --sheet-muted: #1f2a26;
+  --sheet-deep: #24302c;
+
+  --ink: #e7ece8;
+  --ink-soft: #c7d2cb;
+  --ink-muted: #a7b5ad;
+  --ink-faint: #8a9991;
+
+  --green: #7ab79f;
+  --green-hover: #93c8b3;
+  --green-pale: #1a2d27;
+  --green-line: #355248;
+
+  --clay: #e0a082;
+  --clay-pale: #2d211d;
+  --ochre: #e3c47a;
+  --ochre-pale: #2d2718;
+  --red: #e39a90;
+  --red-pale: #2f1f1d;
+
+  --rule: #33403a;
+  --rule-strong: #4a5a53;
+  --rule-dark: #6a7b73;
+
+  --focus-ring: 0 0 0 3px rgba(122, 183, 159, 0.28);
+
+  --color-accent: #8bc6a9;
+
+  color-scheme: dark;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] body {
+  background: var(--paper);
+}
+
+:root[data-theme="dark"] .primary-button {
+  color: #10211b;
+}
+
+:root[data-theme="dark"] .data-table tbody tr:hover {
+  background: #1d2825;
+}
+
+:root[data-theme="dark"] .data-table .row-muted td {
+  background: #18201d;
+}
+
+:root[data-theme="dark"] input[aria-invalid="true"],
+:root[data-theme="dark"] select[aria-invalid="true"],
+:root[data-theme="dark"] textarea[aria-invalid="true"] {
+  background: #2a1e1c;
+}
+
+:root[data-theme="dark"] .grade-result {
+  background: #182522;
+}
+
+:root[data-theme="dark"] .scale-issues {
+  color: #f0dcae;
+  border-color: #6a5a2a;
+  background: #2a2416;
+}
+
+:root[data-theme="dark"] .scale-ok {
+  border-color: #355248;
+}
+
+:root[data-theme="dark"] .form-error {
+  background: #2a1e1c;
+}
+
+:root[data-theme="dark"] .notice-card {
+  background: var(--sheet);
+}
+
+:root[data-theme="dark"] .connection-banner--offline {
+  background: #2a2416;
+}
