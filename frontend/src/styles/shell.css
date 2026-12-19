@@ -1,0 +1,311 @@
+/* The masthead, page frame, and system notices. */
+
+.app-shell {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.topbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--green);
+  transform-origin: left;
+  animation: rule-draw 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand:hover .brand-copy strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: var(--sheet);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.brand-copy strong,
+.brand-copy small {
+  display: block;
+}
+
+.brand-copy strong {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.brand-copy small {
+  color: var(--ink-muted);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.account-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.account-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.avatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--green-line);
+  background: var(--green-pale);
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-details {
+  display: grid;
+  gap: 0;
+  text-align: left;
+}
+
+.account-details strong {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.account-details small {
+  color: var(--ink-muted);
+  font-size: 10.5px;
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+/* Connection and action notices read as marginal annotations. */
+
+.connection-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-3);
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ochre);
+  background: var(--ochre-pale);
+  color: var(--ochre);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.connection-banner--offline {
+  border-left-color: var(--ochre);
+  background: var(--ochre-pale);
+  color: var(--ochre);
+}
+
+.connection-banner--online {
+  border-left-color: var(--green);
+  background: var(--green-pale);
+  color: var(--green);
+}
+
+.connection-banner__dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  background: currentColor;
+}
+
+.global-error {
+  margin: var(--space-3) 0 0;
+}
+
+.form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--red);
+  border-left: 3px solid var(--red);
+  background: var(--red-pale);
+  color: var(--red);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.success-message {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.notice-card {
+  width: min(100%, 520px);
+  padding: 28px;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
+  background: var(--sheet);
+}
+
+.notice-card h1 {
+  font-size: 1.9rem;
+}
+
+.notice-card p {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* Loading is a held sheet, not a shimmering dashboard. */
+
+.loading-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: var(--space-5);
+}
+
+.loading-shell {
+  display: grid;
+  width: min(100%, 680px);
+  justify-items: center;
+  gap: var(--space-4);
+  padding: 36px 32px;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--green);
+  background: var(--sheet);
+}
+
+.loading-indicator {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--rule-strong);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: loading-spin 900ms linear infinite;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-copy {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skeleton-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.skeleton-grid--panels {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.skeleton {
+  display: block;
+  border: 1px solid var(--rule);
+  background: var(--sheet-muted);
+}
+
+.skeleton-stat {
+  height: 84px;
+}
+
+.skeleton-panel {
+  height: 200px;
+}
+
+.skeleton-section {
+  width: 100%;
+  height: 104px;
+}
+
+.skeleton-grade-card {
+  height: 196px;
+}
+
+.scroll-to-top {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 40;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--green);
+  background: var(--sheet);
+  color: var(--green);
+}
+
+.scroll-to-top:hover {
+  background: var(--green);
+  color: var(--sheet);
+}
