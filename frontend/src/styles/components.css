@@ -21,13 +21,13 @@
 }
 
 .primary-button {
-  background: var(--field-cyan);
-  color: var(--on-cyan);
+  background: var(--live);
+  color: var(--live-ink);
 }
 
 .primary-button:hover:not(:disabled) {
-  background: var(--field-lime);
-  color: var(--on-lime);
+  background: var(--live-hover);
+  color: var(--live-hover-ink);
   transform: translateY(-2px);
 }
 

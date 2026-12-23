@@ -33,6 +33,7 @@
   --live: var(--field-cyan);
   --live-hover: #4cdcf2;
   --live-ink: var(--on-cyan);
+  --live-hover-ink: var(--on-cyan);
   --link: #4cdcf2;
   --positive: var(--field-lime);
   --attention: var(--field-amber);
@@ -121,6 +122,7 @@
   --live: #007b99;
   --live-hover: #00607a;
   --live-ink: #ffffff;
+  --live-hover-ink: #ffffff;
   --link: #007b99;
   --positive: #3d6b00;
   --attention: #9a5c00;
@@ -147,10 +149,6 @@
 
 :root[data-theme="light"] body {
   background: var(--ground);
-}
-
-:root[data-theme="light"] .primary-button {
-  color: #ffffff;
 }
 
 :root[data-theme="light"] .data-table tbody tr:hover {
