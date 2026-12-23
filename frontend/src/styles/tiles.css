@@ -1,0 +1,326 @@
+/* Live tiles and the connected workflow line — the console's signature move. */
+
+.tile-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.live-tile {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --flip: 0deg;
+  --tile-bg: var(--surface);
+  --tile-ink: var(--ink);
+  --tile-border: var(--rule);
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 152px;
+  padding: 0;
+  border: 1px solid var(--tile-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tile-ink);
+  text-align: left;
+  perspective: 900px;
+  animation: tile-enter 440ms cubic-bezier(0.16, 1, 0.3, 1) var(--tile-stagger, 0ms) both;
+  transition: border-color 160ms ease;
+}
+
+.live-tile--cyan {
+  --tile-bg: var(--field-cyan);
+  --tile-ink: var(--on-cyan);
+  --tile-border: var(--field-cyan);
+}
+
+.live-tile--cobalt {
+  --tile-bg: var(--field-cobalt);
+  --tile-ink: var(--on-cobalt);
+  --tile-border: var(--field-cobalt);
+}
+
+.live-tile--lime {
+  --tile-bg: var(--field-lime);
+  --tile-ink: var(--on-lime);
+  --tile-border: var(--field-lime);
+}
+
+.live-tile--amber {
+  --tile-bg: var(--field-amber);
+  --tile-ink: var(--on-amber);
+  --tile-border: var(--field-amber);
+}
+
+.live-tile--magenta {
+  --tile-bg: var(--field-magenta);
+  --tile-ink: var(--on-magenta);
+  --tile-border: var(--field-magenta);
+}
+
+.live-tile:hover {
+  border-color: var(--field-cyan);
+}
+
+.live-tile.is-flipped {
+  --flip: 180deg;
+}
+
+.live-tile__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(calc(var(--tilt-y) + var(--flip)));
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.live-tile__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.live-tile__back {
+  transform: rotateY(180deg);
+  background: color-mix(in srgb, var(--tile-bg) 88%, var(--tile-ink));
+}
+
+.live-tile__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.live-tile__label,
+.live-tile__caption,
+.live-tile__cue--back {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.live-tile__label {
+  text-transform: lowercase;
+  opacity: 0.85;
+}
+
+.live-tile__value {
+  display: block;
+  margin-top: auto;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3vw, 2.9rem);
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-tile__caption {
+  opacity: 0.82;
+}
+
+.live-tile__cue svg {
+  display: block;
+  transition: transform 160ms ease;
+}
+
+.live-tile:hover .live-tile__cue svg {
+  transform: translate(2px, -2px);
+}
+
+.live-tile__detail {
+  display: block;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.live-tile__cue--back {
+  opacity: 0.72;
+  text-transform: lowercase;
+}
+
+@keyframes tile-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Connected workflow line: a route from setup through release to review. */
+
+.workflow-line {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+
+.workflow-line__track {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workflow-line__station {
+  position: relative;
+  display: flex;
+  align-items: center;
+  scroll-snap-align: start;
+}
+
+.workflow-line__button,
+.workflow-line__static {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 18px 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  text-align: left;
+}
+
+.workflow-line__button {
+  cursor: pointer;
+}
+
+.workflow-line__button:hover .workflow-line__word {
+  color: var(--field-cyan);
+}
+
+.workflow-line__dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border: 2px solid var(--rule-strong);
+  background: var(--surface);
+}
+
+.workflow-line__word {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.workflow-line__state {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.workflow-line__connector {
+  width: 26px;
+  height: 2px;
+  flex: 0 0 auto;
+  background: var(--rule-strong);
+}
+
+.workflow-line__station--done .workflow-line__dot {
+  border-color: var(--field-lime);
+  background: var(--field-lime);
+}
+
+.workflow-line__station--done .workflow-line__word {
+  color: var(--ink);
+}
+
+.workflow-line__station--active .workflow-line__dot {
+  border-color: var(--field-cyan);
+  background: var(--field-cyan);
+}
+
+.workflow-line__station--active .workflow-line__word,
+.workflow-line__station--active .workflow-line__state {
+  color: var(--live);
+}
+
+.workflow-line__station--attention .workflow-line__dot {
+  border-color: var(--field-amber);
+  background: var(--field-amber);
+}
+
+.workflow-line__station--attention .workflow-line__word,
+.workflow-line__station--attention .workflow-line__state {
+  color: var(--attention);
+}
+
+.workflow-line__station--pending .workflow-line__word {
+  color: var(--ink-faint);
+}
+
+:root[data-theme="light"] .workflow-line__station--active .workflow-line__word,
+:root[data-theme="light"] .workflow-line__station--active .workflow-line__state {
+  color: var(--link);
+}
+
+@media (max-width: 1100px) {
+  .tile-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .tile-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .live-tile,
+  .live-tile__inner {
+    min-height: 132px;
+  }
+
+  .live-tile__face {
+    padding: 12px;
+  }
+
+  .live-tile__value {
+    font-size: 1.8rem;
+  }
+
+  .live-tile__caption {
+    display: none;
+  }
+
+  .workflow-line__button,
+  .workflow-line__static {
+    padding-right: 12px;
+    gap: 8px;
+  }
+
+  .workflow-line__state {
+    display: none;
+  }
+}
