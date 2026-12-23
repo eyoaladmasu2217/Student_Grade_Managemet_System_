@@ -1,130 +1,149 @@
-/* Sign-in: an institutional notice beside the form, on one sheet. */
+/* Sign-in: a flat color-field stage beside a quiet form sheet. */
 
 .login-layout {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
-  width: min(1080px, calc(100% - 48px));
-  min-height: calc(100vh - 48px);
-  align-items: stretch;
-  margin: 24px auto;
-  border: 1px solid var(--rule-strong);
-  background: var(--sheet);
-}
-
-.login-toolbar {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 20;
+  grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
+  min-height: 100vh;
+  background: var(--ground);
 }
 
 .login-aside {
   display: flex;
   align-items: center;
-  padding: 56px 48px;
-  border-right: 1px solid var(--rule-strong);
-  background: var(--paper-warm);
+  padding: 56px clamp(32px, 6vw, 88px);
+  background: var(--ground-alt);
+  border-right: 1px solid var(--rule);
+  overflow: hidden;
 }
 
 .login-aside-inner {
   width: 100%;
-  max-width: 460px;
+  max-width: 560px;
 }
 
-.login-institution {
-  margin: 0 0 20px;
-  color: var(--green);
-  font-size: 12px;
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+
+.login-brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  background: var(--field-cyan);
+  color: var(--on-cyan);
+  font-size: 25px;
+  font-weight: 800;
 }
 
 .login-aside-title {
-  max-width: 12ch;
-  margin-bottom: var(--space-4);
-  font-size: clamp(2.2rem, 3.6vw, 3.2rem);
-  line-height: 1.06;
+  margin-bottom: 20px;
+  font-size: clamp(3.2rem, 6.4vw, 6rem);
+  font-weight: 200;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+  text-transform: lowercase;
+  white-space: nowrap;
 }
 
 .login-aside-lead {
-  max-width: 42ch;
-  margin-bottom: 0;
+  max-width: 44ch;
+  margin-bottom: 36px;
   color: var(--ink-soft);
   font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
 .login-facts {
   display: grid;
-  gap: 0;
-  margin: 36px 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
   padding: 0;
 }
 
 .login-fact {
-  padding: 14px 0;
-  border-top: 1px solid var(--rule-strong);
+  min-height: 148px;
+  padding: 14px;
+  background: var(--field-cyan);
+  color: var(--on-cyan);
 }
 
-.login-fact:last-child {
-  border-bottom: 1px solid var(--rule-strong);
+.login-fact--cobalt {
+  background: var(--field-cobalt);
+  color: var(--on-cobalt);
+}
+
+.login-fact--lime {
+  background: var(--field-lime);
+  color: var(--on-lime);
 }
 
 .login-fact dt {
-  color: var(--ink);
-  font-size: 13px;
+  margin-bottom: 12px;
+  font-family: var(--display);
+  font-size: 17px;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
 }
 
 .login-fact dd {
-  margin: 4px 0 0;
-  color: var(--ink-muted);
-  font-size: 13px;
-  line-height: 1.6;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .login-aside-foot {
   margin: 32px 0 0;
-  color: var(--ink-muted);
+  color: var(--ink-faint);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .login-card {
   display: flex;
   align-items: center;
-  padding: 56px 48px;
-  border-top: 4px solid var(--green);
-  background: var(--sheet);
+  padding: 56px clamp(28px, 5vw, 72px);
+  background: var(--surface);
 }
 
 .login-card-inner {
+  position: relative;
   width: 100%;
   max-width: 380px;
   margin: 0 auto;
 }
 
-.login-product-name {
-  margin: 0 0 10px;
-  color: var(--ink-muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.login-toolbar {
+  position: absolute;
+  top: -12px;
+  right: 0;
 }
 
-.login-card h1,
 .login-card h2 {
-  margin-bottom: var(--space-2);
-  font-size: 2.2rem;
+  margin-bottom: 10px;
+  font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: lowercase;
 }
 
 .login-description {
-  max-width: 30ch;
+  max-width: 32ch;
   margin-bottom: 0;
   color: var(--ink-muted);
   font-size: 14px;
@@ -134,12 +153,14 @@
 .form-stack {
   display: grid;
   gap: 18px;
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
 .login-submit {
   width: 100%;
   margin-top: 6px;
+  min-height: 46px;
+  font-size: 14px;
 }
 
 .login-footnote {
@@ -151,51 +172,51 @@
   line-height: 1.6;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .login-layout {
     grid-template-columns: 1fr;
-    width: min(720px, calc(100% - 32px));
     min-height: auto;
-    margin: 16px auto;
-  }
-
-  .login-toolbar {
-    top: 12px;
-    right: 12px;
   }
 
   .login-aside {
-    padding: 36px 28px;
+    padding: 36px 28px 40px;
     border-right: 0;
-    border-bottom: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
   }
 
   .login-aside-title {
-    max-width: none;
+    font-size: clamp(2.8rem, 8vw, 4.4rem);
+    white-space: normal;
+  }
+
+  .login-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .login-fact {
+    min-height: auto;
+    padding: 12px 14px;
+  }
+
+  .login-fact dt {
+    margin-bottom: 4px;
+  }
+
+  .login-aside-foot {
+    margin-top: 20px;
   }
 
   .login-card {
-    padding: 36px 28px;
-  }
-
-  .login-card-inner {
-    max-width: none;
+    padding: 40px 28px;
   }
 }
 
 @media (max-width: 540px) {
-  .login-layout {
-    width: calc(100% - 24px);
-    margin: 12px auto;
+  .login-toolbar {
+    top: -4px;
   }
 
-  .login-aside,
-  .login-card {
-    padding: 28px 20px;
-  }
-
-  .login-card h1,
   .login-card h2 {
-    font-size: 1.9rem;
+    padding-right: 48px;
   }
 }
