@@ -53,3 +53,18 @@ export function activeStationId(stations: WorkflowStation[]): string | null {
   if (pending) return pending.id;
   return stations.at(-1)?.id ?? null;
 }
+
+/** Moves focus to a workspace panel without fighting reduced-motion preferences. */
+export function jumpToSection(id: string): void {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const reduced =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  if (!target.hasAttribute("tabindex")) {
+    target.setAttribute("tabindex", "-1");
+  }
+  target.focus({ preventScroll: true });
+}
