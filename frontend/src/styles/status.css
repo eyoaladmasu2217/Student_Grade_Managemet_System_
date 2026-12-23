@@ -1,4 +1,4 @@
-/* Status tabs and grade marks: flat ink on paper, no glossy pills. */
+/* Status vocabulary: role fields, review tabs, and big grade stamps. */
 
 .term-pill,
 .role-badge,
@@ -10,14 +10,15 @@
 .change-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 8px;
-  border: 1px solid var(--rule);
+  min-height: 24px;
+  padding: 3px 9px;
+  border: 0;
   border-radius: 0;
-  background: var(--sheet-muted);
-  color: var(--ink-soft);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  background: var(--surface-deep);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   line-height: 1.3;
   text-transform: uppercase;
   white-space: nowrap;
@@ -26,24 +27,22 @@
 .term-pill {
   font-variant-numeric: tabular-nums;
   text-transform: none;
+  letter-spacing: 0;
 }
 
 .role-badge--admin {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--sheet);
+  background: var(--field-cobalt);
+  color: var(--on-cobalt);
 }
 
 .role-badge--instructor {
-  border-color: #d8bda9;
-  background: var(--clay-pale);
-  color: var(--clay);
+  background: var(--field-lime);
+  color: var(--on-lime);
 }
 
 .role-badge--student {
-  border-color: var(--green-line);
-  background: var(--green-pale);
-  color: var(--green);
+  background: var(--field-cyan);
+  color: var(--on-cyan);
 }
 
 .review-badge--pending,
@@ -51,125 +50,120 @@
 .feedback-status--pending,
 .effort-badge--low,
 .change-badge--up {
-  border-color: #d9c493;
-  background: var(--ochre-pale);
-  color: var(--ochre);
+  background: var(--field-amber);
+  color: var(--on-amber);
 }
 
 .review-badge--approved,
-.feedback-status--done {
-  border-color: var(--green-line);
-  background: var(--green-pale);
-  color: var(--green);
+.feedback-status--done,
+.effort-badge--high {
+  background: var(--field-lime);
+  color: var(--on-lime);
 }
 
 .review-badge--rejected,
 .effort-badge--missing,
 .change-badge--down {
-  border-color: #dfb6ae;
-  background: var(--red-pale);
-  color: var(--red);
+  background: var(--field-magenta);
+  color: var(--on-magenta);
 }
 
 .release-badge {
-  border-color: #d9c493;
-  background: var(--ochre-pale);
-  color: var(--ochre);
+  background: var(--field-amber);
+  color: var(--on-amber);
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 11px;
 }
 
 .release-badge--released {
-  border-color: var(--green-line);
-  background: var(--green-pale);
-  color: var(--green);
+  background: var(--field-lime);
+  color: var(--on-lime);
 }
 
 .grade-badge--excellent,
-.grade-badge--good,
-.grade-result--excellent,
-.grade-result--good {
-  border-color: var(--green-line);
-  background: var(--green-pale);
-  color: var(--green);
+.grade-badge--good {
+  background: var(--field-lime);
+  color: var(--on-lime);
 }
 
 .grade-badge--fair,
 .grade-result--fair {
-  border-color: #d9c493;
-  background: var(--ochre-pale);
-  color: var(--ochre);
+  background: var(--field-amber);
+  color: var(--on-amber);
 }
 
-.grade-badge--pass,
-.grade-result--pass {
-  border-color: #d8bda9;
-  background: var(--clay-pale);
-  color: var(--clay);
+.grade-badge--pass {
+  background: var(--field-cobalt);
+  color: var(--on-cobalt);
 }
 
 .grade-badge--risk,
 .grade-result--risk {
-  border-color: #dfb6ae;
-  background: var(--red-pale);
-  color: var(--red);
+  background: var(--field-magenta);
+  color: var(--on-magenta);
 }
 
 .grade-badge--neutral,
 .grade-result--neutral {
-  background: var(--sheet-muted);
+  background: var(--surface-deep);
   color: var(--ink-muted);
 }
 
-/* The grade figure is a stamp in the ledger's margin. */
+/* The grade figure is a flat color field with a measured bar. */
 
 .grade-result {
   position: relative;
   display: grid;
-  min-width: 82px;
+  min-width: 84px;
   justify-items: center;
   gap: 2px;
-  padding: 12px;
-  border: 1px solid var(--rule);
-  border-top: 3px solid var(--rule-strong);
-  background: var(--sheet);
+  padding: 12px 14px;
+  border: 0;
+  background: var(--field-lime);
+  color: var(--on-lime);
   text-align: center;
 }
 
 .grade-result strong {
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
 
 .grade-result span {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .grade-result--excellent,
 .grade-result--good {
-  border-top-color: var(--green);
+  background: var(--field-lime);
+  color: var(--on-lime);
 }
 
 .grade-result--fair {
-  border-top-color: var(--ochre);
+  background: var(--field-amber);
+  color: var(--on-amber);
 }
 
 .grade-result--pass {
-  border-top-color: var(--clay);
+  background: var(--field-cobalt);
+  color: var(--on-cobalt);
 }
 
 .grade-result--risk {
-  border-top-color: var(--red);
+  background: var(--field-magenta);
+  color: var(--on-magenta);
 }
 
 .grade-result--locked {
-  border-style: dashed;
-  background: var(--sheet-muted);
+  background: var(--surface-deep);
   color: var(--ink-muted);
 }
 
@@ -177,26 +171,27 @@
   grid-column: 1 / -1;
   height: 4px;
   overflow: hidden;
-  background: var(--sheet-deep);
+  margin-top: 4px;
+  background: var(--surface-deep);
 }
 
 .grade-meter span {
   display: block;
   height: 100%;
-  background: var(--green);
+  background: var(--field-cyan);
   transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .grade-meter--fair span {
-  background: var(--ochre);
+  background: var(--field-amber);
 }
 
 .grade-meter--pass span {
-  background: var(--clay);
+  background: var(--field-cobalt);
 }
 
 .grade-meter--risk span {
-  background: var(--red);
+  background: var(--field-magenta);
 }
 
 .grade-meter--neutral span {
@@ -207,22 +202,21 @@
 
 .feedback-block {
   grid-column: 1 / -1;
-  padding-top: 10px;
-  border-top: 1px dashed var(--rule-strong);
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
   font-size: 13px;
 }
 
 .feedback-block summary {
-  color: var(--green);
+  color: var(--live);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .feedback-block blockquote {
   margin: 10px 0;
-  padding: 2px 0 2px 12px;
-  border-left: 2px solid var(--green-line);
-  background: transparent;
+  padding: 10px 14px;
+  background: var(--surface-muted);
   color: var(--ink-soft);
 }
 
@@ -232,23 +226,18 @@
   margin-top: var(--space-2);
 }
 
-.feedback-ack label {
-  color: var(--ink-soft);
-  font-size: 12px;
-  font-weight: 600;
-}
-
 .acknowledged-note {
   display: grid;
   gap: 2px;
   margin: var(--space-2) 0 0;
-  color: var(--green);
+  color: var(--positive);
   font-size: 12px;
+  font-weight: 700;
 }
 
 .acknowledged-note small {
   color: var(--ink-muted);
-  font-style: italic;
+  font-style: normal;
 }
 
 .feedback-list {
@@ -277,6 +266,7 @@
   justify-content: space-between;
   gap: 10px;
   font-size: 13px;
+  font-weight: 700;
 }
 
 .feedback-student span,
@@ -341,9 +331,8 @@
 .review-details {
   display: grid;
   gap: 4px;
-  padding: 8px 12px;
-  border-left: 2px solid var(--green);
-  background: var(--sheet-muted);
+  padding: 10px 14px;
+  background: var(--surface-muted);
   font-size: 12px;
 }
 

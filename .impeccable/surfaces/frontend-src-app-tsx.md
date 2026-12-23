@@ -16,20 +16,20 @@ related_targets: []
 
 ## Direction contract
 
-**THESIS:** An archival paper-and-ink record, not a consumer dashboard. Official sheets, ruled totals, and stamped states replace glass cards, gradients, and decorative blur. The category default this refuses is the friendlySaaS workspace with a violet hero and floating rounded cards.
+**THESIS:** A flat color-field grade console built from oversized lowercase type and live tiles, not a paper registrar's docket and not a rounded glass SaaS dashboard. The category default it refuses is the warm-cream serif "official record" with a stack of soft cards and decorative chrome.
 
-**OWN-WORLD:** Warm paper ground, deep green administrative ink, hairline borders, terracotta danger marks, and ochre attention marks. Self-hosted Source Serif 4 carries document titles; Source Sans 3 carries work; tabular figures carry measurements. Square-ish corners, flat fills, real rules, and dense but readable structure.
+**OWN-WORLD:** Carbon ground with porcelain ink under low light; daylight is the same geometry re-lit on porcelain. Flat cyan owns live state, with cobalt, lime, magenta, and amber used as full tile fields for roles and status. Manrope variable (self-hosted) sets giant light lowercase headings and tabular numerals. Square corners, zero gradients, zero blur, hairline gutters, and dense measured columns.
 
-**STORY:** The visitor understands where they are in the grade workflow, what still needs attention, what has been officially released, and what action they are allowed to take. Administrators scan setup completeness and the approval queue; instructors work a section ledger; students read released slips and private planning data.
+**STORY:** The visitor sees where they are in the grade workflow, what needs action now, what has been officially released, and which control is theirs to use. Administrators scan setup completeness and the approval queue; instructors work a section ledger and release gate; students read released slips and run private planning simulations.
 
-**FIRST VIEWPORT:** A paper masthead with a green top rule holds the BITS College mark, account identity, and session actions. Directly below sits a compact document title in serif with a ruled separator, totals in one measured band, and the first work panel beginning above the fold. Primary actions are inline with the work they change.
+**FIRST VIEWPORT:** A compact carbon masthead with a cyan BITS tile, account identity, and theme/account actions above a giant lowercase page word cropped at the right edge. Directly below sits a connected workflow line and a band of flat live tiles showing real counts, each tilting on press and flipping to reveal detail. The first work panel starts above the fold with filters and inline actions.
 
-**FORM:** Registrar's docket, position 3 of the grounded list. seed:9598952a4630e09a.
+**FORM:** Flat typographic live-tile console, position 4 of the grounded list. seed:c60f2161d5aae1f1.
 
 **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
 ## Open decisions
 
 - No official BITS College grade thresholds, logo, or hosted deployment were supplied; keep the product's starter copy and avoid adding claims.
-- Dark mode is a second lighting condition for the same paper system, not a separate neon identity.
-- Responsive behavior is structural: tables scroll, columns collapse, and the masthead compacts without changing the world.
+- Daylight and low light are two lighting conditions of the same tile system, not separate identities.
+- Responsive behavior is structural: tiles reflow, tables scroll, and the rail compacts without changing the world.

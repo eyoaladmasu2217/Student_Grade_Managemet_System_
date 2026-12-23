@@ -1,21 +1,21 @@
-﻿/* Administration workspace: stats, setup, review queue, and audit. */
+﻿/* Administration workspace: filter bands, grade-scale ribbon, and review panels. */
 
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 10px;
 }
 
 .stat-card {
-  padding: 18px 18px 16px;
+  min-height: 152px;
+  padding: 16px 18px;
   border: 1px solid var(--rule);
-  border-top: 3px solid var(--rule-strong);
-  background: var(--sheet);
+  border-top: 3px solid var(--field-cyan);
+  background: var(--surface);
 }
 
 .stat-card--accent {
-  border-top-color: var(--green);
-  background: color-mix(in srgb, var(--green-pale) 45%, var(--sheet));
+  border-top-color: var(--field-cyan);
 }
 
 .stat-label {
@@ -30,9 +30,9 @@
 
 .stat-value {
   display: block;
-  color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 2rem;
+  font-weight: 200;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
@@ -46,7 +46,7 @@
 }
 
 .setup-panel .panel-title-row {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .approval-filters,
@@ -70,92 +70,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-.review-list,
-.audit-list,
-.feedback-list,
-.effort-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.review-list {
-  display: grid;
-  gap: 0;
-  border-top: 1px solid var(--rule);
-}
-
-.review-list li {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.review-request-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 12px;
-  margin-bottom: 8px;
-}
-
-.review-request-heading strong {
-  font-size: 14px;
-}
-
-.review-request-heading span {
-  color: var(--ink-muted);
-  font-size: 12px;
-}
-
-.review-details {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.review-reason {
-  margin: 8px 0 0;
-  color: var(--ink-muted);
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-.review-reason strong {
-  color: var(--ink-soft);
-}
-
-.audit-list {
-  border-top: 1px solid var(--rule);
-}
-
-.audit-list li {
-  display: grid;
-  gap: 4px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.audit-list strong {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.audit-list span {
-  color: var(--ink-muted);
-  font-size: 12px;
-  line-height: 1.55;
-}
-
 .scale-issues {
   margin: 0 0 16px;
   padding: 12px 14px;
-  border: 1px solid #e2c98b;
-  border-left: 3px solid var(--ochre);
+  border: 0;
+  border-left: 4px solid var(--field-amber);
   background: var(--ochre-pale);
-  color: #6a4a12;
+  color: var(--ochre);
   font-size: 13px;
+  line-height: 1.6;
 }
 
 .scale-issues strong {
@@ -170,13 +93,13 @@
 
 .scale-ok {
   margin: 0 0 16px;
-  padding: 10px 12px;
-  border: 1px solid #b9d3c5;
-  border-left: 3px solid var(--green);
+  padding: 10px 14px;
+  border: 0;
+  border-left: 4px solid var(--field-lime);
   background: var(--green-pale);
-  color: var(--green);
+  color: var(--positive);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .grade-band-editor {
@@ -187,20 +110,20 @@
 .grade-band-row {
   display: grid;
   grid-template-columns: minmax(120px, 1.2fr) minmax(100px, 0.7fr) minmax(100px, 0.7fr) auto;
-  gap: 10px;
   align-items: end;
+  gap: 10px;
   padding: 12px;
   border: 1px solid var(--rule);
-  background: var(--sheet-muted);
+  background: var(--surface-muted);
 }
 
 .grade-scale-preview {
   display: flex;
   overflow: hidden;
-  min-height: 38px;
+  min-height: 42px;
   margin: 16px 0;
   border: 1px solid var(--rule-strong);
-  background: var(--sheet-muted);
+  background: var(--surface-muted);
 }
 
 .grade-scale-segment {
@@ -209,16 +132,24 @@
   justify-content: center;
   min-width: 0;
   padding: 4px 6px;
-  border-right: 1px solid rgba(255, 255, 255, 0.45);
-  color: #18352d;
+  border-right: 1px solid var(--field-cyan);
+  background: var(--field-cyan);
+  color: var(--on-cyan);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   text-align: center;
 }
 
-:root[data-theme="dark"] .grade-scale-segment {
-  color: #10211b;
-  border-right-color: rgba(0, 0, 0, 0.2);
+.grade-scale-segment:nth-child(3n + 2) {
+  background: var(--field-cobalt);
+  color: var(--on-cobalt);
+  border-right-color: var(--field-cobalt);
+}
+
+.grade-scale-segment:nth-child(3n + 3) {
+  background: var(--field-lime);
+  color: var(--on-lime);
+  border-right-color: var(--field-lime);
 }
 
 .grade-scale-segment:last-child {
@@ -226,7 +157,7 @@
 }
 
 .panel-note.warning {
-  color: var(--ochre);
+  color: var(--attention);
 }
 
 @media (max-width: 1100px) {
