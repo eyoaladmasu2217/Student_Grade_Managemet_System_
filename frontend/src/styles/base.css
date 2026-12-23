@@ -1,20 +1,20 @@
-/* Paper, ink, and the shared marks every sheet inherits. */
+/* Foundation: porcelain ink on carbon, giant lowercase display, sharp focus. */
 
 * {
   box-sizing: border-box;
 }
 
 html {
-  background: var(--paper);
+  background: var(--ground);
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 88px;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 15px;
@@ -36,34 +36,43 @@ h2,
 h3,
 h4 {
   color: var(--ink);
-  font-family: var(--serif);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-weight: 300;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 h1 {
   margin-bottom: var(--space-2);
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
-  line-height: 1.1;
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  line-height: 1.08;
 }
 
 h2 {
   margin-bottom: var(--space-3);
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   line-height: 1.2;
 }
 
 h3 {
   margin-bottom: var(--space-2);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   line-height: 1.3;
 }
 
+h4 {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
 a {
-  color: var(--green);
+  color: var(--link);
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--ink);
 }
 
 button,
@@ -82,13 +91,13 @@ button:disabled {
 }
 
 ::selection {
-  background: var(--green-line);
-  color: var(--ink);
+  background: var(--field-cyan);
+  color: var(--on-cyan);
 }
 
 :focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
+  outline: 2px solid var(--field-cyan);
+  outline-offset: 3px;
 }
 
 input:focus-visible,
@@ -117,13 +126,12 @@ textarea:focus-visible {
   top: -60px;
   left: var(--space-3);
   z-index: 100;
-  padding: 10px 14px;
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  background: var(--ink);
-  color: var(--sheet);
+  padding: 10px 16px;
+  border: 0;
+  background: var(--field-cyan);
+  color: var(--on-cyan);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -135,17 +143,8 @@ textarea:focus-visible {
   display: none !important;
 }
 
-@keyframes rule-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .text-button:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
   text-decoration: none;
 }
@@ -168,9 +167,11 @@ textarea:focus-visible {
 @media print {
   body {
     background: #fff;
+    color: #000;
   }
 
   .topbar,
+  .app-rail,
   .admin-quick-nav,
   .account-actions,
   .theme-toggle,
@@ -192,7 +193,8 @@ textarea:focus-visible {
   .panel,
   .student-grade-card,
   .stat-card,
-  .notice-card {
+  .notice-card,
+  .live-tile {
     break-inside: avoid;
     box-shadow: none;
   }
