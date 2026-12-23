@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ApiError, apiRequest, User } from "./api";
 import ConnectionBanner from "./ConnectionBanner";
 import { titleForRole } from "./documentTitle";
@@ -14,9 +14,33 @@ const StudentDashboard = lazy(() => import("./StudentDashboard"));
 type SessionState = "loading" | "signed-out" | "signed-in" | "unavailable";
 
 const roleLabels: Record<User["role"], string> = {
-  admin: "Academic administrator",
-  instructor: "Instructor",
-  student: "Student",
+  admin: "academic administrator",
+  instructor: "instructor",
+  student: "student",
+};
+
+const railLinks: Record<User["role"], { href: string; label: string }[]> = {
+  admin: [
+    { href: "#admin-years", label: "years" },
+    { href: "#admin-terms", label: "terms" },
+    { href: "#admin-accounts", label: "accounts" },
+    { href: "#admin-courses", label: "courses" },
+    { href: "#admin-enrollment", label: "enrollment" },
+    { href: "#admin-scale", label: "grade scale" },
+    { href: "#admin-approvals", label: "approvals" },
+    { href: "#admin-audit", label: "audit trail" },
+  ],
+  instructor: [
+    { href: "#instructor-categories", label: "categories" },
+    { href: "#instructor-scores", label: "scores" },
+    { href: "#instructor-feedback", label: "feedback" },
+    { href: "#instructor-changes", label: "changes" },
+  ],
+  student: [
+    { href: "#student-grades", label: "my grades" },
+    { href: "#what-if-title", label: "what-if" },
+    { href: "#effort-title", label: "effort plan" },
+  ],
 };
 
 function initialsOf(fullName: string): string {
@@ -34,6 +58,16 @@ export default function App() {
   const [error, setError] = useState("");
   const [changingPassword, setChangingPassword] = useState(false);
   const [accountMessage, setAccountMessage] = useState("");
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("");
+  const accountRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onHashChange = () => setActiveHash(window.location.hash);
+    onHashChange();
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   useEffect(() => {
     document.title = titleForRole(user?.role);
@@ -69,12 +103,31 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!accountOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setAccountOpen(false);
+    }
+    function onPointerDown(event: MouseEvent) {
+      if (!accountRef.current?.contains(event.target as Node)) {
+        setAccountOpen(false);
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [accountOpen]);
+
   async function signOut() {
     try {
       await apiRequest<void>("/api/auth/logout", { method: "POST" });
       setUser(null);
       setSessionState("signed-out");
       setError("");
+      setAccountOpen(false);
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -90,6 +143,7 @@ export default function App() {
       setUser(null);
       setSessionState("signed-out");
       setError("");
+      setAccountOpen(false);
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -109,15 +163,11 @@ export default function App() {
       >
         <div className="loading-shell">
           <span className="loading-indicator" aria-hidden="true" />
-          <p className="loading-copy">Loading your workspace...</p>
-          <div className="skeleton-grid" aria-hidden="true">
-            <span className="skeleton skeleton-stat" />
-            <span className="skeleton skeleton-stat" />
-            <span className="skeleton skeleton-stat" />
-          </div>
-          <div className="skeleton-grid skeleton-grid--panels" aria-hidden="true">
-            <span className="skeleton skeleton-panel" />
-            <span className="skeleton skeleton-panel" />
+          <p className="loading-copy">Opening your workspace...</p>
+          <div className="tile-band" aria-hidden="true">
+            {[0, 1, 2, 3].map((index) => (
+              <span className="skeleton skeleton-stat" key={index} />
+            ))}
           </div>
         </div>
       </main>
@@ -130,7 +180,7 @@ export default function App() {
         <section className="notice-card">
           <h1>We could not load your workspace.</h1>
           <p>{error}</p>
-          <button className="secondary-button" onClick={() => window.location.reload()}>
+          <button className="primary-button" onClick={() => window.location.reload()}>
             Try again
           </button>
         </section>
@@ -154,83 +204,136 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <main id="main-content" className="app-shell">
-        <header className="topbar">
+      <div className="app-frame">
+        <aside className="app-rail" aria-label="Workspace navigation">
           <a className="brand" href="/" aria-label="BITS College gradebook home">
             <span className="brand-mark" aria-hidden="true">B</span>
             <span className="brand-copy">
-              <strong>BITS College</strong>
-              <small>Academic services</small>
+              <strong>bits college</strong>
+              <small>grade console</small>
             </span>
           </a>
-          <div className="account-menu">
-            <span className="account-chip">
-              <span className="avatar" aria-hidden="true">{initialsOf(user.full_name)}</span>
-              <span className="account-details">
-                <strong>{user.full_name}</strong>
-                <small>{roleLabels[user.role]}</small>
+          <nav className="rail-nav" aria-label={`${roleLabels[user.role]} sections`}>
+            <span className="rail-nav__label">{roleLabels[user.role]}</span>
+            {railLinks[user.role].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="rail-nav__link"
+                aria-current={activeHash === link.href ? "location" : undefined}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <p className="rail-foot">academic services</p>
+        </aside>
+
+        <main id="main-content" className="app-shell">
+          <header className="topbar">
+            <div className="topbar-context">
+              <span className="topbar-word">
+                {user.role === "admin"
+                  ? "academic setup"
+                  : user.role === "instructor"
+                    ? "gradebooks"
+                    : "my results"}
               </span>
-            </span>
-            <div className="account-actions">
-              <ThemeToggle />
+              <span className="topbar-role">{roleLabels[user.role]}</span>
+            </div>
+            <div className="account-menu" ref={accountRef}>
               <button
-                className="secondary-button secondary-button--compact"
+                type="button"
+                className="account-chip"
+                aria-expanded={accountOpen}
+                aria-haspopup="menu"
                 onClick={() => {
                   setAccountMessage("");
-                  setChangingPassword((isOpen) => !isOpen);
+                  setAccountOpen((open) => !open);
                 }}
               >
-                Change password
+                <span className="avatar" aria-hidden="true">{initialsOf(user.full_name)}</span>
+                <span className="account-details">
+                  <strong>{user.full_name}</strong>
+                  <small>{roleLabels[user.role]}</small>
+                </span>
+                <svg className="account-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                  <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
               </button>
-              <button
-                className="secondary-button secondary-button--compact"
-                onClick={signOut}
-              >
-                Sign out
-              </button>
-              <button
-                className="text-button account-danger-action"
-                onClick={() => {
-                  if (window.confirm("Sign out of all devices?")) {
-                    void signOutEverywhere();
-                  }
-                }}
-              >
-                Sign out everywhere
-              </button>
+              {accountOpen && (
+                <div className="account-popover" role="menu" aria-label="Account actions">
+                  <div className="account-popover__theme">
+                    <span>Appearance</span>
+                    <ThemeToggle />
+                  </div>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="account-popover__item"
+                    onClick={() => {
+                      setAccountOpen(false);
+                      setAccountMessage("");
+                      setChangingPassword((isOpen) => !isOpen);
+                    }}
+                  >
+                    Change password
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="account-popover__item"
+                    onClick={() => void signOut()}
+                  >
+                    Sign out
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="account-popover__item account-popover__item--danger"
+                    onClick={() => {
+                      if (window.confirm("Sign out of all devices?")) {
+                        void signOutEverywhere();
+                      }
+                    }}
+                  >
+                    Sign out everywhere
+                  </button>
+                </div>
+              )}
             </div>
-          </div>
-        </header>
+          </header>
 
-        <ConnectionBanner />
-        {error && <p className="form-error global-error" role="alert">{error}</p>}
-        {accountMessage && <p className="success-message global-error" role="status">{accountMessage}</p>}
-        {changingPassword && (
-          <PasswordChangeForm
-            onCancel={() => setChangingPassword(false)}
-            onComplete={() => {
-              setChangingPassword(false);
-              setAccountMessage("Password updated. Other active sessions have been signed out.");
-            }}
-          />
-        )}
-        <Suspense
-          fallback={
-            <div className="dashboard-layout" aria-busy="true" aria-live="polite">
-              <p className="visually-hidden" role="status">Loading your workspace...</p>
-            </div>
-          }
-        >
-          {user.role === "admin" && <AdminDashboard />}
-          {user.role === "instructor" && <InstructorDashboard />}
-          {user.role === "student" && <StudentDashboard />}
-        </Suspense>
-        <ScrollToTop />
-        <footer className="app-footer">
-          <span>BITS College · Student Grade Management System</span>
-          <span>For account help, contact your academic administrator.</span>
-        </footer>
-      </main>
+          <ConnectionBanner />
+          {error && <p className="form-error global-error" role="alert">{error}</p>}
+          {accountMessage && <p className="success-message global-error" role="status">{accountMessage}</p>}
+          {changingPassword && (
+            <PasswordChangeForm
+              onCancel={() => setChangingPassword(false)}
+              onComplete={() => {
+                setChangingPassword(false);
+                setAccountMessage("Password updated. Other active sessions have been signed out.");
+              }}
+            />
+          )}
+          <Suspense
+            fallback={
+              <div className="dashboard-layout" aria-busy="true" aria-live="polite">
+                <p className="visually-hidden" role="status">Loading your workspace...</p>
+              </div>
+            }
+          >
+            {user.role === "admin" && <AdminDashboard />}
+            {user.role === "instructor" && <InstructorDashboard />}
+            {user.role === "student" && <StudentDashboard />}
+          </Suspense>
+          <ScrollToTop />
+          <footer className="app-footer">
+            <span>BITS College · Student Grade Management System</span>
+            <span>For account help, contact your academic administrator.</span>
+          </footer>
+        </main>
+      </div>
     </>
   );
 }
