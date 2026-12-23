@@ -51,7 +51,7 @@ export function activeStationId(stations: WorkflowStation[]): string | null {
   if (active) return active.id;
   const pending = stations.find((station) => station.state === "pending");
   if (pending) return pending.id;
-  return stations.at(-1)?.id ?? null;
+  return stations.length > 0 ? stations[stations.length - 1].id : null;
 }
 
 /** Moves focus to a workspace panel without fighting reduced-motion preferences. */
