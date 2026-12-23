@@ -11,6 +11,9 @@ import {
   reasonCodeLabels,
   reviewGradeChange,
 } from "./approvalData";
+import LiveTile from "./LiveTile";
+import { jumpToSection, TileTone, WorkflowStation } from "./tileData";
+import WorkflowLine from "./WorkflowLine";
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : "The request could not be completed.";
@@ -376,17 +379,19 @@ export default function AdminDashboard() {
   );
   const stats = useMemo(
     () => [
-      { label: "Academic years", value: data.years.length, hint: "Calendar records" },
-      { label: "Terms", value: data.terms.length, hint: "Across all years" },
-      { label: "Courses", value: data.courses.length, hint: "Catalog entries" },
-      { label: "Sections", value: data.sections.length, hint: "Scheduled classes" },
-      { label: "Students", value: students.length, hint: "Active accounts" },
-      { label: "Instructors", value: instructors.length, hint: "Teaching staff" },
-      { label: "Administrators", value: admins.length, hint: "Setup access" },
+      { label: "academic years", value: data.years.length, hint: "Calendar records", target: "admin-years", tone: "cyan" as TileTone },
+      { label: "terms", value: data.terms.length, hint: "Across all years", target: "admin-terms", tone: "cobalt" as TileTone },
+      { label: "courses", value: data.courses.length, hint: "Catalog entries", target: "admin-courses", tone: "lime" as TileTone },
+      { label: "sections", value: data.sections.length, hint: "Scheduled classes", target: "admin-courses", tone: "amber" as TileTone },
+      { label: "students", value: students.length, hint: "Active accounts", target: "admin-accounts", tone: "magenta" as TileTone },
+      { label: "instructors", value: instructors.length, hint: "Teaching staff", target: "admin-accounts", tone: "cyan" as TileTone },
+      { label: "administrators", value: admins.length, hint: "Setup access", target: "admin-accounts", tone: "cobalt" as TileTone },
       {
-        label: "Pending reviews",
+        label: "pending reviews",
         value: approvalData.requests.length,
         hint: "Grade corrections",
+        target: "admin-approvals",
+        tone: approvalData.requests.length > 0 ? ("magenta" as TileTone) : ("lime" as TileTone),
       },
     ],
     [
@@ -411,6 +416,21 @@ export default function AdminDashboard() {
     ],
     [data.years.length, data.terms.length, data.courses.length, data.sections.length, instructors.length, students.length],
   );
+  const stations = useMemo<WorkflowStation[]>(() => {
+    const done = setupChecks.filter((check) => check.done).length;
+    const setupState = done === setupChecks.length ? "done" : done > 0 ? "active" : "pending";
+    return [
+      { id: "admin-years", label: "calendar", state: data.years.length > 0 && data.terms.length > 0 ? "done" : "attention" },
+      { id: "admin-accounts", label: "accounts", state: instructors.length > 0 && students.length > 0 ? "done" : setupState },
+      { id: "admin-courses", label: "catalog", state: data.courses.length > 0 && data.sections.length > 0 ? "done" : "active" },
+      { id: "admin-scale", label: "grade scale", state: data.gradeBands.length > 0 ? "done" : "attention" },
+      {
+        id: "admin-approvals",
+        label: "approvals",
+        state: approvalData.requests.length > 0 ? "attention" : "done",
+      },
+    ];
+  }, [setupChecks, data.years.length, data.terms.length, data.courses.length, data.sections.length, data.gradeBands.length, instructors.length, students.length, approvalData.requests.length]);
 
   return (
     <section
@@ -444,6 +464,8 @@ export default function AdminDashboard() {
           </span>
         </div>
       </div>
+
+      <WorkflowLine stations={stations} onSelect={jumpToSection} />
 
       <nav className="admin-quick-nav" aria-label="Admin setup sections">
         <a href="#admin-years">Years</a>
@@ -494,16 +516,18 @@ export default function AdminDashboard() {
             </ul>
           </section>
 
-          <div className="stat-grid">
+          <div className="tile-band" aria-label="Setup figures">
             {stats.map((stat, index) => (
-              <article
-                className={`stat-card ${index === 0 ? "stat-card--accent" : ""}`}
+              <LiveTile
                 key={stat.label}
-              >
-                <span className="stat-label">{stat.label}</span>
-                <strong className="stat-value">{stat.value}</strong>
-                <span className="stat-hint">{stat.hint}</span>
-              </article>
+                index={index}
+                tone={stat.tone}
+                label={stat.label}
+                value={stat.value}
+                caption={stat.hint}
+                detail={`${stat.hint}. Activate to open that section.`}
+                onActivate={() => jumpToSection(stat.target)}
+              />
             ))}
           </div>
         </>
@@ -511,7 +535,7 @@ export default function AdminDashboard() {
 
       {loading ? (
         <>
-          <div className="stat-grid" aria-hidden="true">
+          <div className="tile-band" aria-hidden="true">
             {[0, 1, 2, 3, 4, 5, 6, 7].map((index) => (
               <span className="skeleton skeleton-stat" key={index} />
             ))}

@@ -7,6 +7,9 @@ import {
 } from "./instructorGradebookWorkflow";
 import { getGradeReleaseReadiness } from "./gradebookReadiness";
 import { gradeTone } from "./gradeDisplay";
+import LiveTile from "./LiveTile";
+import { jumpToSection, TileTone, WorkflowStation } from "./tileData";
+import WorkflowLine from "./WorkflowLine";
 
 interface ScoreCellProps {
   assessment: Assessment;
@@ -323,25 +326,50 @@ export default function InstructorDashboard() {
   );
   const metrics = useMemo(
     () => [
-      { label: "Enrolled students", value: roster.length, hint: "Active roster" },
+      { label: "enrolled students", value: roster.length, hint: "Active roster", target: "instructor-feedback", tone: "cyan" as TileTone },
       {
-        label: "Categories",
+        label: "categories",
         value: categories.length,
         hint: `${totalWeight.toFixed(1)}% weighted`,
+        target: "instructor-categories",
+        tone: "cobalt" as TileTone,
       },
       {
-        label: "Assessments",
+        label: "assessments",
         value: gradebook?.assessments.length ?? 0,
         hint: "Graded items",
+        target: "instructor-scores",
+        tone: "lime" as TileTone,
       },
       {
-        label: "Release status",
-        value: releaseReadiness.canRelease ? "Ready" : "Draft",
+        label: "release status",
+        value: releaseReadiness.canRelease ? "ready" : "draft",
         hint: releaseReadiness.canRelease ? "All checks passed" : "Needs attention",
+        target: "instructor-scores",
+        tone: (releaseReadiness.canRelease ? "lime" : "amber") as TileTone,
       },
     ],
     [roster.length, categories.length, totalWeight, gradebook, releaseReadiness],
   );
+  const stationTargets: Record<string, string> = {
+    "scores-entry": "instructor-scores",
+    "release-gate": "instructor-scores",
+  };
+  const stations = useMemo<WorkflowStation[]>(() => {
+    const released = Boolean(gradebook?.grades_released);
+    const weightsReady = categories.length > 0 && Math.abs(totalWeight - 100) < 0.01;
+    return [
+      { id: "instructor-categories", label: "categories", state: weightsReady ? "done" : "attention" },
+      { id: "scores-entry", label: "scores", state: (gradebook?.assessments.length ?? 0) > 0 ? "done" : "active" },
+      { id: "release-gate", label: "release", state: released ? "done" : releaseReadiness.canRelease ? "attention" : "pending" },
+      {
+        id: "instructor-feedback",
+        label: "feedback",
+        state: released && feedback.some((entry) => entry.acknowledgement_required) ? "attention" : released ? "done" : "pending",
+      },
+      { id: "instructor-changes", label: "corrections", state: corrections.length > 0 ? "active" : "done" },
+    ];
+  }, [gradebook, categories.length, totalWeight, releaseReadiness, feedback, corrections.length]);
 
   return (
     <section
@@ -385,10 +413,17 @@ export default function InstructorDashboard() {
       )}
       {message && <p className="success-message dashboard-message" role="status">{message}</p>}
 
+      {!sectionsLoading && !sectionError && sectionId && (
+        <WorkflowLine
+          stations={stations}
+          onSelect={(stationId) => jumpToSection(stationTargets[stationId] ?? stationId)}
+        />
+      )}
+
       {sectionsLoading ? (
         <>
           <span className="skeleton skeleton-section" aria-hidden="true" />
-          <div className="stat-grid" aria-hidden="true">
+          <div className="tile-band" aria-hidden="true">
             {[0, 1, 2, 3].map((index) => (
               <span className="skeleton skeleton-stat" key={index} />
             ))}
@@ -422,16 +457,18 @@ export default function InstructorDashboard() {
           </section>
 
           {!loading && (
-            <div className="stat-grid">
+            <div className="tile-band" aria-label="Gradebook figures">
               {metrics.map((metric, index) => (
-                <article
-                  className={`stat-card ${index === 0 ? "stat-card--accent" : ""}`}
+                <LiveTile
                   key={metric.label}
-                >
-                  <span className="stat-label">{metric.label}</span>
-                  <strong className="stat-value">{metric.value}</strong>
-                  <span className="stat-hint">{metric.hint}</span>
-                </article>
+                  index={index}
+                  tone={metric.tone}
+                  label={metric.label}
+                  value={metric.value}
+                  caption={metric.hint}
+                  detail={`${metric.hint}. Activate to open that section.`}
+                  onActivate={() => jumpToSection(metric.target)}
+                />
               ))}
             </div>
           )}
@@ -450,7 +487,7 @@ export default function InstructorDashboard() {
           ) : (
           <>
           <div className="dashboard-grid">
-            <article className="panel">
+            <article className="panel" id="instructor-categories">
               <h2>Assessment categories</h2>
               {!gradebook?.grades_released && (
                 <form className="inline-form" onSubmit={createCategory}>
@@ -550,7 +587,7 @@ export default function InstructorDashboard() {
             </article>
           </div>
 
-          <section className="panel gradebook-panel">
+          <section className="panel gradebook-panel" id="instructor-scores">
             <div className="panel-title-row">
               <div>
                 <h2>Assessment scores</h2>
@@ -665,7 +702,7 @@ export default function InstructorDashboard() {
             </div>
           </section>
 
-          <section className="panel feedback-panel">
+          <section className="panel feedback-panel" id="instructor-feedback">
             <div className="panel-title-row">
               <div>
                 <h2>Feedback & read-receipts</h2>
@@ -750,7 +787,7 @@ export default function InstructorDashboard() {
             )}
           </section>
 
-          <section className="panel">
+          <section className="panel" id="instructor-changes">
             <div className="panel-title-row">
               <div>
                 <h2>Grade changes</h2>

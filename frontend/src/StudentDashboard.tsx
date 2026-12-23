@@ -17,6 +17,9 @@ import {
 } from "./gradeSimulator";
 import { loadSimulationSections, loadWhatIfSimulation } from "./whatIfData";
 import { filterReleasedGrades } from "./studentGradeFilters";
+import LiveTile from "./LiveTile";
+import { jumpToSection, TileTone, WorkflowStation } from "./tileData";
+import WorkflowLine from "./WorkflowLine";
 
 export default function StudentDashboard() {
   const [grades, setGrades] = useState<ReleasedGrade[]>([]);
@@ -166,17 +169,21 @@ export default function StudentDashboard() {
     const termCount = new Set(grades.map((grade) => grade.term_id)).size;
     const lockedCount = grades.filter((grade) => grade.acknowledgement_required).length;
     return [
-      { label: "Released grades", value: grades.length, hint: "Published results" },
-      { label: "Average", value: `${average.toFixed(1)}%`, hint: "Across unlocked courses" },
+      { label: "released grades", value: grades.length, hint: "Published results", target: "student-grades", tone: "cyan" as TileTone },
+      { label: "average", value: `${average.toFixed(1)}%`, hint: "Across unlocked courses", target: "student-grades", tone: "cobalt" as TileTone },
       {
-        label: "Strongest result",
+        label: "strongest result",
         value: best ? `${best.percentage}%` : "—",
         hint: best ? `${best.course_code} · ${best.letter_grade}` : "No results yet",
+        target: "student-grades",
+        tone: "lime" as TileTone,
       },
       {
-        label: lockedCount > 0 ? "Awaiting acknowledgement" : "Terms",
+        label: lockedCount > 0 ? "awaiting acknowledgement" : "terms",
         value: lockedCount > 0 ? lockedCount : termCount,
         hint: lockedCount > 0 ? "Feedback to read" : "With released grades",
+        target: lockedCount > 0 ? "student-grades" : "what-if-title",
+        tone: (lockedCount > 0 ? "magenta" : "amber") as TileTone,
       },
     ];
   }, [grades]);
@@ -237,6 +244,16 @@ export default function StudentDashboard() {
     [simulation, simulationScenario],
   );
 
+  const stations = useMemo<WorkflowStation[]>(() => {
+    const locked = grades.filter((grade) => grade.acknowledgement_required).length;
+    return [
+      { id: "student-grades", label: "released results", state: grades.length === 0 ? "pending" : locked > 0 ? "attention" : "done" },
+      { id: "student-feedback", label: "feedback", state: locked > 0 ? "attention" : grades.some((grade) => grade.feedback_text) ? "done" : "pending" },
+      { id: "what-if-title", label: "what-if", state: simulation ? "active" : "pending" },
+      { id: "effort-title", label: "effort plan", state: recommendations.length > 0 ? "active" : "pending" },
+    ];
+  }, [grades, simulation, recommendations.length]);
+
   return (
     <section
       className="dashboard-layout"
@@ -255,23 +272,34 @@ export default function StudentDashboard() {
         </span>
       </div>
 
+      {!loading && !error && (
+        <WorkflowLine
+          stations={stations}
+          onSelect={(stationId) =>
+            jumpToSection(stationId === "student-feedback" ? "student-grades" : stationId)
+          }
+        />
+      )}
+
       {!loading && !error && grades.length > 0 && (
-        <div className="stat-grid">
+        <div className="tile-band" aria-label="Grade figures">
           {stats.map((stat, index) => (
-            <article
-              className={`stat-card ${index === 0 ? "stat-card--accent" : ""}`}
+            <LiveTile
               key={stat.label}
-            >
-              <span className="stat-label">{stat.label}</span>
-              <strong className="stat-value">{stat.value}</strong>
-              <span className="stat-hint">{stat.hint}</span>
-            </article>
+              index={index}
+              tone={stat.tone}
+              label={stat.label}
+              value={stat.value}
+              caption={stat.hint}
+              detail={`${stat.hint}. Activate to open that section.`}
+              onActivate={() => jumpToSection(stat.target)}
+            />
           ))}
         </div>
       )}
 
       {!loading && !error && grades.length > 0 && (
-        <div className="student-grade-filters">
+        <div className="student-grade-filters" id="student-grades">
           <label>
             Search grades
             <input

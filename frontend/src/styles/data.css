@@ -1,10 +1,10 @@
-﻿/* Data display: tables, records, badges, and empty states. */
+﻿/* Data display: ruled tables, flat status tabs, and clear empty states. */
 
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--rule);
-  background: var(--sheet);
+  background: var(--surface);
 }
 
 .data-table {
@@ -13,6 +13,7 @@
   border-collapse: collapse;
   font-size: 13px;
   line-height: 1.45;
+  font-variant-numeric: tabular-nums;
 }
 
 .data-table th,
@@ -24,18 +25,18 @@
 }
 
 .data-table th {
-  color: var(--ink-soft);
-  font-size: 11px;
+  color: var(--ink-muted);
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: var(--sheet-muted);
-  border-bottom: 1px solid var(--rule-strong);
+  background: var(--surface-muted);
+  border-bottom: 2px solid var(--rule-strong);
   white-space: nowrap;
 }
 
 .data-table tbody tr:hover {
-  background: var(--sheet-muted);
+  background: var(--surface-muted);
 }
 
 .data-table tbody tr:last-child td {
@@ -48,11 +49,11 @@
 
 .data-table .row-muted td {
   color: var(--ink-muted);
-  background: var(--paper-warm);
+  background: var(--ground-alt);
 }
 
 .data-table .empty-cell {
-  padding: 20px 12px;
+  padding: 24px 12px;
   color: var(--ink-muted);
   text-align: center;
 }
@@ -89,7 +90,7 @@
 
 .record-list strong {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
 }
 
@@ -111,6 +112,8 @@
   line-height: 1.65;
 }
 
+/* Flat ink tabs: color plus a word, never color or shape alone. */
+
 .status-badge,
 .release-badge,
 .grade-badge,
@@ -118,46 +121,52 @@
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  padding: 2px 8px;
-  border: 1px solid var(--rule-strong);
-  background: var(--sheet-muted);
+  padding: 2px 9px;
+  border: 0;
+  background: var(--surface-deep);
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
+  letter-spacing: 0.04em;
   line-height: 1.2;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .status-badge.is-active,
 .release-badge--released,
 .feedback-status--done,
-.grade-badge--good {
-  border-color: #9dc0ad;
-  background: var(--green-pale);
-  color: var(--green);
+.grade-badge--good,
+.grade-badge--excellent {
+  background: var(--field-lime);
+  color: var(--on-lime);
 }
 
 .status-badge.is-inactive,
 .feedback-status--pending,
-.grade-badge--warn {
-  border-color: #e2c98b;
-  background: var(--ochre-pale);
-  color: var(--ochre);
+.grade-badge--warn,
+.grade-badge--fair,
+.release-badge {
+  background: var(--field-amber);
+  color: var(--on-amber);
 }
 
 .status-badge.is-locked,
-.grade-badge--neutral,
-.release-badge {
-  border-color: var(--rule-strong);
-  background: var(--sheet-muted);
-  color: var(--ink-soft);
+.grade-badge--neutral {
+  background: var(--surface-deep);
+  color: var(--ink-muted);
 }
 
 .grade-badge--danger,
-.status-badge.is-danger {
-  border-color: #e3b8af;
-  background: var(--red-pale);
-  color: var(--red);
+.status-badge.is-danger,
+.grade-badge--risk {
+  background: var(--field-magenta);
+  color: var(--on-magenta);
+}
+
+.grade-badge--pass {
+  background: var(--field-cobalt);
+  color: var(--on-cobalt);
 }
 
 .setup-checks {
@@ -165,56 +174,47 @@
   margin: 14px 0 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px 16px;
 }
 
 .setup-checks li {
-  position: relative;
-  padding-left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--ink-muted);
   font-size: 13px;
-  line-height: 1.55;
-}
-
-.setup-checks li::before {
-  content: "·";
-  position: absolute;
-  left: 2px;
-  top: 0;
-  color: var(--ink-muted);
-  font-size: 18px;
-  line-height: 1.2;
+  line-height: 1.45;
 }
 
 .setup-checks li.is-done {
-  color: var(--ink-soft);
-}
-
-.setup-checks li.is-done::before {
-  content: "✓";
-  font-size: 12px;
-  top: 2px;
-  color: var(--green);
+  color: var(--ink);
 }
 
 .setup-progress-track {
   width: 100%;
-  height: 8px;
+  height: 6px;
   margin-top: 8px;
-  border: 1px solid var(--rule-strong);
-  background: var(--sheet-muted);
+  border: 0;
+  background: var(--surface-deep);
   overflow: hidden;
   appearance: none;
 }
 
+.setup-progress-track > span {
+  display: block;
+  height: 100%;
+  background: var(--field-cyan);
+}
+
 .setup-progress-track::-webkit-progress-bar {
-  background: var(--sheet-muted);
+  background: var(--surface-deep);
 }
 
 .setup-progress-track::-webkit-progress-value {
-  background: var(--green);
+  background: var(--field-cyan);
 }
 
 .setup-progress-track::-moz-progress-bar {
-  background: var(--green);
+  background: var(--field-cyan);
 }

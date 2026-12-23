@@ -1,4 +1,4 @@
-﻿/* Role workspaces: gradebook, student grades, feedback, and simulator. */
+﻿/* Role workspaces: grade slips, filters, simulation readout, and effort plans. */
 
 .gradebook-panel,
 .feedback-panel,
@@ -11,19 +11,8 @@
 
 .panel--nested {
   padding: 18px;
-  background: var(--sheet-muted);
-}
-
-.weight-editor {
-  display: grid;
-  gap: 10px;
-}
-
-.weight-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px auto;
-  gap: 10px;
-  align-items: end;
+  border: 1px solid var(--rule);
+  background: var(--surface-muted);
 }
 
 .weight-total {
@@ -37,83 +26,41 @@
   color: var(--ink);
 }
 
-.readiness {
+.student-grade-filters {
   display: grid;
-  gap: 8px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-
-.readiness-label {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.readiness-track {
-  width: 100%;
-  height: 8px;
-  border: 1px solid var(--rule-strong);
-  background: var(--sheet-muted);
-  overflow: hidden;
-}
-
-.readiness-fill {
-  height: 100%;
-  background: var(--green);
-}
-
-.grade-result {
-  display: grid;
-  gap: 6px;
-  padding: 16px 18px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  align-items: end;
+  padding: 16px;
   border: 1px solid var(--rule);
-  border-left: 4px solid var(--green);
-  background: #f5f8f5;
+  border-top: 3px solid var(--field-cyan);
+  background: var(--surface);
 }
 
-.grade-result--locked {
-  border-left-color: var(--ink-muted);
-  background: var(--sheet-muted);
-}
-
-.grade-result__label {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.grade-result__value {
-  margin: 0;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.7rem;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-
-.grade-result__detail {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 13px;
+.student-grade-filters .full-width {
+  grid-column: span 1;
 }
 
 .student-grade-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
 }
 
 .student-grade-card {
+  display: grid;
+  gap: 14px;
   padding: 20px;
   border: 1px solid var(--rule);
-  border-top: 3px solid var(--green-line);
-  background: var(--sheet);
+  border-top: 4px solid var(--field-lime);
+  background: var(--surface);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease;
+}
+
+.student-grade-card:hover {
+  border-color: var(--field-cyan);
+  border-top-color: var(--field-cyan);
+  transform: translateY(-2px);
 }
 
 .student-grade-card__header {
@@ -121,14 +68,15 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--rule);
 }
 
 .student-course-title {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.3;
 }
 
@@ -148,7 +96,7 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 8px;
-  border-bottom: 1px dashed var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .student-grade-lines div:last-child {
@@ -165,110 +113,67 @@
   margin: 0;
   color: var(--ink);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .released-caption,
-.acknowledged-note,
 .empty-note {
   margin: 0;
   color: var(--ink-muted);
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-.acknowledged-note {
-  color: var(--green);
-  font-weight: 600;
-}
-
-.feedback-block {
-  padding-top: 14px;
-  border-top: 1px solid var(--rule);
-}
-
-.feedback-block h4 {
-  margin-bottom: 10px;
-  font-family: var(--sans);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.feedback-list {
-  display: grid;
-  gap: 10px;
-}
-
-.feedback-list li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.feedback-list li:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.feedback-student {
-  margin: 0 0 4px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.feedback-list p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-.feedback-row-actions {
-  margin-top: 10px;
+  line-height: 1.6;
 }
 
 .simulator-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  gap: 0;
+  margin: 16px 0;
+  border: 1px solid var(--rule);
+  background: var(--surface-muted);
 }
 
 .simulator-summary div {
   display: grid;
   gap: 4px;
+  padding: 14px 16px;
+  border-right: 1px solid var(--rule);
+}
+
+.simulator-summary div:last-child {
+  border-right: 0;
 }
 
 .simulator-summary dt {
   color: var(--ink-muted);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .simulator-summary dd {
   margin: 0;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
 .effort-list {
   display: grid;
-  gap: 10px;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .effort-item {
   display: grid;
   gap: 8px;
-  padding: 12px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -284,8 +189,8 @@
 }
 
 .effort-item__heading strong {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .effort-item__heading span {
@@ -296,15 +201,16 @@
 
 .effort-bar {
   height: 6px;
-  border: 1px solid var(--rule);
-  background: var(--sheet-muted);
+  border: 0;
+  background: var(--surface-deep);
   overflow: hidden;
 }
 
 .effort-bar > span {
   display: block;
   height: 100%;
-  background: var(--green);
+  background: var(--field-cyan);
+  transition: width 260ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .effort-item__metrics {
@@ -312,21 +218,6 @@
   color: var(--ink-muted);
   font-size: 12px;
   line-height: 1.6;
-}
-
-.student-grade-filters {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
-  gap: 12px 16px;
-  align-items: end;
-}
-
-.student-grade-filters .full-width {
-  grid-column: span 1;
-}
-
-.filter-status {
-  margin-top: 12px;
 }
 
 @media (max-width: 980px) {
@@ -337,14 +228,20 @@
   .simulator-summary {
     grid-template-columns: 1fr;
   }
+
+  .simulator-summary div {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .simulator-summary div:last-child {
+    border-bottom: 0;
+  }
 }
 
 @media (max-width: 720px) {
-  .weight-row {
-    grid-template-columns: 1fr;
-  }
-
-  .student-grade-filters {
+  .student-grade-filters,
+  .student-grade-grid {
     grid-template-columns: 1fr;
   }
 

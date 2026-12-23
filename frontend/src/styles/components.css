@@ -1,4 +1,4 @@
-﻿/* Controls: buttons, fields, and form structure. */
+﻿/* Controls: flat color fields and crisp underlines, no chrome or radius. */
 
 .primary-button,
 .secondary-button,
@@ -7,31 +7,38 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 9px 16px;
+  min-height: 42px;
+  padding: 10px 20px;
   border: 1px solid transparent;
   border-radius: 0;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .primary-button {
-  border-color: var(--green);
-  background: var(--green);
-  color: #f8faf6;
+  background: var(--live);
+  color: var(--live-ink);
 }
 
 .primary-button:hover:not(:disabled) {
-  border-color: var(--green-hover);
-  background: var(--green-hover);
+  background: var(--live-hover);
+  color: var(--live-hover-ink);
+  transform: translateY(-2px);
+}
+
+.primary-button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .primary-button:disabled,
 .secondary-button:disabled {
-  opacity: 0.58;
+  opacity: 0.5;
+  transform: none;
 }
 
 .secondary-button {
@@ -41,39 +48,41 @@
 }
 
 .secondary-button:hover:not(:disabled) {
-  border-color: var(--ink-muted);
-  background: var(--sheet-muted);
+  border-color: var(--field-cyan);
+  color: var(--live);
+  background: var(--surface-muted);
 }
 
 .secondary-button--compact {
   min-height: 34px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   font-size: 12px;
 }
 
 .text-button {
-  min-height: auto;
-  padding: 0;
+  min-height: 30px;
+  padding: 3px 0;
   border: 0;
   background: transparent;
-  color: var(--green);
+  color: var(--link);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .text-button:hover:not(:disabled) {
-  color: var(--green-hover);
+  color: var(--ink);
+  text-decoration-color: var(--field-cyan);
 }
 
 .text-button--danger {
-  color: var(--red);
+  color: var(--critical);
 }
 
 .text-button--danger:hover:not(:disabled) {
-  color: #7a2a20;
+  color: var(--field-magenta);
 }
 
 .field-hint {
@@ -85,10 +94,11 @@
 
 label {
   display: grid;
-  gap: 6px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
+  gap: 7px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 input,
@@ -99,28 +109,30 @@ textarea {
   padding: 9px 12px;
   border: 1px solid var(--rule-strong);
   border-radius: 0;
-  background: var(--sheet);
+  background: var(--surface-muted);
   color: var(--ink);
   font-size: 14px;
   line-height: 1.4;
-  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #7a8780;
+  color: var(--ink-faint);
+  opacity: 1;
 }
 
-input:hover,
-select:hover,
-textarea:hover {
-  border-color: var(--ink-muted);
+input:hover:not(:disabled),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  border-color: var(--rule-dark);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--green);
+  border-color: var(--field-cyan);
+  background: var(--surface-deep);
   box-shadow: var(--focus-ring);
   outline: none;
 }
@@ -128,8 +140,8 @@ textarea:focus {
 input[aria-invalid="true"],
 select[aria-invalid="true"],
 textarea[aria-invalid="true"] {
-  border-color: var(--red);
-  background: #fffaf9;
+  border-color: var(--field-magenta);
+  background: var(--red-pale);
 }
 
 textarea {
@@ -160,7 +172,7 @@ select {
 .password-input__toggle {
   position: absolute;
   top: 50%;
-  right: 8px;
+  right: 6px;
   min-height: 28px;
   padding: 4px 8px;
   border: 0;
@@ -168,13 +180,13 @@ select {
   background: transparent;
   color: var(--ink-muted);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   transform: translateY(-50%);
 }
 
 .password-input__toggle:hover {
-  color: var(--ink);
-  background: var(--sheet-muted);
+  color: var(--live);
+  background: var(--surface-deep);
 }
 
 .form-grid {
@@ -216,7 +228,7 @@ select {
 .cell-error {
   display: block;
   margin-top: 6px;
-  color: var(--red);
+  color: var(--critical);
   font-size: 12px;
   line-height: 1.45;
 }
@@ -232,12 +244,6 @@ select {
   margin-top: 12px;
 }
 
-@media (max-width: 720px) {
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .theme-toggle {
   display: inline-grid;
   place-items: center;
@@ -246,14 +252,14 @@ select {
   padding: 0;
   border: 1px solid var(--rule-strong);
   border-radius: 0;
-  background: var(--sheet);
-  color: var(--ink-soft);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .theme-toggle:hover {
-  border-color: var(--ink-muted);
-  background: var(--sheet-muted);
-  color: var(--ink);
+  border-color: var(--field-cyan);
+  background: var(--field-cyan);
+  color: var(--on-cyan);
 }
 
 .theme-toggle__icon {
@@ -266,7 +272,7 @@ select {
   gap: 10px;
   padding: 12px 14px;
   border: 1px solid var(--rule);
-  background: var(--sheet-muted);
+  background: var(--surface-muted);
 }
 
 .password-strength__head {
@@ -283,24 +289,24 @@ select {
 
 .password-strength__track {
   height: 6px;
-  border: 1px solid var(--rule);
-  background: var(--sheet);
+  border: 0;
+  background: var(--surface-deep);
   overflow: hidden;
 }
 
 .password-strength__track > span {
   display: block;
   height: 100%;
-  background: var(--green);
-  transition: width 160ms ease;
+  background: var(--field-cyan);
+  transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .password-strength--weak .password-strength__track > span {
-  background: var(--red);
+  background: var(--field-magenta);
 }
 
 .password-strength--fair .password-strength__track > span {
-  background: var(--ochre);
+  background: var(--field-amber);
 }
 
 .password-strength__checks {
@@ -321,7 +327,7 @@ select {
 }
 
 .password-strength__checks li.is-met {
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .password-strength__marker {
@@ -329,17 +335,17 @@ select {
   height: 10px;
   margin-top: 3px;
   border: 1px solid var(--rule-strong);
-  background: var(--sheet);
+  background: var(--surface);
   flex: 0 0 auto;
 }
 
 .password-strength__checks li.is-met .password-strength__marker {
-  border-color: var(--green);
-  background: var(--green-pale);
+  border-color: var(--field-lime);
+  background: var(--field-lime);
 }
 
 .password-mismatch {
-  color: var(--red);
+  color: var(--critical);
 }
 
 .details-toggle {
@@ -357,16 +363,23 @@ select {
 }
 
 .password-panel {
-  border-top: 3px solid var(--green);
+  border-top: 3px solid var(--field-cyan);
 }
 
 .global-error.form-error,
 .global-error.success-message {
-  padding: 12px 14px;
+  padding: 12px 16px;
 }
 
 .global-error.success-message {
-  border: 1px solid #b9d3c5;
-  border-left: 3px solid var(--green);
-  background: var(--green-pale);
+  border: 0;
+  border-left: 4px solid var(--field-lime);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
 }

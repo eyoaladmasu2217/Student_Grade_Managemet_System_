@@ -1,35 +1,48 @@
-/* BITS College registrar's docket — the only source of visual decisions. */
+/* BITS College tile console — one palette, two lighting conditions. */
 
 :root {
-  --paper: #e6ebe6;
-  --paper-warm: #dde4dd;
-  --sheet: #f8faf6;
-  --sheet-muted: #f0f3ee;
-  --sheet-deep: #e8ede7;
+  /* Low light is the physical scene: a registrar's display in a quiet office. */
+  --ground: #0b0f14;
+  --ground-alt: #0f151d;
+  --surface: #121922;
+  --surface-muted: #18212c;
+  --surface-deep: #202b39;
 
-  --ink: #16251f;
-  --ink-soft: #33443c;
-  --ink-muted: #4d5c54;
-  --ink-faint: #627169;
+  --ink: #f4f8fb;
+  --ink-soft: #d2dce7;
+  --ink-muted: #9fb1c4;
+  --ink-faint: #7d91a6;
 
-  --green: #1f5c4e;
-  --green-hover: #16483c;
-  --green-pale: #e3efe9;
-  --green-line: #a9c9b9;
+  --rule: #263241;
+  --rule-strong: #3b4c60;
+  --rule-dark: #5a6f86;
 
-  --clay: #9d5236;
-  --clay-pale: #f7ebe5;
-  --ochre: #795414;
-  --ochre-pale: #f7f0df;
-  --red: #98382b;
-  --red-pale: #f8e9e6;
+  /* Flat color fields. Cyan owns every live state; the rest carry meaning. */
+  --field-cyan: #00c8e6;
+  --field-cobalt: #2d5bff;
+  --field-lime: #cbf03a;
+  --field-amber: #ffb020;
+  --field-magenta: #ff3d8b;
 
-  --rule: #cbd4cb;
-  --rule-strong: #aebcaf;
-  --rule-dark: #7f9084;
+  --on-cyan: #061318;
+  --on-cobalt: #ffffff;
+  --on-lime: #0d1505;
+  --on-amber: #1a1000;
+  --on-magenta: #1b0510;
 
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --live: var(--field-cyan);
+  --live-hover: #4cdcf2;
+  --live-ink: var(--on-cyan);
+  --live-hover-ink: var(--on-cyan);
+  --link: #4cdcf2;
+  --positive: var(--field-lime);
+  --attention: var(--field-amber);
+  --critical: #ff6b8f;
+  --structure: var(--field-cobalt);
+
+  --display: "Manrope", "Segoe UI", sans-serif;
+  --sans: "Manrope", "Segoe UI", sans-serif;
+  --serif: "Manrope", "Segoe UI", sans-serif;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -39,28 +52,43 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  --focus-ring: 0 0 0 3px rgba(31, 92, 78, 0.24);
+  --focus-ring: 0 0 0 3px var(--field-cyan);
+  --tile-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
 
-  /* Compatibility aliases while the last glass-era selectors retire. */
+  /* Compatibility aliases for shared components during the world replacement. */
+  --paper: var(--ground);
+  --paper-warm: var(--ground-alt);
+  --sheet: var(--surface);
+  --sheet-muted: var(--surface-muted);
+  --sheet-deep: var(--surface-deep);
+  --ink-title: var(--ink);
+  --green: var(--live);
+  --green-hover: var(--live-hover);
+  --green-pale: #082934;
+  --green-line: #1b6378;
+  --clay: #ff8f6b;
+  --clay-pale: #30201d;
+  --ochre: #ffc55c;
+  --ochre-pale: #2d2412;
+  --red: #ff6b8f;
+  --red-pale: #311622;
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--ink-muted);
   --color-faint: var(--ink-faint);
-  --color-brand: var(--green);
-  --color-brand-hover: var(--green-hover);
-  --color-accent: #226247;
-  --color-danger: var(--red);
+  --color-brand: var(--live);
+  --color-brand-hover: var(--live-hover);
+  --color-accent: var(--live);
+  --color-danger: var(--critical);
   --color-border: var(--rule);
   --color-border-strong: var(--rule-strong);
-  --surface: var(--sheet);
-  --surface-muted: var(--sheet-muted);
 
-  color-scheme: light;
+  color-scheme: dark;
   font-family: var(--sans);
   font-size: 15px;
   line-height: 1.55;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--ground);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -68,87 +96,97 @@
   font-optical-sizing: auto;
 }
 
-:root[data-theme="dark"] {
-  --paper: #121816;
-  --paper-warm: #171f1c;
-  --sheet: #1a2320;
-  --sheet-muted: #1f2a26;
-  --sheet-deep: #24302c;
+:root[data-theme="light"] {
+  /* Daylight is the same tile system re-lit on porcelain. */
+  --ground: #eaf0f6;
+  --ground-alt: #e0e9f2;
+  --surface: #ffffff;
+  --surface-muted: #eef3f9;
+  --surface-deep: #dee8f2;
 
-  --ink: #e7ece8;
-  --ink-soft: #c7d2cb;
-  --ink-muted: #a7b5ad;
-  --ink-faint: #8a9991;
+  --ink: #0a121b;
+  --ink-soft: #233445;
+  --ink-muted: #4b6075;
+  --ink-faint: #6a7f94;
 
-  --green: #7ab79f;
-  --green-hover: #93c8b3;
-  --green-pale: #1a2d27;
-  --green-line: #355248;
+  --rule: #ccd8e4;
+  --rule-strong: #9db1c5;
+  --rule-dark: #7289a0;
 
-  --clay: #e0a082;
-  --clay-pale: #2d211d;
-  --ochre: #e3c47a;
-  --ochre-pale: #2d2718;
-  --red: #e39a90;
-  --red-pale: #2f1f1d;
+  --field-cyan: #00c8e6;
+  --field-cobalt: #2346cc;
+  --field-lime: #b8e024;
+  --field-amber: #ffb020;
+  --field-magenta: #e0246f;
 
-  --rule: #33403a;
-  --rule-strong: #4a5a53;
-  --rule-dark: #6a7b73;
+  --live: #007b99;
+  --live-hover: #00607a;
+  --live-ink: #ffffff;
+  --live-hover-ink: #ffffff;
+  --link: #007b99;
+  --positive: #3d6b00;
+  --attention: #9a5c00;
+  --critical: #c01558;
+  --structure: #2346cc;
 
-  --focus-ring: 0 0 0 3px rgba(122, 183, 159, 0.28);
+  --focus-ring: 0 0 0 3px #007b99;
+  --tile-shadow: 0 10px 28px rgba(10, 18, 27, 0.08);
 
-  --color-accent: #8bc6a9;
+  --green-pale: #e0f7fb;
+  --green-line: #8bd5e4;
+  --clay: #b4492d;
+  --clay-pale: #fbece7;
+  --ochre: #8a5400;
+  --ochre-pale: #fff3db;
+  --red: #c01558;
+  --red-pale: #fde8ef;
+  --color-accent: #007b99;
 
-  color-scheme: dark;
-  background: var(--paper);
+  color-scheme: light;
+  background: var(--ground);
   color: var(--ink);
 }
 
-:root[data-theme="dark"] body {
-  background: var(--paper);
+:root[data-theme="light"] body {
+  background: var(--ground);
 }
 
-:root[data-theme="dark"] .primary-button {
-  color: #10211b;
+:root[data-theme="light"] .data-table tbody tr:hover {
+  background: var(--surface-muted);
 }
 
-:root[data-theme="dark"] .data-table tbody tr:hover {
-  background: #1d2825;
+:root[data-theme="light"] .data-table .row-muted td {
+  background: var(--surface-muted);
 }
 
-:root[data-theme="dark"] .data-table .row-muted td {
-  background: #18201d;
+:root[data-theme="light"] input[aria-invalid="true"],
+:root[data-theme="light"] select[aria-invalid="true"],
+:root[data-theme="light"] textarea[aria-invalid="true"] {
+  background: var(--red-pale);
 }
 
-:root[data-theme="dark"] input[aria-invalid="true"],
-:root[data-theme="dark"] select[aria-invalid="true"],
-:root[data-theme="dark"] textarea[aria-invalid="true"] {
-  background: #2a1e1c;
+:root[data-theme="light"] .grade-result {
+  background: var(--surface-muted);
 }
 
-:root[data-theme="dark"] .grade-result {
-  background: #182522;
+:root[data-theme="light"] .scale-issues {
+  color: #6a4a12;
+  border-color: #e2c98b;
+  background: var(--ochre-pale);
 }
 
-:root[data-theme="dark"] .scale-issues {
-  color: #f0dcae;
-  border-color: #6a5a2a;
-  background: #2a2416;
+:root[data-theme="light"] .scale-ok {
+  border-color: var(--green-line);
 }
 
-:root[data-theme="dark"] .scale-ok {
-  border-color: #355248;
+:root[data-theme="light"] .form-error {
+  background: var(--red-pale);
 }
 
-:root[data-theme="dark"] .form-error {
-  background: #2a1e1c;
+:root[data-theme="light"] .notice-card {
+  background: var(--surface);
 }
 
-:root[data-theme="dark"] .notice-card {
-  background: var(--sheet);
-}
-
-:root[data-theme="dark"] .connection-banner--offline {
-  background: #2a2416;
+:root[data-theme="light"] .connection-banner--offline {
+  background: var(--ochre-pale);
 }

@@ -42,24 +42,28 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
       <main className="login-layout">
         <section className="login-aside" aria-label="About this workspace">
           <div className="login-aside-inner">
+            <div className="login-brand">
+              <span className="login-brand-mark" aria-hidden="true">B</span>
+              <span>bits college</span>
+            </div>
             <h1 className="login-aside-title">
-              Grade records, kept clear.
+              grade records,<br />kept clear.
             </h1>
             <p className="login-aside-lead">
-              One workspace for academic administrators, instructors, and
-              students to manage results with care.
+              One console for academic administrators, instructors, and students
+              to move grades from entry to release with care.
             </p>
             <dl className="login-facts">
-              <div className="login-fact">
-                <dt>For administrators</dt>
+              <div className="login-fact login-fact--cobalt">
+                <dt>administrator</dt>
                 <dd>Set up terms, courses, sections, and the grade scale.</dd>
               </div>
-              <div className="login-fact">
-                <dt>For instructors</dt>
-                <dd>Record scores, release grades, and handle correction requests.</dd>
+              <div className="login-fact login-fact--lime">
+                <dt>instructor</dt>
+                <dd>Record scores, release grades, and handle corrections.</dd>
               </div>
-              <div className="login-fact">
-                <dt>For students</dt>
+              <div className="login-fact login-fact--cyan">
+                <dt>student</dt>
                 <dd>See released results and acknowledge instructor feedback.</dd>
               </div>
             </dl>
@@ -69,7 +73,10 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
 
         <section id="login-main" className="login-card" aria-labelledby="login-title" tabIndex={-1}>
           <div className="login-card-inner">
-            <h2 id="login-title">Sign in</h2>
+            <div className="login-toolbar">
+              <ThemeToggle />
+            </div>
+            <h2 id="login-title">sign in</h2>
             <p className="login-description">
               Use the college account provided by your administrator.
             </p>
@@ -112,9 +119,6 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
               <p className="login-footnote">
                 Need an account? Contact your academic administrator.
               </p>
-              <div className="login-toolbar">
-                <ThemeToggle />
-              </div>
             </div>
           </div>
         </section>
