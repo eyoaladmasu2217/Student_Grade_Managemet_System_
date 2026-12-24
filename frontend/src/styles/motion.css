@@ -1,0 +1,123 @@
+/* Motion vocabulary: crisp, directional, intentional. No blur, glow, or bounce. */
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes motion-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes motion-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes motion-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.78);
+  }
+}
+
+@keyframes motion-shimmer {
+  from {
+    background-position: -180% 0;
+  }
+  to {
+    background-position: 180% 0;
+  }
+}
+
+@keyframes motion-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+/* Declarative entrance helper used by sections and staggered lists. */
+.motion-enter {
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo)
+    var(--motion-delay, 0ms) both;
+}
+
+.motion-enter--drop {
+  animation-name: motion-drop;
+}
+
+.motion-enter--slide {
+  animation-name: motion-slide-left;
+}
+
+.motion-enter--scale {
+  animation-name: motion-scale-in;
+}
+
+/* Scroll reveal, armed only once the observer hook is active. */
+.reveal-observer [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal-observer [data-reveal].is-visible {
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo)
+    var(--reveal-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter,
+  .reveal-observer [data-reveal],
+  .reveal-observer [data-reveal].is-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
