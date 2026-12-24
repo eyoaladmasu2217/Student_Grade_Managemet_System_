@@ -111,7 +111,12 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 />
               </label>
               {error && <p id="login-error" className="form-error" role="alert">{error}</p>}
-              <button className="primary-button login-submit" type="submit" disabled={submitting}>
+              <button
+                className={`primary-button login-submit${submitting ? " is-submitting" : ""}`}
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+              >
                 {submitting ? "Signing in..." : "Sign in"}
               </button>
             </form>

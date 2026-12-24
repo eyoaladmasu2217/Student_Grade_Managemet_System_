@@ -32,6 +32,7 @@
   font-weight: 700;
   letter-spacing: -0.03em;
   text-transform: lowercase;
+  animation: motion-slide-left var(--duration-slow) var(--ease-out-expo) both;
 }
 
 .login-brand-mark {
@@ -53,6 +54,7 @@
   line-height: 0.94;
   text-transform: lowercase;
   white-space: nowrap;
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo) 80ms both;
 }
 
 .login-aside-lead {
@@ -61,6 +63,7 @@
   color: var(--ink-soft);
   font-size: 15px;
   line-height: 1.7;
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo) 160ms both;
 }
 
 .login-facts {
@@ -76,6 +79,17 @@
   padding: 14px;
   background: var(--field-cyan);
   color: var(--on-cyan);
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo)
+    var(--motion-delay, 240ms) both;
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.login-fact:nth-child(1) { --motion-delay: 240ms; }
+.login-fact:nth-child(2) { --motion-delay: 300ms; }
+.login-fact:nth-child(3) { --motion-delay: 360ms; }
+
+.login-fact:hover {
+  transform: translateY(-4px);
 }
 
 .login-fact--cobalt {
@@ -112,6 +126,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo) 420ms both;
 }
 
 .login-card {
@@ -126,6 +141,7 @@
   width: 100%;
   max-width: 380px;
   margin: 0 auto;
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo) 120ms both;
 }
 
 .login-toolbar {
@@ -158,10 +174,23 @@
 }
 
 .login-submit {
+  position: relative;
   width: 100%;
   margin-top: 6px;
   min-height: 46px;
   font-size: 14px;
+  overflow: hidden;
+}
+
+.login-submit.is-submitting::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  height: 3px;
+  background: var(--live-ink);
+  animation: motion-sweep 900ms var(--ease-in-out) infinite;
 }
 
 .login-footnote {
