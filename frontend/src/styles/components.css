@@ -51,6 +51,11 @@
   border-color: var(--field-cyan);
   color: var(--live);
   background: var(--surface-muted);
+  transform: translateY(-1px);
+}
+
+.secondary-button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .secondary-button--compact {
@@ -75,6 +80,10 @@
 .text-button:hover:not(:disabled) {
   color: var(--ink);
   text-decoration-color: var(--field-cyan);
+}
+
+.text-button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .text-button--danger {
@@ -254,17 +263,30 @@ select {
   border-radius: 0;
   background: var(--surface);
   color: var(--ink);
+  transition: background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease, border-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out-expo);
 }
 
 .theme-toggle:hover {
   border-color: var(--field-cyan);
   background: var(--field-cyan);
   color: var(--on-cyan);
+  transform: translateY(-2px);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
 }
 
 .theme-toggle__icon {
   display: inline-grid;
   place-items: center;
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.theme-toggle:hover .theme-toggle__icon {
+  transform: rotate(-18deg);
 }
 
 .password-strength {
@@ -337,11 +359,14 @@ select {
   border: 1px solid var(--rule-strong);
   background: var(--surface);
   flex: 0 0 auto;
+  transition: background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease, transform var(--duration-base) var(--ease-out-expo);
 }
 
 .password-strength__checks li.is-met .password-strength__marker {
   border-color: var(--field-lime);
   background: var(--field-lime);
+  animation: motion-scale-in var(--duration-base) var(--ease-out-expo) both;
 }
 
 .password-mismatch {
