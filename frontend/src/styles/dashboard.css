@@ -14,7 +14,7 @@
   gap: 24px;
   padding-bottom: 18px;
   border-bottom: 2px solid var(--field-cyan);
-  overflow: hidden;
+  overflow: clip;
   animation: motion-rise var(--duration-slow) var(--ease-out-expo) both;
 }
 
@@ -25,13 +25,12 @@
 .dashboard-heading h1 {
   margin-bottom: 10px;
   font-family: var(--display);
-  font-size: clamp(2.6rem, 5.4vw, 5rem);
+  font-size: clamp(2.2rem, 5.4vw, 5rem);
   font-weight: 200;
   letter-spacing: -0.05em;
   line-height: 0.94;
   text-transform: lowercase;
-  white-space: nowrap;
-  overflow: hidden;
+  text-wrap: balance;
 }
 
 .welcome-copy {
