@@ -12,6 +12,7 @@ import {
   reviewGradeChange,
 } from "./approvalData";
 import LiveTile from "./LiveTile";
+import { useScrollReveal } from "./scrollReveal";
 import { jumpToSection, TileTone, WorkflowStation } from "./tileData";
 import WorkflowLine from "./WorkflowLine";
 
@@ -20,6 +21,7 @@ function messageOf(error: unknown): string {
 }
 
 export default function AdminDashboard() {
+  const revealRef = useScrollReveal<HTMLElement>();
   const [data, setData] = useState(emptyAdminData);
   const [refresh, setRefresh] = useState<{ key: number; scope: AdminRefreshScope }>({
     key: 0,
@@ -434,11 +436,12 @@ export default function AdminDashboard() {
 
   return (
     <section
+      ref={revealRef}
       className="dashboard-layout"
       aria-labelledby="admin-title"
       aria-busy={loading || working || reviewing}
     >
-      <div className="dashboard-heading">
+      <div className="dashboard-heading" data-reveal>
         <div>
           <h1 id="admin-title">Academic setup</h1>
           <p className="welcome-copy">
@@ -467,7 +470,7 @@ export default function AdminDashboard() {
 
       <WorkflowLine stations={stations} onSelect={jumpToSection} />
 
-      <nav className="admin-quick-nav" aria-label="Admin setup sections">
+      <nav className="admin-quick-nav" aria-label="Admin setup sections" data-reveal>
         <a href="#admin-years">Years</a>
         <a href="#admin-terms">Terms</a>
         <a href="#admin-accounts">Accounts</a>
@@ -483,7 +486,7 @@ export default function AdminDashboard() {
 
       {!loading && !loadError && (
         <>
-          <section className="panel setup-panel" aria-labelledby="setup-progress-title">
+          <section className="panel setup-panel" aria-labelledby="setup-progress-title" data-reveal>
             <div className="panel-title-row">
               <div>
                 <h2 id="setup-progress-title">Getting started</h2>
@@ -562,7 +565,7 @@ export default function AdminDashboard() {
         </div>
       ) : (
         <div className="dashboard-grid">
-        <article className="panel" id="admin-years">
+        <article className="panel" data-reveal id="admin-years">
           <h2>Academic years</h2>
           <form className="form-grid" onSubmit={createYear}>
             <label>
@@ -592,7 +595,7 @@ export default function AdminDashboard() {
           </ul>
         </article>
 
-        <article className="panel" id="admin-terms">
+        <article className="panel" data-reveal id="admin-terms">
           <h2>Academic terms</h2>
           <form className="form-grid" onSubmit={createTerm}>
             <label>
@@ -631,7 +634,7 @@ export default function AdminDashboard() {
           </ul>
         </article>
 
-        <article className="panel" id="admin-accounts">
+        <article className="panel" data-reveal id="admin-accounts">
           <h2>Accounts</h2>
           <form className="form-grid" onSubmit={createUser}>
             <label>
@@ -693,7 +696,7 @@ export default function AdminDashboard() {
           </ul>
         </article>
 
-        <article className="panel" id="admin-courses">
+        <article className="panel" data-reveal id="admin-courses">
           <div className="panel-title-row">
             <h2>Courses and sections</h2>
             <span className="term-pill">{data.sections.length} sections</span>
@@ -780,7 +783,7 @@ export default function AdminDashboard() {
           )}
         </article>
 
-        <article className="panel" id="admin-enrollment">
+        <article className="panel" data-reveal id="admin-enrollment">
           <h2>Student enrollment</h2>
           <form className="form-grid" onSubmit={enrollStudent}>
             <label>
@@ -814,7 +817,7 @@ export default function AdminDashboard() {
           </form>
         </article>
 
-        <article className="panel" id="admin-scale">
+        <article className="panel" data-reveal id="admin-scale">
           <h2>Letter-grade scale</h2>
           <p className="panel-note">
             Set each grade minimum. Keep at least two bands, including one starting at 0%.
@@ -908,7 +911,7 @@ export default function AdminDashboard() {
           </form>
         </article>
 
-        <article className="panel" id="admin-approvals">
+        <article className="panel" data-reveal id="admin-approvals">
           <div className="panel-title-row">
             <div>
               <h2>Grade change requests</h2>
@@ -1075,7 +1078,7 @@ export default function AdminDashboard() {
           )}
         </article>
 
-        <article className="panel" id="admin-audit">
+        <article className="panel" data-reveal id="admin-audit">
           <div className="panel-title-row">
             <div>
               <h2>Grade change audit trail</h2>
