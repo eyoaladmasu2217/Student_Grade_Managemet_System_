@@ -24,8 +24,10 @@
   color: var(--tile-ink);
   text-align: left;
   perspective: 900px;
-  animation: tile-enter 440ms cubic-bezier(0.16, 1, 0.3, 1) var(--tile-stagger, 0ms) both;
-  transition: border-color 160ms ease;
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo)
+    var(--tile-stagger, 0ms) both;
+  transition: border-color var(--duration-fast) ease,
+    transform var(--duration-base) var(--ease-out-expo);
 }
 
 .live-tile--cyan {
@@ -60,6 +62,11 @@
 
 .live-tile:hover {
   border-color: var(--field-cyan);
+  transform: translateY(-3px);
+}
+
+.live-tile:focus-visible {
+  outline-offset: -4px;
 }
 
 .live-tile.is-flipped {
@@ -74,7 +81,11 @@
   min-height: 150px;
   transform-style: preserve-3d;
   transform: rotateX(var(--tilt-x)) rotateY(calc(var(--tilt-y) + var(--flip)));
-  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 460ms var(--ease-out-expo);
+}
+
+.live-tile:active .live-tile__inner {
+  transition-duration: 110ms;
 }
 
 .live-tile__face {
@@ -87,8 +98,26 @@
   padding: 16px 18px;
   background: var(--tile-bg);
   color: var(--tile-ink);
+  overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+.live-tile__front::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28%;
+  background: var(--tile-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.live-tile:hover .live-tile__front::after {
+  opacity: 0.08;
+  animation: motion-sweep 720ms var(--ease-out-expo) both;
 }
 
 .live-tile__back {
@@ -125,6 +154,11 @@
   letter-spacing: -0.04em;
   line-height: 0.95;
   font-variant-numeric: tabular-nums;
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.live-tile:hover .live-tile__value {
+  transform: translateX(3px);
 }
 
 .live-tile__caption {
@@ -133,11 +167,11 @@
 
 .live-tile__cue svg {
   display: block;
-  transition: transform 160ms ease;
+  transition: transform var(--duration-fast) var(--ease-out-expo);
 }
 
 .live-tile:hover .live-tile__cue svg {
-  transform: translate(2px, -2px);
+  transform: translate(3px, -3px);
 }
 
 .live-tile__detail {
@@ -152,17 +186,6 @@
 .live-tile__cue--back {
   opacity: 0.72;
   text-transform: lowercase;
-}
-
-@keyframes tile-enter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* Connected workflow line: a route from setup through release to review. */
