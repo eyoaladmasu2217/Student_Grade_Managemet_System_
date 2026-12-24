@@ -212,7 +212,15 @@
   display: flex;
   align-items: center;
   scroll-snap-align: start;
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo)
+    var(--motion-delay, 0ms) both;
 }
+
+.workflow-line__station:nth-child(2) { --motion-delay: 70ms; }
+.workflow-line__station:nth-child(3) { --motion-delay: 140ms; }
+.workflow-line__station:nth-child(4) { --motion-delay: 210ms; }
+.workflow-line__station:nth-child(5) { --motion-delay: 280ms; }
+.workflow-line__station:nth-child(6) { --motion-delay: 350ms; }
 
 .workflow-line__button,
 .workflow-line__static {
@@ -232,16 +240,26 @@
   cursor: pointer;
 }
 
+.workflow-line__button .workflow-line__word,
+.workflow-line__button .workflow-line__dot {
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
 .workflow-line__button:hover .workflow-line__word {
   color: var(--field-cyan);
+  transform: translateX(3px);
 }
 
 .workflow-line__dot {
+  position: relative;
   width: 10px;
   height: 10px;
   flex: 0 0 auto;
   border: 2px solid var(--rule-strong);
   background: var(--surface);
+  transition: border-color var(--duration-base) ease,
+    background-color var(--duration-base) ease;
 }
 
 .workflow-line__word {
@@ -264,10 +282,35 @@
 }
 
 .workflow-line__connector {
+  position: relative;
   width: 26px;
   height: 2px;
   flex: 0 0 auto;
   background: var(--rule-strong);
+  overflow: hidden;
+}
+
+.workflow-line__connector::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--field-cyan);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.workflow-line__station--done .workflow-line__connector::after,
+.workflow-line__station--active .workflow-line__connector::after {
+  transform: scaleX(1);
+}
+
+.workflow-line__station--active .workflow-line__dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--field-cyan);
+  animation: motion-pulse 2s var(--ease-in-out) infinite;
 }
 
 .workflow-line__station--done .workflow-line__dot {
