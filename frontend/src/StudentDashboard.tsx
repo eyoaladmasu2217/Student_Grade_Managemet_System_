@@ -23,7 +23,6 @@ import { jumpToSection, TileTone, WorkflowStation } from "./tileData";
 import WorkflowLine from "./WorkflowLine";
 
 export default function StudentDashboard() {
-  const revealRef = useScrollReveal<HTMLElement>();
   const [grades, setGrades] = useState<ReleasedGrade[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -41,6 +40,7 @@ export default function StudentDashboard() {
   const [reflections, setReflections] = useState<Record<number, string>>({});
   const [acknowledgingId, setAcknowledgingId] = useState<number | null>(null);
   const [ackErrors, setAckErrors] = useState<Record<number, string>>({});
+  const revealRef = useScrollReveal<HTMLElement>({}, loading ? "loading" : `ready-${grades.length}-${simulationSectionId}`);
 
   useEffect(() => {
     let active = true;

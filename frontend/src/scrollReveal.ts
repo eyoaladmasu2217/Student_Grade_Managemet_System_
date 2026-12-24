@@ -71,7 +71,7 @@ export function connectReveal(
   options: ScrollRevealOptions = {},
 ): (() => void) | null {
   const Observer: IntersectionObserverConstructorLike | undefined =
-    typeof window !== "undefined" ? window.IntersectionObserver : undefined;
+    typeof window !== "undefined" ? (window as unknown as { IntersectionObserver?: IntersectionObserverConstructorLike }).IntersectionObserver : undefined;
   if (!Observer || prefersReducedMotion()) return null;
 
   const targets = Array.from(root.querySelectorAll(REVEAL_SELECTOR));
@@ -89,13 +89,29 @@ export function connectReveal(
     { rootMargin: options.rootMargin ?? "0px 0px -8% 0px", threshold: options.threshold ?? 0.08 },
   );
 
-  for (const target of targets) {
-    if (!target.classList.contains(REVEAL_VISIBLE_CLASS)) {
-      observer.observe(target);
+  const observeNewTargets = () => {
+    for (const target of Array.from(root.querySelectorAll(REVEAL_SELECTOR))) {
+      if (!target.classList.contains(REVEAL_VISIBLE_CLASS)) {
+        observer.observe(target);
+      }
     }
+  };
+
+  observeNewTargets();
+
+  const MutationObserverCtor =
+    typeof window !== "undefined"
+      ? (window as unknown as { MutationObserver?: new (cb: () => void) => { observe: (n: Node, o: { childList: boolean; subtree: boolean }) => void; disconnect: () => void } }).MutationObserver
+      : undefined;
+  const mutations = MutationObserverCtor
+    ? new MutationObserverCtor(() => observeNewTargets())
+    : null;
+  if (mutations && typeof (root as unknown as Node).nodeType === "number") {
+    mutations.observe(root as unknown as Node, { childList: true, subtree: true });
   }
 
   return () => {
+    mutations?.disconnect();
     observer.disconnect();
     disarmReveal(root);
   };
@@ -104,6 +120,7 @@ export function connectReveal(
 /** Attaches the scroll-reveal observer to a workspace section or list container. */
 export function useScrollReveal<T extends HTMLElement>(
   options: ScrollRevealOptions = {},
+  refreshKey: unknown = "",
 ): RefObject<T> {
   const ref = useRef<T>(null);
 
@@ -111,7 +128,7 @@ export function useScrollReveal<T extends HTMLElement>(
     const node = ref.current;
     if (!node) return;
     return connectReveal(node as unknown as RevealRootLike, options) ?? undefined;
-  }, [options.rootMargin, options.threshold]);
+  }, [options.rootMargin, options.threshold, refreshKey]);
 
   return ref;
 }

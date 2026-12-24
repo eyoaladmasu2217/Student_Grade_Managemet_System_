@@ -163,7 +163,6 @@ const ScoreCell = memo(function ScoreCell({
 });
 
 export default function InstructorDashboard() {
-  const revealRef = useScrollReveal<HTMLElement>();
   const [workflow] = useState(() => createInstructorGradebookWorkflow());
   const workflowState = useSyncExternalStore(
     workflow.subscribe,
@@ -191,6 +190,10 @@ export default function InstructorDashboard() {
     working,
     fieldErrors,
   } = workflowState;
+  const revealRef = useScrollReveal<HTMLElement>(
+    {},
+    sectionsLoading || workflowState.loading ? "loading" : `ready-${sectionId}-${categories.length}-${feedback.length}-${corrections.length}`,
+  );
 
   useEffect(() => {
     let active = true;

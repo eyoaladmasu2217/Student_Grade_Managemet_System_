@@ -21,7 +21,6 @@ function messageOf(error: unknown): string {
 }
 
 export default function AdminDashboard() {
-  const revealRef = useScrollReveal<HTMLElement>();
   const [data, setData] = useState(emptyAdminData);
   const [refresh, setRefresh] = useState<{ key: number; scope: AdminRefreshScope }>({
     key: 0,
@@ -49,6 +48,10 @@ export default function AdminDashboard() {
   const [expandedRequests, setExpandedRequests] = useState<Record<number, boolean>>({});
   const [auditEvent, setAuditEvent] = useState("");
   const [auditLimit, setAuditLimit] = useState(8);
+  const revealRef = useScrollReveal<HTMLElement>(
+    {},
+    loading ? "loading" : `ready-${data.sections.length}-${approvalData.requests.length}-${data.users.length}`,
+  );
 
   useEffect(() => {
     let active = true;
