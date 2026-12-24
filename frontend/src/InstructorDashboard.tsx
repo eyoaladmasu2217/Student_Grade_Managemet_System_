@@ -8,6 +8,7 @@ import {
 import { getGradeReleaseReadiness } from "./gradebookReadiness";
 import { gradeTone } from "./gradeDisplay";
 import LiveTile from "./LiveTile";
+import { useScrollReveal } from "./scrollReveal";
 import { jumpToSection, TileTone, WorkflowStation } from "./tileData";
 import WorkflowLine from "./WorkflowLine";
 
@@ -162,6 +163,7 @@ const ScoreCell = memo(function ScoreCell({
 });
 
 export default function InstructorDashboard() {
+  const revealRef = useScrollReveal<HTMLElement>();
   const [workflow] = useState(() => createInstructorGradebookWorkflow());
   const workflowState = useSyncExternalStore(
     workflow.subscribe,
@@ -373,11 +375,12 @@ export default function InstructorDashboard() {
 
   return (
     <section
+      ref={revealRef}
       className="dashboard-layout"
       aria-labelledby="instructor-title"
       aria-busy={sectionsLoading || workflowState.loading}
     >
-      <div className="dashboard-heading">
+      <div className="dashboard-heading" data-reveal>
         <div>
           <h1 id="instructor-title">Course gradebooks</h1>
           <p className="welcome-copy">
@@ -439,7 +442,7 @@ export default function InstructorDashboard() {
         </section>
       ) : (
         <>
-          <section className="section-summary">
+          <section className="section-summary" data-reveal>
             <div>
               <h2>{section?.course_code} · {section?.course_title}</h2>
               <p className="panel-note">
@@ -487,7 +490,7 @@ export default function InstructorDashboard() {
           ) : (
           <>
           <div className="dashboard-grid">
-            <article className="panel" id="instructor-categories">
+            <article className="panel" id="instructor-categories" data-reveal>
               <h2>Assessment categories</h2>
               {!gradebook?.grades_released && (
                 <form className="inline-form" onSubmit={createCategory}>
@@ -570,7 +573,7 @@ export default function InstructorDashboard() {
               )}
             </article>
 
-            <article className="panel roster-panel">
+            <article className="panel roster-panel" data-reveal>
               <div className="panel-title-row">
                 <h2>Section roster</h2>
                 <span className="term-pill">{roster.length} students</span>
@@ -587,7 +590,7 @@ export default function InstructorDashboard() {
             </article>
           </div>
 
-          <section className="panel gradebook-panel" id="instructor-scores">
+          <section className="panel gradebook-panel" id="instructor-scores" data-reveal>
             <div className="panel-title-row">
               <div>
                 <h2>Assessment scores</h2>
@@ -702,7 +705,7 @@ export default function InstructorDashboard() {
             </div>
           </section>
 
-          <section className="panel feedback-panel" id="instructor-feedback">
+          <section className="panel feedback-panel" id="instructor-feedback" data-reveal>
             <div className="panel-title-row">
               <div>
                 <h2>Feedback & read-receipts</h2>
@@ -787,7 +790,7 @@ export default function InstructorDashboard() {
             )}
           </section>
 
-          <section className="panel" id="instructor-changes">
+          <section className="panel" id="instructor-changes" data-reveal>
             <div className="panel-title-row">
               <div>
                 <h2>Grade changes</h2>
