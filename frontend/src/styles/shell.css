@@ -229,6 +229,8 @@
   line-height: 1;
   text-transform: lowercase;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .topbar-role {
@@ -642,18 +644,54 @@
 }
 
 @media (max-width: 640px) {
+  .topbar {
+    min-height: 60px;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .topbar-leading {
+    flex: 1;
+  }
+
+  .topbar-word {
+    font-size: 1.35rem;
+  }
+
   .account-details,
   .topbar-role,
   .brand-copy small {
     display: none;
   }
 
+  .account-chip {
+    min-height: 44px;
+    padding: 4px;
+  }
+
   .account-popover {
-    right: -12px;
+    position: fixed;
+    top: calc(60px + env(safe-area-inset-top) + 6px);
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: 320px;
+    margin-left: auto;
+  }
+
+  .app-shell {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
   }
 
   .app-footer {
     flex-direction: column;
     align-items: flex-start;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .scroll-to-top {
+    right: max(var(--space-3), env(safe-area-inset-right));
+    bottom: max(var(--space-3), env(safe-area-inset-bottom));
   }
 }
