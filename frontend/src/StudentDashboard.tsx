@@ -18,10 +18,12 @@ import {
 import { loadSimulationSections, loadWhatIfSimulation } from "./whatIfData";
 import { filterReleasedGrades } from "./studentGradeFilters";
 import LiveTile from "./LiveTile";
+import { useScrollReveal } from "./scrollReveal";
 import { jumpToSection, TileTone, WorkflowStation } from "./tileData";
 import WorkflowLine from "./WorkflowLine";
 
 export default function StudentDashboard() {
+  const revealRef = useScrollReveal<HTMLElement>();
   const [grades, setGrades] = useState<ReleasedGrade[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -256,11 +258,12 @@ export default function StudentDashboard() {
 
   return (
     <section
+      ref={revealRef}
       className="dashboard-layout"
       aria-labelledby="student-title"
       aria-busy={loading}
     >
-      <div className="dashboard-heading">
+      <div className="dashboard-heading" data-reveal>
         <div>
           <h1 id="student-title">My course grades</h1>
           <p className="welcome-copy">
@@ -299,7 +302,7 @@ export default function StudentDashboard() {
       )}
 
       {!loading && !error && grades.length > 0 && (
-        <div className="student-grade-filters" id="student-grades">
+        <div className="student-grade-filters" id="student-grades" data-reveal>
           <label>
             Search grades
             <input
@@ -381,7 +384,7 @@ export default function StudentDashboard() {
             const tone = gradeTone(grade.letter_grade);
             const locked = Boolean(grade.acknowledgement_required);
             return (
-              <article className="student-grade-card" key={grade.section_id}>
+              <article className="student-grade-card" key={grade.section_id} data-reveal>
                 <div>
                   <h2>{grade.course_code}</h2>
                   <p className="student-course-title">{grade.course_title}</p>
@@ -487,7 +490,7 @@ export default function StudentDashboard() {
         </div>
       )}
 
-      <section className="panel what-if-panel" aria-labelledby="what-if-title">
+      <section className="panel what-if-panel" aria-labelledby="what-if-title" data-reveal>
         <div className="panel-heading-row">
           <div>
             <h2 id="what-if-title">What-if grade simulator</h2>
@@ -657,7 +660,7 @@ export default function StudentDashboard() {
                 )}
               </div>
             )}
-            <div className="effort-panel" aria-labelledby="effort-title">
+            <div className="effort-panel" aria-labelledby="effort-title" data-reveal>
               <div className="panel-title-row">
                 <div>
                   <h3 id="effort-title" className="subheading">

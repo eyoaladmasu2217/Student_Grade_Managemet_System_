@@ -1,4 +1,4 @@
-﻿import { FormEvent, useState } from "react";
+import { FormEvent, useState } from "react";
 import { apiRequest, jsonBody, User } from "./api";
 import PasswordInput from "./PasswordInput";
 import ThemeToggle from "./ThemeToggle";
@@ -67,7 +67,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 <dd>See released results and acknowledge instructor feedback.</dd>
               </div>
             </dl>
-            <p className="login-aside-foot">BITS College · Academic services office</p>
+            <p className="login-aside-foot">BITS College — Academic services office</p>
           </div>
         </section>
 
@@ -111,7 +111,12 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 />
               </label>
               {error && <p id="login-error" className="form-error" role="alert">{error}</p>}
-              <button className="primary-button login-submit" type="submit" disabled={submitting}>
+              <button
+                className={`primary-button login-submit${submitting ? " is-submitting" : ""}`}
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+              >
                 {submitting ? "Signing in..." : "Sign in"}
               </button>
             </form>

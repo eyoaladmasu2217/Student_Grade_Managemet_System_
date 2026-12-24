@@ -55,6 +55,17 @@
   --focus-ring: 0 0 0 3px var(--field-cyan);
   --tile-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
 
+  /* Motion: one easing family, crisp durations, staggered rhythm. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 260ms;
+  --duration-slow: 440ms;
+  --stagger-step: 45ms;
+  --rail-width: 224px;
+  --topbar-height: 72px;
+
   /* Compatibility aliases for shared components during the world replacement. */
   --paper: var(--ground);
   --paper-warm: var(--ground-alt);

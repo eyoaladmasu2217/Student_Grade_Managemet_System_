@@ -8,6 +8,10 @@
 }
 
 @media (max-width: 900px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
   .app-shell {
     padding: 0 20px;
   }
@@ -27,6 +31,25 @@
 
   .admin-quick-nav {
     flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .inline-form {
+    grid-template-columns: 1fr;
+  }
+
+  .approval-filters label,
+  .filter-row label {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .table-scroll,
+  .workflow-line,
+  .rail-nav,
+  .admin-quick-nav {
+    overscroll-behavior-x: contain;
   }
 }
 
@@ -56,6 +79,15 @@
     align-items: flex-start;
   }
 
+  .text-button,
+  .admin-quick-nav a {
+    min-height: 44px;
+  }
+
+  .button-row {
+    gap: 8px;
+  }
+
   .app-footer {
     align-items: flex-start;
     flex-direction: column;
@@ -67,6 +99,17 @@
   .stat-grid,
   .tile-band {
     grid-template-columns: 1fr;
+  }
+
+  .grade-band-row,
+  .student-grade-filters,
+  .audit-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .record-list li {
+    flex-direction: column;
+    gap: 6px;
   }
 
   .scroll-to-top {
