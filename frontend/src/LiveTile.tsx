@@ -1,4 +1,5 @@
 import { CSSProperties, PointerEvent, useCallback, useRef, useState } from "react";
+import AnimatedNumber from "./AnimatedNumber";
 import { TileTone, toneForPosition } from "./tileData";
 
 interface LiveTileProps {
@@ -73,7 +74,9 @@ export default function LiveTile({
               </svg>
             </span>
           </span>
-          <strong className="live-tile__value">{value}</strong>
+          <strong className="live-tile__value">
+            {typeof value === "number" ? <AnimatedNumber value={value} /> : value}
+          </strong>
           {caption && <span className="live-tile__caption">{caption}</span>}
         </span>
         <span className="live-tile__face live-tile__back" aria-hidden={!flipped}>
