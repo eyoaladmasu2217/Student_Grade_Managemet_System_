@@ -123,6 +123,9 @@
   background: var(--field-lime);
   color: var(--on-lime);
   text-align: center;
+  animation: motion-scale-in var(--duration-base) var(--ease-out-expo) both;
+  transition: background-color var(--duration-base) ease,
+    color var(--duration-base) ease;
 }
 
 .grade-result strong {
@@ -179,7 +182,7 @@
   display: block;
   height: 100%;
   background: var(--field-cyan);
-  transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 380ms var(--ease-out-expo);
 }
 
 .grade-meter--fair span {

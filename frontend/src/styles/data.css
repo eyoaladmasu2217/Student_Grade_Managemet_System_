@@ -35,8 +35,20 @@
   white-space: nowrap;
 }
 
+.data-table tbody tr {
+  transition: background-color var(--duration-fast) ease;
+}
+
 .data-table tbody tr:hover {
   background: var(--surface-muted);
+}
+
+.data-table tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--field-cyan);
+}
+
+.data-table tbody td:first-child {
+  transition: box-shadow var(--duration-fast) var(--ease-out-expo);
 }
 
 .data-table tbody tr:last-child td {
@@ -81,6 +93,13 @@
   gap: 16px;
   padding: 12px 0;
   border-bottom: 1px solid var(--rule);
+  transition: padding-left var(--duration-fast) var(--ease-out-expo),
+    background-color var(--duration-fast) ease;
+}
+
+.record-list li:hover {
+  padding-left: 6px;
+  background: var(--surface-muted);
 }
 
 .record-list li > div {
@@ -131,6 +150,9 @@
   line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
+  animation: motion-scale-in var(--duration-base) var(--ease-out-expo) both;
+  transition: background-color var(--duration-base) ease,
+    color var(--duration-base) ease;
 }
 
 .status-badge.is-active,
@@ -205,6 +227,7 @@
   display: block;
   height: 100%;
   background: var(--field-cyan);
+  transition: width var(--duration-slow) var(--ease-out-expo);
 }
 
 .setup-progress-track::-webkit-progress-bar {

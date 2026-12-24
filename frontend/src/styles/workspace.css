@@ -54,8 +54,17 @@
   border: 1px solid var(--rule);
   border-top: 4px solid var(--field-lime);
   background: var(--surface);
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease;
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo)
+    var(--motion-delay, 0ms) both;
+  transition: transform var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-fast) ease;
 }
+
+.student-grade-card:nth-child(2) { --motion-delay: 60ms; }
+.student-grade-card:nth-child(3) { --motion-delay: 120ms; }
+.student-grade-card:nth-child(4) { --motion-delay: 180ms; }
+.student-grade-card:nth-child(5) { --motion-delay: 240ms; }
+.student-grade-card:nth-child(6) { --motion-delay: 300ms; }
 
 .student-grade-card:hover {
   border-color: var(--field-cyan);
@@ -175,6 +184,11 @@
   gap: 8px;
   padding: 14px 0;
   border-bottom: 1px solid var(--rule);
+  transition: padding-left var(--duration-fast) var(--ease-out-expo);
+}
+
+.effort-item:hover {
+  padding-left: 6px;
 }
 
 .effort-item:last-child {
