@@ -33,6 +33,10 @@
   text-decoration: none;
 }
 
+.brand {
+  animation: motion-slide-left var(--duration-slow) var(--ease-out-expo) both;
+}
+
 .brand:hover .brand-copy strong {
   color: var(--field-cyan);
 }
@@ -50,6 +54,11 @@
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 1;
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.brand:hover .brand-mark {
+  transform: translateY(-2px);
 }
 
 .brand-copy strong,
@@ -90,6 +99,7 @@
 }
 
 .rail-nav__link {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 40px;
@@ -101,14 +111,28 @@
   letter-spacing: -0.01em;
   text-decoration: none;
   text-transform: lowercase;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  animation: motion-slide-left 340ms var(--ease-out-expo) var(--motion-delay, 0ms) both;
+  transition: background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease, color var(--duration-fast) ease,
+    padding-left var(--duration-fast) var(--ease-out-expo);
 }
+
+.rail-nav__link:nth-child(2) { --motion-delay: 40ms; }
+.rail-nav__link:nth-child(3) { --motion-delay: 80ms; }
+.rail-nav__link:nth-child(4) { --motion-delay: 120ms; }
+.rail-nav__link:nth-child(5) { --motion-delay: 160ms; }
+.rail-nav__link:nth-child(6) { --motion-delay: 200ms; }
+.rail-nav__link:nth-child(7) { --motion-delay: 240ms; }
+.rail-nav__link:nth-child(8) { --motion-delay: 280ms; }
+.rail-nav__link:nth-child(9) { --motion-delay: 320ms; }
+.rail-nav__link:nth-child(10) { --motion-delay: 360ms; }
 
 .rail-nav__link:hover,
 .rail-nav__link[aria-current="location"] {
   border-left-color: var(--field-cyan);
   background: var(--surface);
   color: var(--ink);
+  padding-left: 24px;
 }
 
 .rail-foot {
@@ -143,6 +167,7 @@
   align-items: baseline;
   gap: 14px;
   min-width: 0;
+  animation: motion-drop var(--duration-slow) var(--ease-out-expo) 60ms both;
 }
 
 .topbar-word {
@@ -240,6 +265,8 @@
   border-top: 3px solid var(--field-cyan);
   background: var(--surface);
   box-shadow: var(--tile-shadow);
+  transform-origin: top right;
+  animation: motion-drop 200ms var(--ease-out-expo) both;
 }
 
 .account-popover__theme {
@@ -262,11 +289,14 @@
   font-size: 13px;
   font-weight: 600;
   text-align: left;
+  transition: background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease, padding-left var(--duration-fast) var(--ease-out-expo);
 }
 
 .account-popover__item:hover {
   background: var(--surface-deep);
   color: var(--field-cyan);
+  padding-left: 18px;
 }
 
 .account-popover__item--danger:hover {
@@ -298,6 +328,7 @@
   color: var(--ochre);
   font-size: 13px;
   font-weight: 700;
+  animation: motion-drop var(--duration-base) var(--ease-out-expo) both;
 }
 
 .connection-banner--offline {
@@ -317,6 +348,10 @@
   background: currentColor;
 }
 
+.connection-banner--offline .connection-banner__dot {
+  animation: motion-pulse 1.8s var(--ease-in-out) infinite;
+}
+
 .global-error {
   margin: var(--space-3) 0 0;
 }
@@ -331,6 +366,7 @@
   font-size: 13px;
   line-height: 1.5;
   font-weight: 600;
+  animation: motion-drop var(--duration-base) var(--ease-out-expo) both;
 }
 
 .success-message {
@@ -340,6 +376,7 @@
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
+  animation: motion-drop var(--duration-base) var(--ease-out-expo) both;
 }
 
 .notice-card {
@@ -348,6 +385,7 @@
   border: 0;
   border-top: 4px solid var(--field-cyan);
   background: var(--surface);
+  animation: motion-scale-in var(--duration-slow) var(--ease-out-expo) both;
 }
 
 .notice-card h1 {
@@ -447,7 +485,9 @@
   border: 0;
   background: var(--field-cyan);
   color: var(--on-cyan);
-  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo) 180ms both;
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+    background-color var(--duration-fast) ease, color var(--duration-fast) ease;
 }
 
 .scroll-to-top:hover {
