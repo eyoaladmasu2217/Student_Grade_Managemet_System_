@@ -413,6 +413,7 @@
   border: 1px solid var(--rule);
   border-top: 4px solid var(--field-cyan);
   background: var(--surface);
+  animation: motion-scale-in var(--duration-slow) var(--ease-out-expo) both;
 }
 
 .loading-indicator {
@@ -421,7 +422,7 @@
   border: 3px solid var(--surface-deep);
   border-top-color: var(--field-cyan);
   border-radius: 50%;
-  animation: loading-spin 900ms linear infinite;
+  animation: loading-spin 780ms linear infinite;
 }
 
 @keyframes loading-spin {
@@ -450,10 +451,31 @@
 }
 
 .skeleton {
+  position: relative;
   display: block;
   border: 0;
   background: var(--surface-deep);
+  overflow: hidden;
+  animation: motion-rise var(--duration-slow) var(--ease-out-expo)
+    var(--motion-delay, 0ms) both;
 }
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: var(--rule-strong);
+  opacity: 0.45;
+  animation: motion-sweep 1.8s var(--ease-in-out) infinite;
+}
+
+.skeleton-grid > :nth-child(2),
+.tile-band > :nth-child(2) { --motion-delay: 50ms; }
+.skeleton-grid > :nth-child(3),
+.tile-band > :nth-child(3) { --motion-delay: 100ms; }
+.skeleton-grid > :nth-child(4),
+.tile-band > :nth-child(4) { --motion-delay: 150ms; }
 
 .skeleton-stat {
   height: 84px;
