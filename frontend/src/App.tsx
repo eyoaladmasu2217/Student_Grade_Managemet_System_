@@ -371,7 +371,7 @@ export default function App() {
             </div>
             <div className="topbar-progress" aria-hidden="true">
               <span
-                className="topbar-progress__bar"
+                className={`topbar-progress__bar${scrollProgress > 0 ? " is-active" : ""}`}
                 style={{ transform: `scaleX(${scrollProgress})` }}
               />
             </div>
