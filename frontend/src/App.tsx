@@ -59,11 +59,16 @@ export default function App() {
   const [changingPassword, setChangingPassword] = useState(false);
   const [accountMessage, setAccountMessage] = useState("");
   const [accountOpen, setAccountOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
   const [activeHash, setActiveHash] = useState("");
   const accountRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onHashChange = () => setActiveHash(window.location.hash);
+    const onHashChange = () => {
+      setActiveHash(window.location.hash);
+      setNavOpen(false);
+    };
     onHashChange();
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
@@ -120,6 +125,23 @@ export default function App() {
       document.removeEventListener("mousedown", onPointerDown);
     };
   }, [accountOpen]);
+
+  useEffect(() => {
+    if (!navOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setNavOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [navOpen]);
 
   async function signOut() {
     try {
@@ -205,14 +227,41 @@ export default function App() {
         Skip to main content
       </a>
       <div className="app-frame">
-        <aside className="app-rail" aria-label="Workspace navigation">
-          <a className="brand" href="/" aria-label="BITS College gradebook home">
-            <span className="brand-mark" aria-hidden="true">B</span>
-            <span className="brand-copy">
-              <strong>bits college</strong>
-              <small>grade console</small>
-            </span>
-          </a>
+        {navOpen && (
+          <button
+            type="button"
+            className="rail-backdrop"
+            aria-label="Close navigation"
+            onClick={() => setNavOpen(false)}
+          />
+        )}
+        <aside
+          id="app-rail"
+          className={`app-rail${navOpen ? " is-open" : ""}`}
+          aria-label="Workspace navigation"
+        >
+          <div className="rail-head">
+            <a className="brand" href="/" aria-label="BITS College gradebook home">
+              <span className="brand-mark" aria-hidden="true">B</span>
+              <span className="brand-copy">
+                <strong>bits college</strong>
+                <small>grade console</small>
+              </span>
+            </a>
+            <button
+              type="button"
+              className="rail-close"
+              aria-label="Close navigation"
+              onClick={() => {
+                setNavOpen(false);
+                menuButtonRef.current?.focus();
+              }}
+            >
+              <svg viewBox="0 0 16 16" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            </button>
+          </div>
           <nav className="rail-nav" aria-label={`${roleLabels[user.role]} sections`}>
             <span className="rail-nav__label">{roleLabels[user.role]}</span>
             {railLinks[user.role].map((link) => (
@@ -221,6 +270,7 @@ export default function App() {
                 href={link.href}
                 className="rail-nav__link"
                 aria-current={activeHash === link.href ? "location" : undefined}
+                onClick={() => setNavOpen(false)}
               >
                 {link.label}
               </a>
@@ -231,15 +281,30 @@ export default function App() {
 
         <main id="main-content" className="app-shell">
           <header className="topbar">
-            <div className="topbar-context">
-              <span className="topbar-word">
-                {user.role === "admin"
-                  ? "academic setup"
-                  : user.role === "instructor"
-                    ? "gradebooks"
-                    : "my results"}
-              </span>
-              <span className="topbar-role">{roleLabels[user.role]}</span>
+            <div className="topbar-leading">
+              <button
+                ref={menuButtonRef}
+                type="button"
+                className="rail-toggle"
+                aria-label="Open navigation"
+                aria-expanded={navOpen}
+                aria-controls="app-rail"
+                onClick={() => setNavOpen((open) => !open)}
+              >
+                <svg viewBox="0 0 18 18" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
+              </button>
+              <div className="topbar-context">
+                <span className="topbar-word">
+                  {user.role === "admin"
+                    ? "academic setup"
+                    : user.role === "instructor"
+                      ? "gradebooks"
+                      : "my results"}
+                </span>
+                <span className="topbar-role">{roleLabels[user.role]}</span>
+              </div>
             </div>
             <div className="account-menu" ref={accountRef}>
               <button
