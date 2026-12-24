@@ -241,6 +241,16 @@
   }
 }
 
+@media (min-width: 600px) and (max-width: 960px) {
+  .login-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .login-fact {
+    min-height: 148px;
+  }
+}
+
 @media (max-width: 540px) {
   .login-toolbar {
     top: -4px;
