@@ -2,27 +2,27 @@
 
 :root {
   /* Low light is the physical scene: a registrar's display in a quiet office. */
-  --ground: #0b0f14;
-  --ground-alt: #0f151d;
-  --surface: #121922;
-  --surface-muted: #18212c;
-  --surface-deep: #202b39;
+  --ground: #101c19;
+  --ground-alt: #14231f;
+  --surface: #192c26;
+  --surface-muted: #20372f;
+  --surface-deep: #294339;
 
-  --ink: #f4f8fb;
-  --ink-soft: #d2dce7;
-  --ink-muted: #9fb1c4;
-  --ink-faint: #7d91a6;
+  --ink: #f6f4eb;
+  --ink-soft: #dce6df;
+  --ink-muted: #afc4ba;
+  --ink-faint: #98b0a5;
 
-  --rule: #263241;
-  --rule-strong: #3b4c60;
-  --rule-dark: #5a6f86;
+  --rule: #324940;
+  --rule-strong: #507065;
+  --rule-dark: #759587;
 
-  /* Flat color fields. Cyan owns every live state; the rest carry meaning. */
-  --field-cyan: #00c8e6;
-  --field-cobalt: #2d5bff;
-  --field-lime: #cbf03a;
-  --field-amber: #ffb020;
-  --field-magenta: #ff3d8b;
+  /* Shared action and status colors. */
+  --field-cyan: #83d5b0;
+  --field-cobalt: #356556;
+  --field-lime: #b9db9d;
+  --field-amber: #efbd70;
+  --field-magenta: #f08b89;
 
   --on-cyan: #061318;
   --on-cobalt: #ffffff;
@@ -31,10 +31,10 @@
   --on-magenta: #1b0510;
 
   --live: var(--field-cyan);
-  --live-hover: #4cdcf2;
+  --live-hover: #a4e7c9;
   --live-ink: var(--on-cyan);
   --live-hover-ink: var(--on-cyan);
-  --link: #4cdcf2;
+  --link: #a4e7c9;
   --positive: var(--field-lime);
   --attention: var(--field-amber);
   --critical: #ff6b8f;
@@ -75,8 +75,8 @@
   --ink-title: var(--ink);
   --green: var(--live);
   --green-hover: var(--live-hover);
-  --green-pale: #082934;
-  --green-line: #1b6378;
+  --green-pale: #203c32;
+  --green-line: #45765f;
   --clay: #ff8f6b;
   --clay-pale: #30201d;
   --ochre: #ffc55c;
@@ -109,49 +109,50 @@
 
 :root[data-theme="light"] {
   /* Daylight is the same tile system re-lit on porcelain. */
-  --ground: #eaf0f6;
-  --ground-alt: #e0e9f2;
+  --ground: #f5f5ef;
+  --ground-alt: #eeefe8;
   --surface: #ffffff;
-  --surface-muted: #eef3f9;
-  --surface-deep: #dee8f2;
+  --surface-muted: #f1f4ef;
+  --surface-deep: #e3ebe4;
 
-  --ink: #0a121b;
-  --ink-soft: #233445;
-  --ink-muted: #4b6075;
-  --ink-faint: #6a7f94;
+  --ink: #162c24;
+  --ink-soft: #30453d;
+  --ink-muted: #506359;
+  --ink-faint: #607067;
 
-  --rule: #ccd8e4;
-  --rule-strong: #9db1c5;
-  --rule-dark: #7289a0;
+  --rule: #d6ddd6;
+  --rule-strong: #9aada2;
+  --rule-dark: #73897b;
 
-  --field-cyan: #00c8e6;
-  --field-cobalt: #2346cc;
-  --field-lime: #b8e024;
-  --field-amber: #ffb020;
-  --field-magenta: #e0246f;
+  --field-cobalt: #315c4b;
+  --field-lime: #c5dfae;
+  --field-amber: #efbd70;
+  --field-magenta: #a53642;
 
-  --live: #007b99;
-  --live-hover: #00607a;
+  --field-cyan: #146148;
+  --on-cyan: #fff;
+  --live: #146148;
+  --live-hover: #104b39;
   --live-ink: #ffffff;
   --live-hover-ink: #ffffff;
-  --link: #007b99;
+  --link: #146148;
   --positive: #3d6b00;
   --attention: #9a5c00;
   --critical: #c01558;
-  --structure: #2346cc;
+  --structure: #315c4b;
 
-  --focus-ring: 0 0 0 3px #007b99;
+  --focus-ring: 0 0 0 3px #146148;
   --tile-shadow: 0 10px 28px rgba(10, 18, 27, 0.08);
 
-  --green-pale: #e0f7fb;
-  --green-line: #8bd5e4;
+  --green-pale: #e4f2ea;
+  --green-line: #a0c9b4;
   --clay: #b4492d;
   --clay-pale: #fbece7;
   --ochre: #8a5400;
   --ochre-pale: #fff3db;
   --red: #c01558;
   --red-pale: #fde8ef;
-  --color-accent: #007b99;
+  --color-accent: #146148;
 
   color-scheme: light;
   background: var(--ground);
