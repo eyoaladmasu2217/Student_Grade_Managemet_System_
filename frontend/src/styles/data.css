@@ -11,7 +11,7 @@
   width: 100%;
   min-width: 640px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
 }
@@ -26,9 +26,9 @@
 
 .data-table th {
   color: var(--ink-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
   background: var(--surface-muted);
   border-bottom: 2px solid var(--rule-strong);
@@ -39,11 +39,11 @@
   transition: background-color var(--duration-fast) ease;
 }
 
-.data-table tbody tr:hover {
+.data-table tbody tr:is(:hover, :focus-within) {
   background: var(--surface-muted);
 }
 
-.data-table tbody tr:hover td:first-child {
+.data-table tbody tr:is(:hover, :focus-within) td:first-child {
   box-shadow: inset 3px 0 0 var(--field-cyan);
 }
 
@@ -144,7 +144,7 @@
   border: 0;
   background: var(--surface-deep);
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.2;
@@ -205,7 +205,7 @@
   align-items: center;
   gap: 10px;
   color: var(--ink-muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.45;
 }
 
