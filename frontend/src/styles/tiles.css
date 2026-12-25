@@ -7,8 +7,6 @@
 }
 
 .live-tile {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
   --flip: 0deg;
   --tile-bg: var(--surface);
   --tile-ink: var(--ink);
@@ -62,7 +60,6 @@
 
 .live-tile:hover {
   border-color: var(--field-cyan);
-  transform: translateY(-3px);
 }
 
 .live-tile:focus-visible {
@@ -80,7 +77,7 @@
   height: 100%;
   min-height: 150px;
   transform-style: preserve-3d;
-  transform: rotateX(var(--tilt-x)) rotateY(calc(var(--tilt-y) + var(--flip)));
+  transform: rotateY(var(--flip));
   transition: transform 460ms var(--ease-out-expo);
 }
 
@@ -101,23 +98,6 @@
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-}
-
-.live-tile__front::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 28%;
-  background: var(--tile-ink);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.live-tile:hover .live-tile__front::after {
-  opacity: 0.08;
-  animation: motion-sweep 720ms var(--ease-out-expo) both;
 }
 
 .live-tile__back {
@@ -157,9 +137,7 @@
   transition: transform var(--duration-base) var(--ease-out-expo);
 }
 
-.live-tile:hover .live-tile__value {
-  transform: translateX(3px);
-}
+
 
 .live-tile__caption {
   opacity: 0.82;
