@@ -40,45 +40,24 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         Skip to sign in
       </a>
       <main className="login-layout">
-        <section className="login-aside" aria-label="About this workspace">
-          <div className="login-aside-inner">
-            <div className="login-brand">
-              <span className="login-brand-mark" aria-hidden="true">B</span>
-              <span>bits college</span>
-            </div>
-            <h1 className="login-aside-title">
-              grade records,<br />kept clear.
-            </h1>
-            <p className="login-aside-lead">
-              One console for academic administrators, instructors, and students
-              to move grades from entry to release with care.
-            </p>
-            <dl className="login-facts">
-              <div className="login-fact login-fact--cobalt">
-                <dt>administrator</dt>
-                <dd>Set up terms, courses, sections, and the grade scale.</dd>
-              </div>
-              <div className="login-fact login-fact--lime">
-                <dt>instructor</dt>
-                <dd>Record scores, release grades, and handle corrections.</dd>
-              </div>
-              <div className="login-fact login-fact--cyan">
-                <dt>student</dt>
-                <dd>See released results and acknowledge instructor feedback.</dd>
-              </div>
-            </dl>
-            <p className="login-aside-foot">BITS College — Academic services office</p>
+        <header className="login-aside">
+          <div className="login-brand">
+            <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M3 6Q12 4 20 10Q28 4 37 6V31Q28 29 20 35Q12 29 3 31ZM20 10V35M8 12L15 14M8 18L15 20M32 12L25 14M32 18L25 20" />
+            </svg>
+            BITS College
           </div>
-        </section>
+          <h1>Gradebook</h1>
+        </header>
 
         <section id="login-main" className="login-card" aria-labelledby="login-title" tabIndex={-1}>
           <div className="login-card-inner">
             <div className="login-toolbar">
               <ThemeToggle />
             </div>
-            <h2 id="login-title">sign in</h2>
+            <h2 id="login-title">Sign in</h2>
             <p className="login-description">
-              Use the college account provided by your administrator.
+              Enter your BITS College email and password.
             </p>
             <form className="form-stack" onSubmit={submit}>
               <label htmlFor="login-email">
@@ -91,7 +70,6 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
-                  autoFocus
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   required

@@ -6,6 +6,7 @@ import LoginPage from "./LoginPage";
 import PasswordChangeForm from "./PasswordChangeForm";
 import ScrollToTop from "./ScrollToTop";
 import ThemeToggle from "./ThemeToggle";
+import useScrollProgress from "./useScrollProgress";
 
 const AdminDashboard = lazy(() => import("./AdminDashboard"));
 const InstructorDashboard = lazy(() => import("./InstructorDashboard"));
@@ -63,6 +64,7 @@ export default function App() {
   const [activeHash, setActiveHash] = useState("");
   const accountRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const scrollProgress = useScrollProgress();
 
   useEffect(() => {
     const onHashChange = () => {
@@ -244,8 +246,8 @@ export default function App() {
             <a className="brand" href="/" aria-label="BITS College gradebook home">
               <span className="brand-mark" aria-hidden="true">B</span>
               <span className="brand-copy">
-                <strong>bits college</strong>
-                <small>grade console</small>
+                <strong>BITS College</strong>
+                <small>Gradebook</small>
               </span>
             </a>
             <button
@@ -366,6 +368,12 @@ export default function App() {
                   </button>
                 </div>
               )}
+            </div>
+            <div className="topbar-progress" aria-hidden="true">
+              <span
+                className={`topbar-progress__bar${scrollProgress > 0 ? " is-active" : ""}`}
+                style={{ transform: `scaleX(${scrollProgress})` }}
+              />
             </div>
           </header>
 

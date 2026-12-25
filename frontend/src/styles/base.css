@@ -1,4 +1,4 @@
-/* Foundation: porcelain ink on carbon, giant lowercase display, sharp focus. */
+/* Foundation: shared typography and keyboard focus. */
 
 * {
   box-sizing: border-box;
@@ -17,7 +17,7 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -41,8 +41,8 @@ h3,
 h4 {
   color: var(--ink);
   font-family: var(--display);
-  font-weight: 300;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -56,6 +56,11 @@ h2 {
   margin-bottom: var(--space-3);
   font-size: 1.45rem;
   line-height: 1.2;
+}
+
+h3, h4 {
+  font-family: var(--sans);
+  letter-spacing: 0;
 }
 
 h3 {
@@ -165,50 +170,5 @@ textarea:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-@media print {
-  body {
-    background: #fff;
-    color: #000;
-  }
-
-  .topbar,
-  .app-rail,
-  .admin-quick-nav,
-  .account-actions,
-  .theme-toggle,
-  .scroll-to-top,
-  .connection-banner,
-  .skip-link,
-  .primary-button,
-  .secondary-button,
-  .text-button,
-  .password-input__toggle {
-    display: none !important;
-  }
-
-  .app-shell {
-    width: 100%;
-    margin: 0;
-  }
-
-  .panel,
-  .student-grade-card,
-  .stat-card,
-  .notice-card,
-  .live-tile {
-    break-inside: avoid;
-    box-shadow: none;
-  }
-
-  .table-scroll {
-    overflow: visible;
-    border: 0;
-  }
-
-  .data-table {
-    min-width: 0;
   }
 }

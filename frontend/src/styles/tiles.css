@@ -7,8 +7,6 @@
 }
 
 .live-tile {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
   --flip: 0deg;
   --tile-bg: var(--surface);
   --tile-ink: var(--ink);
@@ -31,38 +29,13 @@
 }
 
 .live-tile--cyan {
-  --tile-bg: var(--field-cyan);
-  --tile-ink: var(--on-cyan);
-  --tile-border: var(--field-cyan);
-}
-
-.live-tile--cobalt {
-  --tile-bg: var(--field-cobalt);
-  --tile-ink: var(--on-cobalt);
-  --tile-border: var(--field-cobalt);
-}
-
-.live-tile--lime {
-  --tile-bg: var(--field-lime);
-  --tile-ink: var(--on-lime);
-  --tile-border: var(--field-lime);
-}
-
-.live-tile--amber {
-  --tile-bg: var(--field-amber);
-  --tile-ink: var(--on-amber);
-  --tile-border: var(--field-amber);
-}
-
-.live-tile--magenta {
-  --tile-bg: var(--field-magenta);
-  --tile-ink: var(--on-magenta);
-  --tile-border: var(--field-magenta);
+  --tile-bg: var(--green-pale);
+  --tile-ink: var(--live);
+  --tile-border: var(--green-line);
 }
 
 .live-tile:hover {
   border-color: var(--field-cyan);
-  transform: translateY(-3px);
 }
 
 .live-tile:focus-visible {
@@ -75,12 +48,12 @@
 
 .live-tile__inner {
   position: relative;
-  display: block;
+  display: grid;
   width: 100%;
   height: 100%;
   min-height: 150px;
   transform-style: preserve-3d;
-  transform: rotateX(var(--tilt-x)) rotateY(calc(var(--tilt-y) + var(--flip)));
+  transform: rotateY(var(--flip));
   transition: transform 460ms var(--ease-out-expo);
 }
 
@@ -89,8 +62,9 @@
 }
 
 .live-tile__face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -101,23 +75,6 @@
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-}
-
-.live-tile__front::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 28%;
-  background: var(--tile-ink);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.live-tile:hover .live-tile__front::after {
-  opacity: 0.08;
-  animation: motion-sweep 720ms var(--ease-out-expo) both;
 }
 
 .live-tile__back {
@@ -135,13 +92,12 @@
 .live-tile__label,
 .live-tile__caption,
 .live-tile__cue--back {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .live-tile__label {
-  text-transform: lowercase;
   opacity: 0.85;
 }
 
@@ -150,16 +106,14 @@
   margin-top: auto;
   font-family: var(--display);
   font-size: clamp(2rem, 3vw, 2.9rem);
-  font-weight: 200;
+  font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 0.95;
   font-variant-numeric: tabular-nums;
   transition: transform var(--duration-base) var(--ease-out-expo);
 }
 
-.live-tile:hover .live-tile__value {
-  transform: translateX(3px);
-}
+
 
 .live-tile__caption {
   opacity: 0.82;
@@ -185,7 +139,6 @@
 
 .live-tile__cue--back {
   opacity: 0.72;
-  text-transform: lowercase;
 }
 
 /* Connected workflow line: a route from setup through release to review. */
@@ -267,7 +220,6 @@
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  text-transform: lowercase;
   white-space: nowrap;
   color: var(--ink-soft);
 }

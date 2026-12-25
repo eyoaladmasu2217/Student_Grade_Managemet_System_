@@ -1,4 +1,4 @@
-import { CSSProperties, PointerEvent, useCallback, useRef, useState } from "react";
+import { CSSProperties, useState } from "react";
 import AnimatedNumber from "./AnimatedNumber";
 import { TileTone, toneForPosition } from "./tileData";
 
@@ -12,10 +12,6 @@ interface LiveTileProps {
   onActivate?: () => void;
 }
 
-/**
- * A flat color field that tilts toward the pointer and flips to reveal its detail.
- * Both faces stay in the accessibility tree only on the visible side via aria-hidden.
- */
 export default function LiveTile({
   label,
   value,
@@ -26,26 +22,7 @@ export default function LiveTile({
   onActivate,
 }: LiveTileProps) {
   const [flipped, setFlipped] = useState(false);
-  const tileRef = useRef<HTMLButtonElement>(null);
   const resolvedTone = toneForPosition(index, tone);
-
-  const handlePointerMove = useCallback((event: PointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    event.currentTarget.style.setProperty("--tilt-y", `${x * 7}deg`);
-    event.currentTarget.style.setProperty("--tilt-x", `${-y * 7}deg`);
-  }, []);
-
-  const resetTilt = useCallback(() => {
-    const node = tileRef.current;
-    if (!node) return;
-    node.style.setProperty("--tilt-y", "0deg");
-    node.style.setProperty("--tilt-x", "0deg");
-  }, []);
 
   function toggle() {
     setFlipped((current) => !current);
@@ -54,13 +31,10 @@ export default function LiveTile({
 
   return (
     <button
-      ref={tileRef}
       type="button"
       className={`live-tile live-tile--${resolvedTone}${flipped ? " is-flipped" : ""}`}
       style={{ "--tile-stagger": `${Math.min(index, 6) * 45}ms` } as CSSProperties}
       onClick={toggle}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetTilt}
       aria-expanded={flipped}
       aria-label={`${label}: ${value}. ${flipped ? detail : "Activate for detail."}`}
     >

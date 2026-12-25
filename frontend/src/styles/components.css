@@ -11,7 +11,7 @@
   padding: 10px 20px;
   border: 1px solid transparent;
   border-radius: 0;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.2;
@@ -28,7 +28,6 @@
 .primary-button:hover:not(:disabled) {
   background: var(--live-hover);
   color: var(--live-hover-ink);
-  transform: translateY(-2px);
 }
 
 .primary-button:active:not(:disabled) {
@@ -51,7 +50,6 @@
   border-color: var(--field-cyan);
   color: var(--live);
   background: var(--surface-muted);
-  transform: translateY(-1px);
 }
 
 .secondary-button:active:not(:disabled) {
@@ -61,7 +59,7 @@
 .secondary-button--compact {
   min-height: 34px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .text-button {
@@ -70,7 +68,7 @@
   border: 0;
   background: transparent;
   color: var(--link);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -97,7 +95,7 @@
 .field-hint {
   margin: 6px 0 0;
   color: var(--ink-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -105,7 +103,7 @@ label {
   display: grid;
   gap: 7px;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -120,7 +118,7 @@ textarea {
   border-radius: 0;
   background: var(--surface-muted);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.4;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
@@ -188,7 +186,7 @@ select {
   border-radius: 0;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   transform: translateY(-50%);
 }
@@ -231,14 +229,14 @@ select {
 .category-info {
   margin: 0;
   color: var(--ink-muted);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .cell-error {
   display: block;
   margin-top: 6px;
   color: var(--critical);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.45;
 }
 
@@ -272,7 +270,6 @@ select {
   border-color: var(--field-cyan);
   background: var(--field-cyan);
   color: var(--on-cyan);
-  transform: translateY(-2px);
 }
 
 .theme-toggle:active {
@@ -302,7 +299,7 @@ select {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .password-strength__label {
@@ -344,7 +341,7 @@ select {
   align-items: flex-start;
   gap: 8px;
   color: var(--ink-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
