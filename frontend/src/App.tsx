@@ -246,8 +246,8 @@ export default function App() {
             <a className="brand" href="/" aria-label="BITS College gradebook home">
               <span className="brand-mark" aria-hidden="true">B</span>
               <span className="brand-copy">
-                <strong>bits college</strong>
-                <small>grade console</small>
+                <strong>BITS College</strong>
+                <small>Gradebook</small>
               </span>
             </a>
             <button

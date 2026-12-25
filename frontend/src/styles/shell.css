@@ -78,7 +78,6 @@
 }
 
 .brand {
-  animation: motion-slide-left var(--duration-slow) var(--ease-out-expo) both;
 }
 
 .brand:hover .brand-copy strong {
@@ -108,7 +107,6 @@
 .brand-copy strong,
 .brand-copy small {
   display: block;
-  text-transform: lowercase;
 }
 
 .brand-copy strong {
@@ -154,29 +152,17 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
-  text-transform: lowercase;
-  animation: motion-slide-left 340ms var(--ease-out-expo) var(--motion-delay, 0ms) both;
   transition: background-color var(--duration-fast) ease,
     border-color var(--duration-fast) ease, color var(--duration-fast) ease,
     padding-left var(--duration-fast) var(--ease-out-expo);
 }
 
-.rail-nav__link:nth-child(2) { --motion-delay: 40ms; }
-.rail-nav__link:nth-child(3) { --motion-delay: 80ms; }
-.rail-nav__link:nth-child(4) { --motion-delay: 120ms; }
-.rail-nav__link:nth-child(5) { --motion-delay: 160ms; }
-.rail-nav__link:nth-child(6) { --motion-delay: 200ms; }
-.rail-nav__link:nth-child(7) { --motion-delay: 240ms; }
-.rail-nav__link:nth-child(8) { --motion-delay: 280ms; }
-.rail-nav__link:nth-child(9) { --motion-delay: 320ms; }
-.rail-nav__link:nth-child(10) { --motion-delay: 360ms; }
 
 .rail-nav__link:hover,
 .rail-nav__link[aria-current="location"] {
   border-left-color: var(--field-cyan);
-  background: var(--surface);
-  color: var(--ink);
-  padding-left: 24px;
+  background: var(--green-pale);
+  color: var(--live);
 }
 
 .rail-foot {
@@ -256,7 +242,6 @@
   font-weight: 200;
   letter-spacing: -0.04em;
   line-height: 1;
-  text-transform: lowercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -322,7 +307,6 @@
 .account-details small {
   color: var(--ink-muted);
   font-size: 10.5px;
-  text-transform: lowercase;
 }
 
 .account-chevron {
@@ -471,7 +455,6 @@
 }
 
 .notice-card h1 {
-  text-transform: lowercase;
 }
 
 .notice-card p {
