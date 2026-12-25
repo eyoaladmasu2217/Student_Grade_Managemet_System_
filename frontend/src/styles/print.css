@@ -1,0 +1,68 @@
+@media print {
+  :root,
+  :root[data-theme] {
+    --ground: white;
+    --ground-alt: white;
+    --surface: white;
+    --surface-muted: white;
+    --surface-deep: white;
+    --ink: black;
+    --ink-soft: #222;
+    --ink-muted: #333;
+    --ink-faint: #444;
+    --live: black;
+    --green-pale: white;
+    color-scheme: light;
+  }
+
+  .app-frame {
+    display: block;
+  }
+
+  .live-tile__cue {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .topbar,
+  .app-rail,
+  .admin-quick-nav,
+  .account-actions,
+  .theme-toggle,
+  .scroll-to-top,
+  .connection-banner,
+  .skip-link,
+  .primary-button,
+  .secondary-button,
+  .text-button,
+  .password-input__toggle {
+    display: none !important;
+  }
+
+  .app-shell {
+    width: 100%;
+    margin: 0;
+  }
+
+  .panel,
+  .student-grade-card,
+  .stat-card,
+  .notice-card,
+  .live-tile {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .table-scroll {
+    overflow: visible;
+    border: 0;
+  }
+
+  .data-table {
+    min-width: 0;
+  }
+}
