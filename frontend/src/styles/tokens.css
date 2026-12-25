@@ -40,9 +40,9 @@
   --critical: #ff6b8f;
   --structure: var(--field-cobalt);
 
-  --display: "Manrope", "Segoe UI", sans-serif;
-  --sans: "Manrope", "Segoe UI", sans-serif;
-  --serif: "Manrope", "Segoe UI", sans-serif;
+  --display: "Source Serif 4", Georgia, serif;
+  --sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
 
   --space-1: 4px;
   --space-2: 8px;
