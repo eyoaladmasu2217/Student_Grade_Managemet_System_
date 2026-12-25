@@ -1,4 +1,4 @@
-﻿/* Workspace frame: oversized lowercase display, flat sheets, measured rhythm. */
+﻿/* Workspace frame: record headings, flat sheets, measured rhythm. */
 
 .dashboard-layout {
   display: grid;
@@ -13,8 +13,8 @@
   align-items: end;
   gap: 24px;
   padding-bottom: 18px;
-  border-bottom: 2px solid var(--field-cyan);
-  overflow: clip;
+  border-bottom: 1px solid var(--rule-strong);
+  overflow-wrap: anywhere;
   animation: motion-rise var(--duration-slow) var(--ease-out-expo) both;
 }
 
@@ -25,11 +25,10 @@
 .dashboard-heading h1 {
   margin-bottom: 10px;
   font-family: var(--display);
-  font-size: clamp(2.2rem, 5.4vw, 5rem);
-  font-weight: 200;
-  letter-spacing: -0.05em;
-  line-height: 0.94;
-  text-transform: lowercase;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -95,7 +94,6 @@
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
-  text-transform: lowercase;
   transition: background-color var(--duration-fast) ease,
     color var(--duration-fast) ease, border-color var(--duration-fast) ease,
     transform var(--duration-fast) var(--ease-out-expo);
@@ -240,7 +238,6 @@
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   font-weight: 300;
   letter-spacing: -0.04em;
-  text-transform: lowercase;
 }
 
 .empty-panel {
