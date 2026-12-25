@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path stroke="#83b69b" d="M0 0V6"/>
+    </pattern>
+    <g id="tree" fill="#0b312a">
+      <path d="M0 0Q-22 -32 0 -142Q22 -32 0 0"/>
+      <path stroke="#0b312a" stroke-width="4" d="M0 -40V16"/>
+    </g>
+  </defs>
+  <circle cx="508" cy="139" r="85" fill="#ebce8d"/>
+  <path fill="#619881" d="M0 144L88 168 189 126 240 140 312 112 362 127 431 156 467 149 537 181 644 122 720 109V420H0Z"/>
+  <path fill="#336f5c" d="M0 111L67 128 120 164 158 161 293 221 371 207 442 175 521 195 720 152V420H0Z"/>
+  <path fill="url(#hatch)" d="M0 111L67 128 120 164 158 161 293 221 0 332Z"/>
+  <path fill="#174f42" d="M0 300Q170 199 306 241T720 181V420H0Z"/>
+  <path fill="#0b312a" d="M0 240Q116 251 264 327T720 262V420H0Z"/>
+  <use href="#tree" x="99" y="281"/>
+  <use href="#tree" transform="translate(133 291) scale(.72)"/>
+  <use href="#tree" transform="translate(639 311) scale(.56)"/>
+  <path fill="none" stroke="#eddcb4" stroke-width="2" d="M265 62q10 -2 16 5q4 -9 15 -10M308 41q7 -1 12 4q4 -7 11 -7"/>
+</svg>

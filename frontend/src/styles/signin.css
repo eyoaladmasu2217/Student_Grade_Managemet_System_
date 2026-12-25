@@ -8,7 +8,7 @@
 
 .login-aside {
   padding: 8vh 5vw;
-  background: #103f34;
+  background: #103f34 url("/highlands.svg") no-repeat bottom / 100% min(46vh, 27vw);
   color: #faf6e6;
 }
 
@@ -82,6 +82,8 @@
 
   .login-aside {
     padding: 24px 7vw;
+    background-size: 44% auto;
+    background-position: right bottom;
   }
 
   .login-aside h1 {
