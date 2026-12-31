@@ -11,7 +11,7 @@ from app.grade_math import (
     calculate_grades_for_students,
     load_scores_for_students,
 )
-from app.gradebook import require_category_manager, require_section_manager
+from app.gradebook import require_section_manager
 from app.grade_scale import letter_grade_from, load_grade_bands
 
 router = APIRouter(tags=["scores"])
@@ -76,17 +76,21 @@ def record_score(
     connection.execute("BEGIN IMMEDIATE")
     assessment = connection.execute(
         """
-        SELECT assessments.id, assessments.max_points, assessment_categories.id AS category_id,
-               assessment_categories.section_id
+        SELECT assessments.id, assessments.max_points, assessments.category_id,
+               assessment_categories.section_id, sections.instructor_id
         FROM assessments
         JOIN assessment_categories ON assessment_categories.id = assessments.category_id
+        JOIN sections ON sections.id = assessment_categories.section_id
         WHERE assessments.id = ?
         """,
         (assessment_id,),
     ).fetchone()
     if assessment is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Assessment not found")
-    require_category_manager(connection, assessment["category_id"], user)
+    if user["role"] != "admin" and (
+        user["role"] != "instructor" or assessment["instructor_id"] != user["id"]
+    ):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient permissions")
 
     if payload.points > assessment["max_points"]:
         raise HTTPException(
@@ -105,7 +109,7 @@ def record_score(
 
     enrollment = connection.execute(
         """
-        SELECT id FROM enrollments
+        SELECT 1 FROM enrollments
         WHERE section_id = ? AND student_id = ? AND status = 'active'
         """,
         (assessment["section_id"], student_id),
@@ -129,18 +133,14 @@ def record_score(
         (assessment_id, student_id, payload.points, user["id"], updated_at),
     )
     connection.commit()
-    row = connection.execute(
-        """
-        SELECT assessment_scores.assessment_id, assessment_scores.student_id,
-               assessment_scores.points, assessments.max_points,
-               assessment_scores.updated_by, assessment_scores.updated_at
-        FROM assessment_scores
-        JOIN assessments ON assessments.id = assessment_scores.assessment_id
-        WHERE assessment_scores.assessment_id = ? AND assessment_scores.student_id = ?
-        """,
-        (assessment_id, student_id),
-    ).fetchone()
-    return ScoreResponse(**dict(row))
+    return ScoreResponse(
+        assessment_id=assessment_id,
+        student_id=student_id,
+        points=payload.points,
+        max_points=assessment["max_points"],
+        updated_by=user["id"],
+        updated_at=updated_at,
+    )
 
 
 @router.get(
