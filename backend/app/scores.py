@@ -11,7 +11,7 @@ from app.grade_math import (
     calculate_grades_for_students,
     load_scores_for_students,
 )
-from app.gradebook import require_section_manager
+from app.gradebook import require_category_manager, require_section_manager
 from app.grade_scale import letter_grade_from, load_grade_bands
 
 router = APIRouter(tags=["scores"])
@@ -76,21 +76,17 @@ def record_score(
     connection.execute("BEGIN IMMEDIATE")
     assessment = connection.execute(
         """
-        SELECT assessments.id, assessments.max_points, assessments.category_id,
-               assessment_categories.section_id, sections.instructor_id
+        SELECT assessments.id, assessments.max_points, assessment_categories.id AS category_id,
+               assessment_categories.section_id
         FROM assessments
         JOIN assessment_categories ON assessment_categories.id = assessments.category_id
-        JOIN sections ON sections.id = assessment_categories.section_id
         WHERE assessments.id = ?
         """,
         (assessment_id,),
     ).fetchone()
     if assessment is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Assessment not found")
-    if user["role"] != "admin" and (
-        user["role"] != "instructor" or assessment["instructor_id"] != user["id"]
-    ):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient permissions")
+    require_category_manager(connection, assessment["category_id"], user)
 
     if payload.points > assessment["max_points"]:
         raise HTTPException(
