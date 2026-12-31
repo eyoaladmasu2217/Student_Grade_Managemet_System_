@@ -190,6 +190,8 @@ def initialize_database() -> None:
 
             CREATE INDEX IF NOT EXISTS enrollments_student_id_idx
                 ON enrollments(student_id, status);
+            CREATE INDEX IF NOT EXISTS enrollments_section_status_idx
+                ON enrollments(section_id, status, student_id);
 
             CREATE TABLE IF NOT EXISTS assessment_categories (
                 id INTEGER PRIMARY KEY,
@@ -401,6 +403,7 @@ def initialize_database() -> None:
         sidecar = Path(str(DATABASE_PATH) + suffix)
         if sidecar.exists():
             _restrict_permissions(sidecar, 0o600)
+
 
 
 
