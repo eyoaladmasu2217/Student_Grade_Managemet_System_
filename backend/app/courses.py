@@ -280,10 +280,10 @@ def get_section(
     user: Annotated[sqlite3.Row, Depends(get_current_user)],
     connection: Annotated[sqlite3.Connection, Depends(get_db)],
 ) -> SectionResponse:
-    exists = connection.execute("SELECT id FROM sections WHERE id = ?", (section_id,)).fetchone()
+    row = _section_for_user(connection, section_id, user)
+    if row is not None:
+        return SectionResponse(**dict(row))
+    exists = connection.execute("SELECT 1 FROM sections WHERE id = ?", (section_id,)).fetchone()
     if exists is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Section not found")
-    row = _section_for_user(connection, section_id, user)
-    if row is None:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient permissions")
-    return SectionResponse(**dict(row))
+    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient permissions")
