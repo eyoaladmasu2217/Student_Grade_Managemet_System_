@@ -50,7 +50,7 @@ async def limit_request_body(
             return _too_large(request, limit)
         if length > limit:
             return _too_large(request, limit)
-
-    if len(await request.body()) > limit:
+    elif len(await request.body()) > limit:
         return _too_large(request, limit)
+
     return await call_next(request)
