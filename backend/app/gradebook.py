@@ -84,12 +84,21 @@ def require_category_manager(
     user: sqlite3.Row,
 ) -> sqlite3.Row:
     category = connection.execute(
-        "SELECT id, section_id FROM assessment_categories WHERE id = ?",
+        """
+        SELECT assessment_categories.id, assessment_categories.section_id,
+               sections.instructor_id
+        FROM assessment_categories
+        JOIN sections ON sections.id = assessment_categories.section_id
+        WHERE assessment_categories.id = ?
+        """,
         (category_id,),
     ).fetchone()
     if category is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Category not found")
-    require_section_manager(connection, category["section_id"], user)
+    if user["role"] != "admin" and (
+        user["role"] != "instructor" or category["instructor_id"] != user["id"]
+    ):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient permissions")
     return category
 
 
