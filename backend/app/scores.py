@@ -105,7 +105,7 @@ def record_score(
 
     enrollment = connection.execute(
         """
-        SELECT id FROM enrollments
+        SELECT 1 FROM enrollments
         WHERE section_id = ? AND student_id = ? AND status = 'active'
         """,
         (assessment["section_id"], student_id),
@@ -129,18 +129,14 @@ def record_score(
         (assessment_id, student_id, payload.points, user["id"], updated_at),
     )
     connection.commit()
-    row = connection.execute(
-        """
-        SELECT assessment_scores.assessment_id, assessment_scores.student_id,
-               assessment_scores.points, assessments.max_points,
-               assessment_scores.updated_by, assessment_scores.updated_at
-        FROM assessment_scores
-        JOIN assessments ON assessments.id = assessment_scores.assessment_id
-        WHERE assessment_scores.assessment_id = ? AND assessment_scores.student_id = ?
-        """,
-        (assessment_id, student_id),
-    ).fetchone()
-    return ScoreResponse(**dict(row))
+    return ScoreResponse(
+        assessment_id=assessment_id,
+        student_id=student_id,
+        points=payload.points,
+        max_points=assessment["max_points"],
+        updated_by=user["id"],
+        updated_at=updated_at,
+    )
 
 
 @router.get(

@@ -36,14 +36,18 @@ def enroll_student(
     connection: Annotated[sqlite3.Connection, Depends(get_db)],
 ) -> EnrollmentResponse:
     section = connection.execute(
-        "SELECT id FROM sections WHERE id = ?",
+        "SELECT 1 FROM sections WHERE id = ?",
         (section_id,),
     ).fetchone()
     if section is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Section not found")
 
     student = connection.execute(
-        "SELECT id FROM users WHERE id = ? AND role = 'student' AND is_active = 1",
+        """
+        SELECT id, full_name, email
+        FROM users
+        WHERE id = ? AND role = 'student' AND is_active = 1
+        """,
         (payload.student_id,),
     ).fetchone()
     if student is None:
@@ -66,18 +70,14 @@ def enroll_student(
             ) from error
         raise
 
-    row = connection.execute(
-        """
-        SELECT enrollments.id, enrollments.section_id, enrollments.student_id,
-               users.full_name AS student_name, users.email AS student_email,
-               enrollments.status
-        FROM enrollments
-        JOIN users ON users.id = enrollments.student_id
-        WHERE enrollments.id = ?
-        """,
-        (cursor.lastrowid,),
-    ).fetchone()
-    return EnrollmentResponse(**dict(row))
+    return EnrollmentResponse(
+        id=cursor.lastrowid,
+        section_id=section_id,
+        student_id=student["id"],
+        student_name=student["full_name"],
+        student_email=student["email"],
+        status="active",
+    )
 
 
 @router.get(

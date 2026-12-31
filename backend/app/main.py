@@ -5,6 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.status import HTTP_422_UNPROCESSABLE_CONTENT
 
 from app.academic import router as academic_router
@@ -85,6 +86,7 @@ def create_app() -> FastAPI:
     )
     api.middleware("http")(validate_request_origin)
     api.middleware("http")(add_security_headers)
+    api.add_middleware(GZipMiddleware, minimum_size=500)
 
     api.include_router(auth_router)
     api.include_router(health_router)

@@ -87,6 +87,7 @@ def create_user(
     administrator: Annotated[sqlite3.Row, Depends(require_roles("admin"))],
     connection: Annotated[sqlite3.Connection, Depends(get_db)],
 ) -> UserResponse:
+    email = str(payload.email).strip().lower()
     try:
         cursor = connection.execute(
             """
@@ -94,7 +95,7 @@ def create_user(
             VALUES (?, ?, ?, ?)
             """,
             (
-                str(payload.email).strip().lower(),
+                email,
                 payload.full_name,
                 hash_password(payload.password),
                 payload.role,
@@ -109,18 +110,21 @@ def create_user(
             ) from error
         raise
 
-    row = connection.execute(
-        "SELECT id, email, full_name, role, is_active FROM users WHERE id = ?",
-        (cursor.lastrowid,),
-    ).fetchone()
+    user_id = int(cursor.lastrowid)
     log_security_event(
         "user_created",
         "success",
         administrator_id=administrator["id"],
-        user_id=row["id"],
-        role=row["role"],
+        user_id=user_id,
+        role=payload.role,
     )
-    return UserResponse(**dict(row))
+    return UserResponse(
+        id=user_id,
+        email=email,
+        full_name=payload.full_name,
+        role=payload.role,
+        is_active=True,
+    )
 
 
 class UserActiveInput(BaseModel):
@@ -136,7 +140,8 @@ def set_user_active(
 ) -> UserResponse:
     connection.execute("BEGIN IMMEDIATE")
     target = connection.execute(
-        "SELECT id, is_active FROM users WHERE id = ?", (user_id,)
+        "SELECT id, email, full_name, role, is_active FROM users WHERE id = ?",
+        (user_id,),
     ).fetchone()
     if target is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
@@ -161,10 +166,6 @@ def set_user_active(
         connection.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
     connection.commit()
 
-    row = connection.execute(
-        "SELECT id, email, full_name, role, is_active FROM users WHERE id = ?",
-        (user_id,),
-    ).fetchone()
     log_security_event(
         "account_status_changed",
         "success",
@@ -172,4 +173,10 @@ def set_user_active(
         user_id=user_id,
         is_active=payload.is_active,
     )
-    return UserResponse(**dict(row))
+    return UserResponse(
+        id=target["id"],
+        email=target["email"],
+        full_name=target["full_name"],
+        role=target["role"],
+        is_active=payload.is_active,
+    )

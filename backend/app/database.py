@@ -1,4 +1,4 @@
-import logging
+﻿import logging
 import os
 import sqlite3
 from collections.abc import Iterator
@@ -17,6 +17,8 @@ DATABASE_PATH = Path(
     )
 )
 
+_PERMISSIONS_VERIFIED_PATH: str | None = None
+
 
 def _restrict_permissions(path: Path, mode: int) -> None:
     try:
@@ -25,20 +27,39 @@ def _restrict_permissions(path: Path, mode: int) -> None:
         logger.warning("Could not restrict permissions on %s: %s", path.name, error)
 
 
-def connect() -> sqlite3.Connection:
+def _ensure_storage_permissions(*, include_db: bool = False) -> None:
+    global _PERMISSIONS_VERIFIED_PATH
+    db_key = str(DATABASE_PATH)
+    if _PERMISSIONS_VERIFIED_PATH == db_key:
+        return
     DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
     _restrict_permissions(DATABASE_PATH.parent, 0o700)
-    connection = sqlite3.connect(DATABASE_PATH, timeout=10, check_same_thread=False)
-    _restrict_permissions(DATABASE_PATH, 0o600)
-    for suffix in ("-wal", "-shm"):
-        sidecar = Path(str(DATABASE_PATH) + suffix)
-        if sidecar.exists():
-            _restrict_permissions(sidecar, 0o600)
+    if include_db and DATABASE_PATH.exists():
+        _restrict_permissions(DATABASE_PATH, 0o600)
+        for suffix in ("-wal", "-shm"):
+            sidecar = Path(str(DATABASE_PATH) + suffix)
+            if sidecar.exists():
+                _restrict_permissions(sidecar, 0o600)
+        _PERMISSIONS_VERIFIED_PATH = str(DATABASE_PATH)
+
+
+def connect() -> sqlite3.Connection:
+    _ensure_storage_permissions()
+    connection = sqlite3.connect(
+        DATABASE_PATH,
+        timeout=10,
+        check_same_thread=False,
+        cached_statements=128,
+    )
+    _ensure_storage_permissions(include_db=True)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     connection.execute("PRAGMA journal_mode = WAL")
     connection.execute("PRAGMA synchronous = NORMAL")
     connection.execute("PRAGMA busy_timeout = 10000")
+    connection.execute("PRAGMA temp_store = MEMORY")
+    connection.execute("PRAGMA cache_size = -64000")
+    connection.execute("PRAGMA mmap_size = 134217728")
     return connection
 
 
@@ -47,41 +68,48 @@ def get_db() -> Iterator[sqlite3.Connection]:
     try:
         yield connection
     finally:
+        try:
+            connection.execute("PRAGMA optimize")
+        except sqlite3.Error:
+            pass
         connection.close()
+
+
+def _legacy_timestamp(value: datetime) -> str:
+    return value.strftime("%Y-%m-%dT%H:%M:%fZ")
 
 
 def purge_expired_sessions() -> int:
     now = datetime.now(timezone.utc)
+    idle_cutoff = now - SESSION_IDLE_TIMEOUT
+    now_iso = now.isoformat()
+    now_legacy = _legacy_timestamp(now)
+    idle_iso = idle_cutoff.isoformat()
+    idle_legacy = _legacy_timestamp(idle_cutoff)
     with closing(connect()) as connection:
-        cursor = connection.execute(
-            "DELETE FROM sessions WHERE expires_at <= ?", (now.isoformat(),)
-        )
-        removed = cursor.rowcount
-        cursor = connection.execute(
-            "DELETE FROM sessions WHERE expires_at <= ?",
-            (now.strftime("%Y-%m-%dT%H:%M:%fZ"),),
-        )
-        removed += cursor.rowcount
-        idle_cutoff = now - SESSION_IDLE_TIMEOUT
         cursor = connection.execute(
             """
             DELETE FROM sessions
-            WHERE last_seen_at < ? OR last_seen_at < ?
-               OR (last_seen_at IS NULL AND (created_at < ? OR created_at < ?))
+            WHERE expires_at <= ?
+               OR expires_at <= ?
+               OR last_seen_at < ?
+               OR last_seen_at < ?
+               OR (
+                    last_seen_at IS NULL
+                    AND (created_at < ? OR created_at < ?)
+               )
             """,
-            (
-                idle_cutoff.isoformat(),
-                idle_cutoff.strftime("%Y-%m-%dT%H:%M:%fZ"),
-                idle_cutoff.isoformat(),
-                idle_cutoff.strftime("%Y-%m-%dT%H:%M:%fZ"),
-            ),
+            (now_iso, now_legacy, idle_iso, idle_legacy, idle_iso, idle_legacy),
         )
-        removed += cursor.rowcount
+        removed = cursor.rowcount
         connection.commit()
     return removed
 
 
 def initialize_database() -> None:
+    global _PERMISSIONS_VERIFIED_PATH
+    _PERMISSIONS_VERIFIED_PATH = None
+    _ensure_storage_permissions()
     with closing(connect()) as connection:
         connection.executescript(
             """
@@ -162,6 +190,10 @@ def initialize_database() -> None:
 
             CREATE INDEX IF NOT EXISTS enrollments_student_id_idx
                 ON enrollments(student_id, status);
+            CREATE INDEX IF NOT EXISTS enrollments_section_status_idx
+                ON enrollments(section_id, status, student_id);
+            CREATE INDEX IF NOT EXISTS enrollments_status_idx
+                ON enrollments(status);
 
             CREATE TABLE IF NOT EXISTS assessment_categories (
                 id INTEGER PRIMARY KEY,
@@ -368,3 +400,19 @@ def initialize_database() -> None:
             [("A", 90), ("B", 80), ("C", 70), ("D", 60), ("F", 0)],
         )
         connection.commit()
+    _restrict_permissions(DATABASE_PATH, 0o600)
+    for suffix in ("-wal", "-shm"):
+        sidecar = Path(str(DATABASE_PATH) + suffix)
+        if sidecar.exists():
+            _restrict_permissions(sidecar, 0o600)
+
+    try:
+        from app.grade_scale import invalidate_grade_bands_cache
+
+        invalidate_grade_bands_cache()
+    except Exception:
+        pass
+
+
+
+

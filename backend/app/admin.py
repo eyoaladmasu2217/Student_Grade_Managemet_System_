@@ -38,8 +38,8 @@ def get_admin_stats(
     row = connection.execute(
         """
         SELECT
-            (SELECT COUNT(*) FROM users) AS users,
-            (SELECT COUNT(*) FROM users WHERE is_active = 1) AS active_users,
+            user_stats.users,
+            user_stats.active_users,
             (SELECT COUNT(*) FROM courses) AS courses,
             (SELECT COUNT(*) FROM sections) AS sections,
             (SELECT COUNT(*) FROM enrollments WHERE status = 'active') AS enrollments_active,
@@ -47,6 +47,12 @@ def get_admin_stats(
             (SELECT COUNT(*) FROM sections s WHERE NOT EXISTS (
                 SELECT 1 FROM section_releases r WHERE r.section_id = s.id
             )) AS unreleased_sections
+        FROM (
+            SELECT
+                COUNT(*) AS users,
+                COALESCE(SUM(CASE WHEN is_active = 1 THEN 1 ELSE 0 END), 0) AS active_users
+            FROM users
+        ) AS user_stats
         """
     ).fetchone()
     return AdminStatsResponse(**dict(row))
