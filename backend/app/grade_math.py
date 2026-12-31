@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class GradeSummary:
     weighted_points: float
     graded_weight: float
@@ -13,29 +13,39 @@ class GradeSummary:
     is_complete: bool
 
 
+_EMPTY_SUMMARY = GradeSummary(
+    weighted_points=0.0,
+    graded_weight=0.0,
+    current_percentage=None,
+    final_percentage=None,
+    is_complete=False,
+)
+
+
 def _summary_from(categories: Sequence[sqlite3.Row]) -> GradeSummary:
-    total_weight = sum(row["weight"] for row in categories)
+    if not categories:
+        return _EMPTY_SUMMARY
+
+    total_weight = 0.0
     weighted_points = 0.0
     graded_weight = 0.0
-    all_assessments_scored = bool(categories)
+    all_assessments_scored = True
 
     for category in categories:
-        if category["scored_count"] > 0 and category["scored_max_points"] > 0:
-            category_fraction = category["earned_points"] / category["scored_max_points"]
-            weighted_points += category_fraction * category["weight"]
-            graded_weight += category["weight"]
-        if (
-            category["assessment_count"] == 0
-            or category["scored_count"] != category["assessment_count"]
-        ):
+        weight = category["weight"]
+        total_weight += weight
+        scored_count = category["scored_count"]
+        assessment_count = category["assessment_count"]
+        scored_max_points = category["scored_max_points"]
+        if scored_count > 0 and scored_max_points > 0:
+            weighted_points += (category["earned_points"] / scored_max_points) * weight
+            graded_weight += weight
+        if assessment_count == 0 or scored_count != assessment_count:
             all_assessments_scored = False
 
-    weights_total_one_hundred = math.isclose(total_weight, 100.0, abs_tol=0.000001)
-    is_complete = weights_total_one_hundred and all_assessments_scored
+    is_complete = math.isclose(total_weight, 100.0, abs_tol=0.000001) and all_assessments_scored
     current_percentage = (
-        round(weighted_points / graded_weight * 100, 2)
-        if graded_weight > 0
-        else None
+        round((weighted_points / graded_weight) * 100, 2) if graded_weight > 0 else None
     )
     final_percentage = round(weighted_points, 2) if is_complete else None
     return GradeSummary(
@@ -119,6 +129,7 @@ def load_scores_for_students(
 ) -> dict[int, dict[int, float]]:
     if not student_ids:
         return {}
+
     placeholders = ", ".join("(?)" for _ in student_ids)
     rows = connection.execute(
         f"""
@@ -134,9 +145,7 @@ def load_scores_for_students(
         """,
         (*student_ids, section_id),
     ).fetchall()
-    scores: dict[int, dict[int, float]] = {
-        student_id: {} for student_id in student_ids
-    }
+    scores: dict[int, dict[int, float]] = {student_id: {} for student_id in student_ids}
     for row in rows:
         scores[row["student_id"]][row["assessment_id"]] = row["points"]
     return scores
@@ -149,6 +158,7 @@ def calculate_grades_for_students(
 ) -> dict[int, GradeSummary]:
     if not student_ids:
         return {}
+
     placeholders = ", ".join("(?)" for _ in student_ids)
     rows = connection.execute(
         f"""
@@ -179,4 +189,4 @@ def calculate_grades_for_students(
     grouped: dict[int, list[sqlite3.Row]] = {student_id: [] for student_id in student_ids}
     for row in rows:
         grouped[row["student_id"]].append(row)
-    return {student_id: _summary_from(group) for student_id, group in grouped.items()}
+    return {student_id: _summary_from(grouped[student_id]) for student_id in student_ids}
