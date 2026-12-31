@@ -130,11 +130,18 @@ def get_current_user(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session has expired")
 
     if now - last_seen >= ACTIVITY_WRITE_INTERVAL:
-        connection.execute(
-            "UPDATE sessions SET last_seen_at = ? WHERE id = ?",
-            (now.isoformat(), row["session_id"]),
+        threshold = (now - ACTIVITY_WRITE_INTERVAL).isoformat()
+        now_iso = now.isoformat()
+        cursor = connection.execute(
+            """
+            UPDATE sessions
+            SET last_seen_at = ?
+            WHERE id = ? AND (last_seen_at IS NULL OR last_seen_at < ?)
+            """,
+            (now_iso, row["session_id"], threshold),
         )
-        connection.commit()
+        if cursor.rowcount:
+            connection.commit()
     return row
 
 
