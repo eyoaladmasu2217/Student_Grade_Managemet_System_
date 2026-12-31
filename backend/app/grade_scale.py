@@ -9,6 +9,8 @@ from app.database import get_db
 
 router = APIRouter(prefix="/api/grade-scale", tags=["grade scale"])
 
+_BANDS_CACHE: tuple[tuple[float, str], ...] | None = None
+
 
 class GradeBandInput(BaseModel):
     code: str = Field(min_length=1, max_length=8)
@@ -38,15 +40,21 @@ class GradeBandResponse(BaseModel):
     minimum_percentage: float
 
 
+def invalidate_grade_bands_cache() -> None:
+    global _BANDS_CACHE
+    _BANDS_CACHE = None
+
+
 @router.get("", response_model=list[GradeBandResponse])
 def get_grade_scale(
     _: Annotated[sqlite3.Row, Depends(get_current_user)],
     connection: Annotated[sqlite3.Connection, Depends(get_db)],
 ) -> list[GradeBandResponse]:
-    rows = connection.execute(
-        "SELECT code, minimum_percentage FROM grade_bands ORDER BY minimum_percentage DESC"
-    ).fetchall()
-    return [GradeBandResponse(**dict(row)) for row in rows]
+    bands = load_grade_bands(connection)
+    return [
+        GradeBandResponse(code=code, minimum_percentage=minimum)
+        for minimum, code in bands
+    ]
 
 
 @router.put("", response_model=list[GradeBandResponse])
@@ -65,19 +73,26 @@ def update_grade_scale(
         ],
     )
     connection.commit()
-    rows = connection.execute(
-        "SELECT code, minimum_percentage FROM grade_bands ORDER BY minimum_percentage DESC"
-    ).fetchall()
-    return [GradeBandResponse(**dict(row)) for row in rows]
+    invalidate_grade_bands_cache()
+    bands = load_grade_bands(connection)
+    return [
+        GradeBandResponse(code=code, minimum_percentage=minimum)
+        for minimum, code in bands
+    ]
 
 
 def load_grade_bands(
     connection: sqlite3.Connection,
 ) -> tuple[tuple[float, str], ...]:
+    global _BANDS_CACHE
+    if _BANDS_CACHE is not None:
+        return _BANDS_CACHE
     rows = connection.execute(
         "SELECT minimum_percentage, code FROM grade_bands ORDER BY minimum_percentage DESC"
     ).fetchall()
-    return tuple((row["minimum_percentage"], row["code"]) for row in rows)
+    bands = tuple((row["minimum_percentage"], row["code"]) for row in rows)
+    _BANDS_CACHE = bands
+    return bands
 
 
 def letter_grade_from(

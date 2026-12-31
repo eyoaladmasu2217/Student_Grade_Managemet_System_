@@ -404,6 +404,13 @@ def initialize_database() -> None:
         if sidecar.exists():
             _restrict_permissions(sidecar, 0o600)
 
+    try:
+        from app.grade_scale import invalidate_grade_bands_cache
+
+        invalidate_grade_bands_cache()
+    except Exception:
+        pass
+
 
 
 
