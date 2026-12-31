@@ -192,6 +192,8 @@ def initialize_database() -> None:
                 ON enrollments(student_id, status);
             CREATE INDEX IF NOT EXISTS enrollments_section_status_idx
                 ON enrollments(section_id, status, student_id);
+            CREATE INDEX IF NOT EXISTS enrollments_status_idx
+                ON enrollments(status);
 
             CREATE TABLE IF NOT EXISTS assessment_categories (
                 id INTEGER PRIMARY KEY,
