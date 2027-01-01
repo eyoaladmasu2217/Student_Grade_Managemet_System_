@@ -34,6 +34,7 @@ def test_root_endpoint_points_to_health(client: TestClient) -> None:
     body = response.json()
     assert body["service"] == "sgms-api"
     assert body["status"] == "ok"
+    assert body["version"] == "0.1.0"
     assert body["health"] == "/api/health"
 
 

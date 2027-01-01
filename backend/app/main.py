@@ -129,6 +129,7 @@ def create_app() -> FastAPI:
         return {
             "service": "sgms-api",
             "status": "ok",
+            "version": API_VERSION,
             "health": "/api/health",
         }
 
