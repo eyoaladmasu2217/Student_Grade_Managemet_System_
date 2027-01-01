@@ -5,8 +5,13 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.gzip import GZipMiddleware
-from starlette.status import HTTP_422_UNPROCESSABLE_CONTENT
+from starlette.status import (
+    HTTP_404_NOT_FOUND,
+    HTTP_405_METHOD_NOT_ALLOWED,
+    HTTP_422_UNPROCESSABLE_CONTENT,
+)
 
 from app.academic import router as academic_router
 from app.admin import router as admin_router
@@ -56,6 +61,19 @@ async def handle_validation_error(
     )
 
 
+async def handle_http_error(request: Request, error: StarletteHTTPException) -> JSONResponse:
+    if error.status_code == HTTP_404_NOT_FOUND:
+        detail = "Resource not found"
+    elif error.status_code == HTTP_405_METHOD_NOT_ALLOWED:
+        detail = "Method not allowed"
+    else:
+        detail = error.detail
+    response = JSONResponse(status_code=error.status_code, content={"detail": detail})
+    if error.headers:
+        response.headers.update(error.headers)
+    return response
+
+
 def create_app() -> FastAPI:
     production = is_production()
     origins = frontend_origins()
@@ -70,6 +88,7 @@ def create_app() -> FastAPI:
     )
 
     api.add_exception_handler(RequestValidationError, handle_validation_error)
+    api.add_exception_handler(StarletteHTTPException, handle_http_error)
     api.state.allowed_origins = frozenset(origins)
     api.state.max_request_bytes = max_request_bytes()
 
