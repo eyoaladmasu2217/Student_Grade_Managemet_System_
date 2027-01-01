@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from typing import Annotated
 
+from app.config import API_VERSION
 from app.database import get_db
 
 router = APIRouter(prefix="/api/meta", tags=["meta"])
@@ -24,7 +25,7 @@ def get_meta(
     connection.execute("SELECT 1")
     return MetaResponse(
         service="sgms-api",
-        version="0.1.0",
+        version=API_VERSION,
         utc_time=datetime.now(UTC).isoformat(),
         database_ok=True,
     )

@@ -16,7 +16,7 @@ from starlette.status import (
 from app.academic import router as academic_router
 from app.admin import router as admin_router
 from app.auth import router as auth_router
-from app.config import frontend_origins, is_production
+from app.config import API_VERSION, frontend_origins, is_production
 from app.courses import course_router, section_router
 from app.corrections import router as corrections_router
 from app.csrf import validate_request_origin
@@ -79,7 +79,7 @@ def create_app() -> FastAPI:
     origins = frontend_origins()
     api = FastAPI(
         title="Student Grade Management API",
-        version="0.1.0",
+        version=API_VERSION,
         description="API for managing course assessments and student grades.",
         docs_url=None if production else "/docs",
         redoc_url=None if production else "/redoc",

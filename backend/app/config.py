@@ -4,6 +4,7 @@ from datetime import timedelta
 from urllib.parse import urlsplit
 
 logger = logging.getLogger("sgms.security")
+API_VERSION = "0.1.0"
 SESSION_IDLE_TIMEOUT = timedelta(hours=2)
 DEFAULT_FRONTEND_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
 
