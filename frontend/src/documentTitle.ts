@@ -1,4 +1,4 @@
-import type { UserRole } from "./api";
+﻿import type { UserRole } from "./api";
 
 const ROLE_TITLES: Record<UserRole, string> = {
   admin: "Academic administrator",
@@ -8,7 +8,7 @@ const ROLE_TITLES: Record<UserRole, string> = {
 
 export function titleForRole(role: UserRole | null | undefined): string {
   if (!role) {
-    return "Sign in · BITS College gradebook";
+    return "Sign in | BITS College Gradebook";
   }
-  return `${ROLE_TITLES[role]} · BITS College gradebook`;
+  return `${ROLE_TITLES[role]} | BITS College Gradebook`;
 }
