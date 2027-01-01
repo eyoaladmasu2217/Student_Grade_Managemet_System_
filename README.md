@@ -19,7 +19,7 @@ python -m uvicorn app.main:app --reload
 
 You can also run `python -m app` (honors `SGMS_HOST` and `SGMS_PORT` from the environment).
 
-The API is available at `http://localhost:8000`; its initial health check is `http://localhost:8000/api/health`.
+The API is available at `http://localhost:8000`; its initial health check is `http://localhost:8000/api/health`. Service metadata is available at `http://localhost:8000/` and `http://localhost:8000/api/meta`.
 The interactive API reference is available at `http://localhost:8000/docs`. SQLite data is stored in `backend/data/gradebook.sqlite3` by default; set `SGMS_DATABASE_PATH` to use another file.
 
 Create an initial administrator account in another terminal from `backend/`:
