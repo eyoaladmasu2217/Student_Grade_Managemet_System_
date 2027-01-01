@@ -124,6 +124,14 @@ def create_app() -> FastAPI:
     api.include_router(feedback_router)
     api.include_router(simulation_router)
 
+    @api.get("/", tags=["health"], include_in_schema=False)
+    def root() -> dict[str, str]:
+        return {
+            "service": "sgms-api",
+            "status": "ok",
+            "health": "/api/health",
+        }
+
     @api.get("/api/health", tags=["health"])
     def health_check() -> dict[str, str]:
         return {"status": "ok", "service": "sgms-api", "version": api.version}
