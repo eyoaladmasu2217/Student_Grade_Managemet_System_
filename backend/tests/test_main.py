@@ -28,6 +28,15 @@ def test_health_check(client: TestClient) -> None:
     }
 
 
+def test_root_endpoint_points_to_health(client: TestClient) -> None:
+    response = client.get("/")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["service"] == "sgms-api"
+    assert body["status"] == "ok"
+    assert body["health"] == "/api/health"
+
+
 def test_login_sets_http_only_session_cookie(client: TestClient, tmp_path) -> None:
     with closing(sqlite3.connect(tmp_path / "test.sqlite3")) as connection:
         connection.execute(
