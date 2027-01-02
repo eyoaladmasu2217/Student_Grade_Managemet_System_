@@ -445,10 +445,9 @@
 .notice-card {
   width: min(100%, 520px);
   padding: 28px;
-  border: 0;
-  border-top: 4px solid var(--field-cyan);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
   background: var(--surface);
-  animation: motion-scale-in var(--duration-slow) var(--ease-out-expo) both;
 }
 
 .notice-card h1 {
@@ -473,9 +472,8 @@
   gap: var(--space-4);
   padding: 36px 32px;
   border: 1px solid var(--rule);
-  border-top: 4px solid var(--field-cyan);
+  border-top: 3px solid var(--ink);
   background: var(--surface);
-  animation: motion-scale-in var(--duration-slow) var(--ease-out-expo) both;
 }
 
 .loading-indicator {
