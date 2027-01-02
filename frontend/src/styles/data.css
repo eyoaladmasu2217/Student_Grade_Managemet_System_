@@ -26,12 +26,11 @@
 
 .data-table th {
   color: var(--ink-muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   background: var(--surface-muted);
-  border-bottom: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
   white-space: nowrap;
 }
 
@@ -44,7 +43,7 @@
 }
 
 .data-table tbody tr:is(:hover, :focus-within) td:first-child {
-  box-shadow: inset 3px 0 0 var(--field-cyan);
+  box-shadow: inset 2px 0 0 var(--rule-dark);
 }
 
 .data-table tbody td:first-child {
@@ -140,17 +139,15 @@
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border: 0;
   background: var(--surface-deep);
   color: var(--ink-soft);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   line-height: 1.2;
-  text-transform: uppercase;
   white-space: nowrap;
-  animation: motion-scale-in var(--duration-base) var(--ease-out-expo) both;
   transition: background-color var(--duration-base) ease,
     color var(--duration-base) ease;
 }
