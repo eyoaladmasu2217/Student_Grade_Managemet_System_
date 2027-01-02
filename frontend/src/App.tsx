@@ -278,7 +278,7 @@ export default function App() {
               </a>
             ))}
           </nav>
-          <p className="rail-foot">academic services</p>
+          <p className="rail-foot">Academic records</p>
         </aside>
 
         <main id="main-content" className="app-shell">
