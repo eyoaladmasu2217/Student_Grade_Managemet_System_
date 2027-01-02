@@ -1,24 +1,24 @@
-/* BITS College tile console — one palette, two lighting conditions. */
+/* BITS College gradebook — one palette, two lighting conditions. */
 
 :root {
-  /* Low light is the physical scene: a registrar's display in a quiet office. */
-  --ground: #101c19;
-  --ground-alt: #14231f;
-  --surface: #192c26;
-  --surface-muted: #20372f;
-  --surface-deep: #294339;
+  /* Low light: the same record desk under a lamp. */
+  --ground: #171a18;
+  --ground-alt: #1d211f;
+  --surface: #232826;
+  --surface-muted: #2a302d;
+  --surface-deep: #333b37;
 
-  --ink: #f6f4eb;
-  --ink-soft: #dce6df;
-  --ink-muted: #afc4ba;
-  --ink-faint: #98b0a5;
+  --ink: #f3f1ea;
+  --ink-soft: #dddbd3;
+  --ink-muted: #b7bcb6;
+  --ink-faint: #9aa39d;
 
-  --rule: #324940;
-  --rule-strong: #507065;
-  --rule-dark: #759587;
+  --rule: #3a433f;
+  --rule-strong: #5c6a64;
+  --rule-dark: #7f8d87;
 
   /* Shared action and status colors. */
-  --field-cyan: #83d5b0;
+  --field-cyan: #8abf9e;
   --field-cobalt: #356556;
   --field-lime: #b9db9d;
   --field-amber: #efbd70;
@@ -31,10 +31,10 @@
   --on-magenta: #1b0510;
 
   --live: var(--field-cyan);
-  --live-hover: #a4e7c9;
+  --live-hover: #a6d3b7;
   --live-ink: var(--on-cyan);
   --live-hover-ink: var(--on-cyan);
-  --link: #a4e7c9;
+  --link: #a6d3b7;
   --positive: var(--field-lime);
   --attention: var(--field-amber);
   --critical: #ff6b8f;
