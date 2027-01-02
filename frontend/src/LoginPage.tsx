@@ -106,9 +106,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
           </section>
 
           <footer className="login-footer">
-            <span>BITS College</span>
-            <span className="login-footer-rule" aria-hidden="true" />
-            <span>Academic records</span>
+            <span>BITS College academic records</span>
           </footer>
         </div>
       </main>

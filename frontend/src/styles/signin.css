@@ -126,23 +126,11 @@
 }
 
 .login-footer {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   margin-top: 44px;
   padding-top: 16px;
   border-top: 1px solid var(--rule);
   color: var(--ink-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.login-footer-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--rule);
+  font-size: 0.8rem;
 }
 
 @media (max-width: 640px) {
@@ -173,8 +161,6 @@
 
   .login-footer {
     margin-top: 32px;
-    gap: 10px;
-    font-size: 0.72rem;
   }
 }
 
