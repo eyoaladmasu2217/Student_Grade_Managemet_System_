@@ -40,71 +40,77 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         Skip to sign in
       </a>
       <main className="login-layout">
-        <header className="login-aside">
-          <div className="login-brand">
-            <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M3 6Q12 4 20 10Q28 4 37 6V31Q28 29 20 35Q12 29 3 31ZM20 10V35M8 12L15 14M8 18L15 20M32 12L25 14M32 18L25 20" />
-            </svg>
-            BITS College
-          </div>
-          <h1>Gradebook</h1>
-        </header>
-
-        <section id="login-main" className="login-card" aria-labelledby="login-title" tabIndex={-1}>
-          <div className="login-card-inner">
+        <div className="login-frame">
+          <header className="login-masthead">
+            <div className="login-masthead-left">
+              <p className="login-brand">
+                <span className="login-brand-mark" aria-hidden="true">B</span>
+                <span className="login-brand-name">BITS College</span>
+              </p>
+              <p className="login-system-name">Gradebook</p>
+            </div>
             <div className="login-toolbar">
               <ThemeToggle />
             </div>
-            <h2 id="login-title">Sign in</h2>
-            <p className="login-description">
-              Enter your BITS College email and password.
-            </p>
-            <form className="form-stack" onSubmit={submit}>
-              <label htmlFor="login-email">
-                College email
-                <input
-                  id="login-email"
-                  type="email"
-                  name="email"
-                  autoComplete="username"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  required
-                  aria-describedby={error ? "login-error" : undefined}
-                />
-              </label>
-              <label htmlFor="login-password">
-                Password
-                <PasswordInput
-                  id="login-password"
-                  name="password"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  required
-                  aria-describedby={error ? "login-error" : undefined}
-                />
-              </label>
-              {error && <p id="login-error" className="form-error" role="alert">{error}</p>}
-              <button
-                className={`primary-button login-submit${submitting ? " is-submitting" : ""}`}
-                type="submit"
-                disabled={submitting}
-                aria-busy={submitting}
-              >
-                {submitting ? "Signing in..." : "Sign in"}
-              </button>
-            </form>
-            <div className="login-foot">
+          </header>
+
+          <section id="login-main" className="login-card" aria-labelledby="login-title" tabIndex={-1}>
+            <div className="login-card-inner">
+              <h1 id="login-title" className="login-title">Sign in</h1>
+              <p className="login-description">
+                Use the email address and password issued for your BITS College account.
+              </p>
+              <form className="form-stack" onSubmit={submit}>
+                <label htmlFor="login-email">
+                  College email
+                  <input
+                    id="login-email"
+                    type="email"
+                    name="email"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    required
+                    aria-describedby={error ? "login-error" : undefined}
+                  />
+                </label>
+                <label htmlFor="login-password">
+                  Password
+                  <PasswordInput
+                    id="login-password"
+                    name="password"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    required
+                    aria-describedby={error ? "login-error" : undefined}
+                  />
+                </label>
+                {error && <p id="login-error" className="form-error" role="alert">{error}</p>}
+                <button
+                  className={`primary-button login-submit${submitting ? " is-submitting" : ""}`}
+                  type="submit"
+                  disabled={submitting}
+                  aria-busy={submitting}
+                >
+                  {submitting ? "Signing in..." : "Sign in"}
+                </button>
+              </form>
               <p className="login-footnote">
                 Need an account? Contact your academic administrator.
               </p>
             </div>
-          </div>
-        </section>
+          </section>
+
+          <footer className="login-footer">
+            <span>BITS College</span>
+            <span className="login-footer-rule" aria-hidden="true" />
+            <span>Academic records</span>
+          </footer>
+        </div>
       </main>
     </>
   );

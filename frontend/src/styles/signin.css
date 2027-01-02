@@ -1,59 +1,107 @@
-.login-layout {
-  display: grid;
-  grid-template-columns: 46% 1fr;
+﻿.login-layout {
   min-height: 100vh;
   min-height: 100svh;
-  background: var(--surface);
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  background: var(--ground);
 }
 
-.login-aside {
-  padding: 8vh 5vw;
-  background: #103f34 url("/highlands.svg") no-repeat bottom / 100% min(46vh, 27vw);
-  color: #faf6e6;
+.login-frame {
+  width: min(100%, 720px);
+}
+
+.login-masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 0 20px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 0;
+}
+
+.login-masthead-left {
+  min-width: 0;
 }
 
 .login-brand {
   display: flex;
   align-items: center;
-  gap: 14px;
-  font: 600 1.6rem var(--display);
+  gap: 12px;
+  margin: 0 0 10px;
+  color: var(--ink);
 }
 
-.login-aside h1 {
-  margin: 16vh 0 0;
-  color: inherit;
-  font-size: 6.3vw;
-  font-weight: 500;
-  letter-spacing: -0.05em;
-}
-
-.login-card {
-  display: grid;
+.login-brand-mark {
+  display: inline-grid;
   place-items: center;
-  padding: 48px 6vw;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
-.login-card-inner {
-  width: min(100%, 390px);
-  min-width: 0;
+.login-brand-name {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.login-system-name {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
 .login-toolbar {
-  float: right;
+  padding-top: 4px;
+  flex-shrink: 0;
 }
 
-.login-card h2 {
-  margin-bottom: 8px;
-  font-size: 2.5rem;
+.login-card {
+  padding: 40px 0 0;
+}
+
+.login-card-inner {
+  width: min(100%, 440px);
+}
+
+.login-title {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .login-description {
-  margin-bottom: 32px;
-  color: var(--ink-muted);
+  margin: 0 0 28px;
+  max-width: 34ch;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 .login-card .form-stack {
   gap: 20px;
+}
+
+.login-card label {
+  color: var(--ink);
 }
 
 .login-card input,
@@ -62,8 +110,10 @@
 }
 
 .login-submit {
-  margin-top: 6px;
-  font-size: 16px;
+  margin-top: 8px;
+  min-width: 160px;
+  justify-self: start;
+  font-size: 0.95rem;
 }
 
 .login-footnote {
@@ -71,28 +121,72 @@
   padding-top: 18px;
   border-top: 1px solid var(--rule);
   color: var(--ink-muted);
-  font-size: 14px;
+  font-size: 0.88rem;
+  line-height: 1.6;
 }
 
-@media (max-width: 760px) {
+.login-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.login-footer-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+@media (max-width: 640px) {
   .login-layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    padding: 24px 18px;
+    place-items: start center;
   }
 
-  .login-aside {
-    padding: 24px 7vw;
-    background-size: 44% auto;
-    background-position: right bottom;
+  .login-masthead {
+    padding-bottom: 16px;
   }
 
-  .login-aside h1 {
-    margin-top: 24px;
-    font-size: 2.2rem;
+  .login-brand-name {
+    font-size: 0.8rem;
   }
 
   .login-card {
-    align-items: start;
-    padding: 36px 7vw;
+    padding-top: 28px;
+  }
+
+  .login-description {
+    max-width: none;
+  }
+
+  .login-submit {
+    width: 100%;
+  }
+
+  .login-footer {
+    margin-top: 32px;
+    gap: 10px;
+    font-size: 0.72rem;
   }
 }
+
+@media (max-width: 420px) {
+  .login-masthead {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .login-toolbar {
+    align-self: flex-end;
+    padding-top: 0;
+  }
+}
+
