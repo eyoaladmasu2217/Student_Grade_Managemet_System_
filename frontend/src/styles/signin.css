@@ -8,7 +8,10 @@
 }
 
 .login-frame {
-  width: min(100%, 720px);
+  width: min(100%, 760px);
+  padding: 32px 36px 28px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
 }
 
 .login-masthead {
@@ -137,6 +140,10 @@
   .login-layout {
     padding: 24px 18px;
     place-items: start center;
+  }
+
+  .login-frame {
+    padding: 24px 20px;
   }
 
   .login-masthead {
