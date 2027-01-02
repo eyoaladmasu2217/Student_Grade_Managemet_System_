@@ -48,13 +48,13 @@ h4 {
 
 h1 {
   margin-bottom: var(--space-2);
-  font-size: clamp(2.1rem, 3.4vw, 3rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  line-height: 1.1;
 }
 
 h2 {
   margin-bottom: var(--space-3);
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   line-height: 1.2;
 }
 
